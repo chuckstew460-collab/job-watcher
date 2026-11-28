@@ -1,15 +1,15 @@
 {
-  "run_time": "2026-11-27T21:13:03Z",
-  "run_date": "2026-11-27",
+  "run_time": "2026-11-28T19:57:43Z",
+  "run_date": "2026-11-28",
   "first_run_date": "2026-11-09",
-  "days_with_success": 19,
-  "open": 15356,
-  "new_today": 57,
-  "removed_today": 212,
+  "days_with_success": 20,
+  "open": 15244,
+  "new_today": 7,
+  "removed_today": 124,
   "in_role": {
     "open": 197,
-    "new_today": 2,
-    "removed_today": 1
+    "new_today": 0,
+    "removed_today": 0
   },
   "sources": [
     {
@@ -17,7 +17,7 @@
       "employer": "JPMorgan Chase",
       "ats": "oracle",
       "ok": true,
-      "count": 961,
+      "count": 953,
       "error": ""
     },
     {
@@ -33,7 +33,7 @@
       "employer": "Wells Fargo",
       "ats": "workday",
       "ok": true,
-      "count": 1409,
+      "count": 1304,
       "error": ""
     },
     {
@@ -129,7 +129,7 @@
       "employer": "Robinhood",
       "ats": "greenhouse",
       "ok": true,
-      "count": 161,
+      "count": 162,
       "error": ""
     },
     {
