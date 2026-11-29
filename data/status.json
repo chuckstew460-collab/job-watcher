@@ -1,11 +1,11 @@
 {
-  "run_time": "2026-11-28T19:57:43Z",
-  "run_date": "2026-11-28",
+  "run_time": "2026-11-29T20:28:05Z",
+  "run_date": "2026-11-29",
   "first_run_date": "2026-11-09",
-  "days_with_success": 20,
-  "open": 15244,
-  "new_today": 7,
-  "removed_today": 124,
+  "days_with_success": 21,
+  "open": 15177,
+  "new_today": 3,
+  "removed_today": 71,
   "in_role": {
     "open": 197,
     "new_today": 0,
@@ -33,7 +33,7 @@
       "employer": "Wells Fargo",
       "ats": "workday",
       "ok": true,
-      "count": 1304,
+      "count": 1236,
       "error": ""
     },
     {
@@ -121,7 +121,7 @@
       "employer": "Coinbase",
       "ats": "greenhouse",
       "ok": true,
-      "count": 256,
+      "count": 257,
       "error": ""
     },
     {
