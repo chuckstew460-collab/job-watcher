@@ -78,7 +78,7 @@ function render(rows) {
   } else {
     const avg = totNew / afterFirst.length, avgRole = totNewRole / afterFirst.length;
     const peak = afterFirst.reduce((a, b) => (b.all > a.all ? b : a));
-    const [t1, c1] = chartBox("All postings", ALL), [t2, c2] = chartBox("Your search (your searchs in your cities)", ROLE);
+    const [t1, c1] = chartBox("All postings", ALL), [t2, c2] = chartBox("Your search (your roles in your cities)", ROLE);
     s1 = section(1, "s1",
       `About ${fmt(Math.round(avg))} new postings appear each day, ${avgRole < 1 ? avgRole.toFixed(1) : fmt(Math.round(avgRole))} of them in your search`,
       `Postings first seen on each day, leaving out first-run postings. Over the ${plural(afterFirst.length, "day")} `
@@ -108,7 +108,7 @@ function render(rows) {
   } else {
     const span = Math.max(1, watched - 1);
     const peak = series2.reduce((a, b) => (b.all > a.all ? b : a));
-    const [t1, c1] = chartBox("All postings", ALL), [t2, c2] = chartBox("Your search (your searchs in your cities)", ROLE);
+    const [t1, c1] = chartBox("All postings", ALL), [t2, c2] = chartBox("Your search (your roles in your cities)", ROLE);
     s2 = section(2, "s2",
       `About ${fmt(Math.round(totRem / span))} postings come down each day, ${fmt(totRemRole)} in your search so far`,
       `Postings with a removed date on each day: the board answered that day but no longer listed them. `
