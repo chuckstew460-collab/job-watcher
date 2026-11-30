@@ -1,20 +1,20 @@
 {
-  "run_time": "2026-11-29T20:28:05Z",
-  "run_date": "2026-11-29",
+  "run_time": "2026-11-30T20:46:13Z",
+  "run_date": "2026-11-30",
   "first_run_date": "2026-11-09",
-  "days_with_success": 21,
-  "open": 15177,
-  "new_today": 3,
-  "removed_today": 71,
+  "days_with_success": 22,
+  "open": 16577,
+  "new_today": 2287,
+  "removed_today": 3608,
   "in_role": {
-    "open": 657,
-    "new_today": 0,
-    "removed_today": 2
+    "open": 782,
+    "new_today": 84,
+    "removed_today": 119
   },
   "in_search": {
-    "open": 58,
-    "new_today": 0,
-    "removed_today": 0
+    "open": 84,
+    "new_today": 5,
+    "removed_today": 10
   },
   "search": {
     "roles": {
@@ -34,163 +34,187 @@
   },
   "sources": [
     {
-      "name": "jpmorgan",
-      "employer": "JPMorgan Chase",
-      "ats": "oracle",
-      "ok": true,
-      "count": 953,
-      "error": ""
-    },
-    {
       "name": "bank-of-america",
       "employer": "Bank of America",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://ghr.wd1.myworkdayjobs.com/wday/cxs/ghr/lateral-us/jobs"
+      "ok": true,
+      "count": 1982,
+      "error": ""
     },
     {
       "name": "wells-fargo",
       "employer": "Wells Fargo",
       "ats": "workday",
       "ok": true,
-      "count": 1236,
+      "count": 1101,
       "error": ""
     },
     {
       "name": "morgan-stanley",
       "employer": "Morgan Stanley",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://ms.wd5.myworkdayjobs.com/wday/cxs/ms/External/jobs"
+      "ok": true,
+      "count": 1084,
+      "error": ""
     },
     {
       "name": "capital-one",
       "employer": "Capital One",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://capitalone.wd12.myworkdayjobs.com/wday/cxs/capitalone/Capital_One/jobs"
+      "ok": true,
+      "count": 2028,
+      "error": ""
     },
     {
       "name": "us-bank",
       "employer": "U.S. Bank",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://usbank.wd1.myworkdayjobs.com/wday/cxs/usbank/US_Bank_Careers/jobs"
+      "ok": true,
+      "count": 988,
+      "error": ""
     },
     {
       "name": "state-street",
       "employer": "State Street",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://statestreet.wd1.myworkdayjobs.com/wday/cxs/statestreet/Global/jobs"
+      "ok": true,
+      "count": 924,
+      "error": ""
     },
     {
       "name": "northern-trust",
       "employer": "Northern Trust",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://ntrs.wd1.myworkdayjobs.com/wday/cxs/ntrs/northerntrust/jobs"
+      "ok": true,
+      "count": 614,
+      "error": ""
     },
     {
       "name": "fidelity",
       "employer": "Fidelity Investments",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://fmr.wd1.myworkdayjobs.com/wday/cxs/fmr/FidelityCareers/jobs"
+      "ok": true,
+      "count": 840,
+      "error": ""
     },
     {
       "name": "blackrock",
       "employer": "BlackRock",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://blackrock.wd1.myworkdayjobs.com/wday/cxs/blackrock/BlackRock_Professional/jobs"
+      "ok": true,
+      "count": 227,
+      "error": ""
     },
     {
       "name": "mastercard",
       "employer": "Mastercard",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs"
+      "ok": true,
+      "count": 512,
+      "error": ""
     },
     {
       "name": "sp-global",
       "employer": "S&P Global",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://spgi.wd5.myworkdayjobs.com/wday/cxs/spgi/SPGI_Careers/jobs"
-    },
-    {
-      "name": "stripe",
-      "employer": "Stripe",
-      "ats": "greenhouse",
       "ok": true,
-      "count": 771,
+      "count": 365,
       "error": ""
     },
     {
-      "name": "coinbase",
-      "employer": "Coinbase",
-      "ats": "greenhouse",
+      "name": "citi",
+      "employer": "Citi",
+      "ats": "workday",
       "ok": true,
-      "count": 257,
+      "count": 1403,
       "error": ""
     },
     {
-      "name": "robinhood",
-      "employer": "Robinhood",
-      "ats": "greenhouse",
+      "name": "texas-capital",
+      "employer": "Texas Capital",
+      "ats": "workday",
       "ok": true,
-      "count": 162,
+      "count": 110,
       "error": ""
     },
     {
-      "name": "point72",
-      "employer": "Point72",
-      "ats": "greenhouse",
+      "name": "umb",
+      "employer": "UMB",
+      "ats": "workday",
       "ok": true,
-      "count": 200,
+      "count": 150,
       "error": ""
     },
     {
-      "name": "ramp",
-      "employer": "Ramp",
-      "ats": "ashby",
+      "name": "american-century",
+      "employer": "American Century Investments",
+      "ats": "workday",
       "ok": true,
-      "count": 183,
+      "count": 16,
       "error": ""
     },
     {
-      "name": "plaid",
-      "employer": "Plaid",
-      "ats": "ashby",
+      "name": "federal-reserve",
+      "employer": "Federal Reserve",
+      "ats": "workday",
       "ok": true,
-      "count": 144,
+      "count": 135,
       "error": ""
     },
     {
-      "name": "palantir",
-      "employer": "Palantir",
-      "ats": "lever",
+      "name": "cme-group",
+      "employer": "CME Group",
+      "ats": "workday",
       "ok": true,
-      "count": 305,
+      "count": 75,
       "error": ""
     },
     {
-      "name": "experian",
-      "employer": "Experian",
-      "ats": "smartrecruiters",
+      "name": "morningstar",
+      "employer": "Morningstar",
+      "ats": "workday",
       "ok": true,
-      "count": 413,
+      "count": 177,
+      "error": ""
+    },
+    {
+      "name": "tiaa-nuveen",
+      "employer": "TIAA / Nuveen",
+      "ats": "workday",
+      "ok": true,
+      "count": 163,
+      "error": ""
+    },
+    {
+      "name": "baird",
+      "employer": "Baird",
+      "ats": "workday",
+      "ok": true,
+      "count": 131,
+      "error": ""
+    },
+    {
+      "name": "houlihan-lokey-campus",
+      "employer": "Houlihan Lokey",
+      "ats": "workday",
+      "ok": true,
+      "count": 44,
+      "error": ""
+    },
+    {
+      "name": "houlihan-lokey-lateral",
+      "employer": "Houlihan Lokey",
+      "ats": "workday",
+      "ok": true,
+      "count": 91,
+      "error": ""
+    },
+    {
+      "name": "houlihan-lokey-corporate",
+      "employer": "Houlihan Lokey",
+      "ats": "workday",
+      "ok": true,
+      "count": 29,
       "error": ""
     }
   ]
