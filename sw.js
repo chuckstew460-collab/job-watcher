@@ -4,7 +4,7 @@
 //          files are always fresh), and a copy of each answer is kept.
 // Offline: the kept copy is served, so the site opens and shows the last data
 //          this device loaded.
-const CACHE = "job-watcher-v1";
+const CACHE = "job-watcher-v2";
 const SHELL = [
   "./",
   "index.html",

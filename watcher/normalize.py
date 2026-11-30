@@ -12,6 +12,7 @@ board returned is kept; the role rule is applied later, in build.py.
 """
 from __future__ import annotations
 
+import html
 import re
 from datetime import date, datetime, timedelta, timezone
 
@@ -99,13 +100,14 @@ def workday_posted(text: str, fetched: date) -> str:
     return ""
 
 
-def _row(env: dict, source_id, title, location, department, posted_date, url) -> dict:
+def _row(env: dict, source_id, title, location, department, posted_date, url,
+         employer=None) -> dict:
     sid = clean(source_id)
     return {
         "posting_id": f"{env['source']}:{sid}",
         "source": env["source"],
         "source_id": sid,
-        "employer": env["employer"],
+        "employer": clean(employer) or env["employer"],
         "title": clean(title),
         "location": clean_location(location),
         "department": clean(department),
@@ -225,6 +227,31 @@ def oracle(env: dict) -> list[dict]:
     return rows
 
 
+# -------------------------------------------------------------------- Adzuna
+def _plain(text) -> str:
+    """Adzuna may mark search words in titles with <strong>; keep the words only."""
+    return html.unescape(re.sub(r"<[^>]+>", "", text or ""))
+
+
+def adzuna(env: dict) -> list[dict]:
+    """One row per Adzuna result, under the employer the ad names.
+
+    The location is built from Adzuna's place list (['US', 'Texas', 'Tarrant
+    County', 'Westlake'] -> 'Westlake, TX'), which always names the state.
+    """
+    rows = []
+    for payload in _payloads(env):
+        for job in payload.get("results", []):
+            loc = job.get("location") or {}
+            area = loc.get("area") or []
+            where = f"{area[-1]}, {area[1]}" if len(area) >= 3 else loc.get("display_name")
+            rows.append(_row(env, job.get("id"), _plain(job.get("title")), where,
+                             (job.get("category") or {}).get("label"), utc_date(job.get("created")),
+                             job.get("redirect_url"),
+                             employer=_plain((job.get("company") or {}).get("display_name"))))
+    return rows
+
+
 CONVERTERS = {
     "greenhouse": greenhouse,
     "lever": lever,
@@ -232,6 +259,7 @@ CONVERTERS = {
     "smartrecruiters": smartrecruiters,
     "workday": workday,
     "oracle": oracle,
+    "adzuna": adzuna,
 }
 
 

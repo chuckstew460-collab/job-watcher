@@ -60,6 +60,25 @@ def test_issue_lists_new_and_removed_with_links(put, log, data_dir):
     assert "Zeta (greenhouse): HTTPError: 503" in body
 
 
+def test_issue_puts_your_search_first(put, log, data_dir):
+    put(D1, "acme", [(1, "Seed")])
+    put(D2, "acme", [(1, "Seed"), (2, "Financial Analyst", "Plano, TX"),
+                     (3, "Financial Analyst", "Denver, CO"), (4, "Teller", "Dallas, TX")])
+    log(D2, [("acme", True, 4)])
+    build(data_dir)
+    status = build_status(data_dir)
+    assert status["in_search"] == {"open": 1, "new_today": 1, "removed_today": 0}
+    assert status["in_role"]["new_today"] == 2
+    assert status["search"]["metros"][0] == "Dallas"
+    body = render(status, read_history(data_dir / "history.csv"), "https://site/")
+    mine = body.index("### Your search (1)")
+    elsewhere = body.index("### Your roles in other cities (1)")
+    other = body.index("### Other postings (1)")
+    assert mine < body.index("Plano, TX") < elsewhere < body.index("Denver, CO") < other
+    assert "Plano, TX · _Financial analyst_" in body
+    assert "| New today | 3 | 2 | 1 |" in body
+
+
 def test_issue_on_a_quiet_day_still_has_a_body(put, log, data_dir):
     put(D1, "acme", [(1, "A")])
     log(D1, [("acme", True, 1)])

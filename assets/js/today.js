@@ -1,7 +1,7 @@
 // Today page: the latest run — time, source status, the four counts, and the
 // postings that were new or removed in that run.
 import { initChrome, h, icon, loadStatus, loadHistory, fmt, fmtRunTime, relTime, fmtWeekday,
-         fmtDay, plural, errorBox } from "./common.js";
+         fmtDay, plural, errorBox, searchText, viaAdzuna } from "./common.js";
 
 initChrome("index.html");
 const app = document.getElementById("app");
@@ -21,36 +21,37 @@ function tile(label, value, sub) {
 }
 
 function roleSub(n) {
-  return [h("span", { class: "dot role" }), `${fmt(n)} in your role`];
+  return [h("span", { class: "dot role" }), `${fmt(n)} in your search`];
 }
 
 function postingItem(r, removed) {
-  return h("li", { class: `posting${r.in_role ? " in-role" : ""}` },
+  return h("li", { class: `posting${r.in_search ? " in-role" : ""}` },
     h("div", { class: "title" },
       h("a", { href: r.url, target: "_blank", rel: "noopener", text: r.title })),
     h("div", { class: "meta" },
       r.employer,
       r.location ? [h("span", { class: "sep", text: "·" }), r.location] : null,
+      viaAdzuna(r),
       removed ? [h("span", { class: "sep", text: "·" }), `first seen ${fmtDay(r.first_seen)}`] : null),
-    h("div", { class: "side" }, r.in_role ? h("span", { class: "chip" },
-      h("span", { class: "dot role" }), "Your role") : null));
+    h("div", { class: "side" }, r.in_search ? h("span", { class: "chip" },
+      h("span", { class: "dot role" }), r.metro) : null));
 }
 
 function postingList(title, list, emptyText, removed) {
-  const role = list.filter((r) => r.in_role);
-  let scope = "all";
+  const role = list.filter((r) => r.in_search);
+  let scope = role.length ? "role" : "all";
   let limit = 40;
   const body = h("div");
   const allBtn = h("button", { type: "button", "aria-pressed": "true" }, `All ${fmt(list.length)}`);
   const roleBtn = h("button", { type: "button", "aria-pressed": "false" },
-    h("span", { class: "dot role" }), `Your role ${fmt(role.length)}`);
+    h("span", { class: "dot role" }), `Your search ${fmt(role.length)}`);
   const paint = () => {
     allBtn.setAttribute("aria-pressed", String(scope === "all"));
     roleBtn.setAttribute("aria-pressed", String(scope === "role"));
     const shown = scope === "all" ? list : role;
     if (!shown.length) {
       body.replaceChildren(h("p", { class: "empty", text: scope === "all" ? emptyText
-        : "None in your role in this run." }));
+        : "None in your search in this run." }));
       return;
     }
     const ul = h("ul", { class: "postings" }, shown.slice(0, limit).map((r) => postingItem(r, removed)));
@@ -74,8 +75,9 @@ function render(status, rows) {
   const day = status.run_date;
   const when = fmtRunTime(status.run_time);
   const ok = status.sources.filter((s) => s.ok).length;
-  const byRole = (a, b) => (b.in_role - a.in_role) || a.employer.localeCompare(b.employer)
+  const byRole = (a, b) => (b.in_search - a.in_search) || a.employer.localeCompare(b.employer)
     || a.title.localeCompare(b.title);
+  const mine = status.in_search || status.in_role;
   const added = rows.filter((r) => r.first_seen === day && !r.first_run).sort(byRole);
   const removed = rows.filter((r) => r.removed_date === day).sort(byRole);
   const firstRunToday = rows.filter((r) => r.first_seen === day && r.first_run).length;
@@ -86,15 +88,15 @@ function render(status, rows) {
     h("p", { class: "lede" },
       "Last run ", h("strong", { text: when.local }), ` (${when.utc}), ${relTime(status.run_time)}. `,
       `${ok} of ${status.sources.length} job boards answered. `,
-      "Postings in your role (financial or data analyst) are marked ",
+      `Postings in your search (${searchText(status)}) are marked `,
       h("span", { class: "dot role" }), "."));
 
   const tiles = h("div", { class: "tiles" },
     tile("Days with a successful run", fmt(status.days_with_success),
       [`since ${fmtDay(status.first_run_date)}`]),
-    tile("Open postings", fmt(status.open), roleSub(status.in_role.open)),
-    tile("New today", fmt(status.new_today), roleSub(status.in_role.new_today)),
-    tile("Removed today", fmt(status.removed_today), roleSub(status.in_role.removed_today)));
+    tile("Open postings", fmt(status.open), roleSub(mine.open)),
+    tile("New today", fmt(status.new_today), roleSub(mine.new_today)),
+    tile("Removed today", fmt(status.removed_today), roleSub(mine.removed_today)));
 
   const sources = h("section", { class: "card section-gap", "aria-label": "Job boards" },
     h("div", { class: "list-head" },
@@ -109,7 +111,8 @@ function render(status, rows) {
         h("span", { class: "ats", text: s.ats })),
       h("span", { class: "count", text: s.ok ? fmt(s.count) : "failed",
                   title: s.ok ? `${fmt(s.count)} postings listed` : s.error }),
-      s.ok ? null : h("div", { class: "err", text: s.error })))));
+      s.ok ? null : h("div", { class: "err", text: s.error }),
+      s.ok && s.note ? h("div", { class: "muted small", text: s.note }) : null))));
 
   const newEmpty = firstRunToday
     ? `No new postings: this was the first run for ${firstRunToday === rows.length ? "every board" : "some boards"}, `

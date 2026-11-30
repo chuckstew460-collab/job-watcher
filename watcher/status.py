@@ -12,8 +12,11 @@ raw folders, and data/history.csv. Keys:
   open                open postings
   new_today           postings first seen on run_date, leaving out first-run postings
   removed_today       postings removed on run_date
-  in_role             the same three counts for postings in the role
-  sources             one entry per source: name, employer, ats, ok, count, error
+  in_role             the same three counts for postings in a watched role (any city)
+  in_search           the same three counts for your search: a watched role in a watched metro
+  search              what the search watches: role keys -> labels, and the metro names
+  sources             one entry per source: name, employer, ats, ok, count, error, and a
+                      note when the day's file was kept from an earlier fetch
 """
 from __future__ import annotations
 
@@ -23,7 +26,9 @@ import sys
 from pathlib import Path
 
 from . import config
+from .area import METROS
 from .build import raw_days, read_history
+from .role import ROLES
 
 
 def latest_log(data_dir: Path) -> dict:
@@ -53,8 +58,11 @@ def build_status(data_dir: Path) -> dict:
         "days_with_success": len(days),
         **counts(rows, day),
         "in_role": counts([r for r in rows if r["in_role"] == "true"], day),
+        "in_search": counts([r for r in rows if r["in_search"] == "true"], day),
+        "search": {"roles": ROLES, "metros": list(METROS)},
         "sources": [{"name": s["name"], "employer": s["employer"], "ats": s["ats"],
-                     "ok": s["ok"], "count": s["count"], "error": s["error"]}
+                     "ok": s["ok"], "count": s["count"], "error": s["error"],
+                     **({"note": s["note"]} if s.get("note") else {})}
                     for s in log["sources"]],
     }
 

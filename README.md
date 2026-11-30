@@ -6,12 +6,20 @@
 **Live site:** https://chuckstew460-collab.github.io/job-watcher/ ·
 **Daily issues:** https://github.com/chuckstew460-collab/job-watcher/issues
 
-A tool that watches the job market for **financial analyst and data analyst** roles. Once a day, on
-its own, GitHub Actions pulls every open posting from the job boards of 20 employers, compares them
-with what it saw the day before, records what is new and what is gone, opens a GitHub Issue with the
-changes, commits the data, and the site (GitHub Pages) shows the result.
+A tool that watches the job market for **entry-level data analytics, financial analyst, wealth
+management and investment banking** roles in **Dallas, Austin, Houston, Kansas City, St. Louis and
+Chicago**. Once a day, on its own, GitHub Actions pulls every open posting from the job boards of
+the watched employers, compares them with what it saw the day before, records what is new and what
+is gone, opens a GitHub Issue with the changes, commits the data, and the site (GitHub Pages) shows
+the result. Every posting is kept; the title rule and the city rule pick out **your search**, the
+postings in one of the four roles and one of the six metro areas, which the site and the issue put
+first.
 
-## Watch list: 20 employers on 6 applicant tracking systems
+Since 2026-11-16 Workday answers GitHub's servers with HTTP 429 (Too Many Requests) while still
+answering a home connection, so the Workday boards are read by the **home fetch**, a scheduled task
+on a home PC (see [The home fetch](#the-home-fetch)). The daily GitHub run is unchanged.
+
+## Watch list: 34 employer boards on 6 applicant tracking systems, plus Adzuna
 
 Every board is read through the JSON API of the applicant tracking system (ATS) that hosts it, with
 a plain request and no login. No HTML page is ever parsed.
@@ -38,31 +46,97 @@ a plain request and no login. No HTML page is ever parsed.
 | `plaid` | Plaid | Ashby | `api.ashbyhq.com/posting-api/job-board/plaid` | |
 | `palantir` | Palantir | Lever | `api.lever.co/v0/postings/palantir?mode=json` | |
 | `experian` | Experian | SmartRecruiters | `api.smartrecruiters.com/v1/companies/Experian/postings` | |
+| `citi` | Citi | Workday | `citi.wd5.myworkdayjobs.com/wday/cxs/citi/2/jobs` | US filter |
+| `texas-capital` | Texas Capital | Workday | `texascapitalbank.wd12.myworkdayjobs.com/wday/cxs/texascapitalbank/Careers/jobs` | |
+| `umb` | UMB | Workday | `umb.wd1.myworkdayjobs.com/wday/cxs/umb/UMBExternal/jobs` | |
+| `american-century` | American Century Investments | Workday | `americancentury.wd5.myworkdayjobs.com/wday/cxs/americancentury/AmericanCenturyInvestments/jobs` | |
+| `federal-reserve` | Federal Reserve (all banks) | Workday | `rb.wd5.myworkdayjobs.com/wday/cxs/rb/FRS/jobs` | |
+| `cme-group` | CME Group | Workday | `cmegroup.wd1.myworkdayjobs.com/wday/cxs/cmegroup/cme_careers/jobs` | |
+| `morningstar` | Morningstar | Workday | `morningstar.wd5.myworkdayjobs.com/wday/cxs/morningstar/Morningstar/jobs` | |
+| `tiaa-nuveen` | TIAA / Nuveen | Workday | `tiaa.wd1.myworkdayjobs.com/wday/cxs/tiaa/Search/jobs` | |
+| `baird` | Baird | Workday | `baird.wd1.myworkdayjobs.com/wday/cxs/baird/Careers/jobs` | |
+| `houlihan-lokey-campus`, `-lateral`, `-corporate` | Houlihan Lokey | Workday | `hl.wd1.myworkdayjobs.com/wday/cxs/hl/{Campus,Lateral,Corporate}/jobs` | |
+| `william-blair` | William Blair | Greenhouse | `boards-api.greenhouse.io/v1/boards/williamblair/jobs` (+ `/departments`) | |
+| `lincoln-international` | Lincoln International | Greenhouse | `boards-api.greenhouse.io/v1/boards/lincolninternational/jobs` (+ `/departments`) | |
+| `adzuna` | many (each ad's own employer) | Adzuna | `api.adzuna.com/v1/api/jobs/us/search/<page>` | title searches by city |
 
 **Search term.** JPMorgan Chase's board lists about 7,000 postings, more than 5,000, so it is
 requested with the search term **`analyst`** (about 1,000 postings). Every other board is read in full.
 The fetcher refuses any board over 5,000 postings that has no search term (`MAX_UNFILTERED` in
 `watcher/config.py`).
 
+**Filters.** Citi's Workday board reports exactly 2,000 postings for any query, Workday's counting cap,
+so its real size cannot be checked; it is read with its own "United States" country filter
+(`facets` in `config.py`, about 1,400 postings). The fetcher refuses any Workday board that reports
+exactly 2,000.
+
+**Adzuna** (added 2026-11-30) searches many employers' ads at once: each title search in
+`config.ADZUNA` (data analyst, financial analyst, FP&A, investment banking, wealth, client associate,
+private banker, financial advisor), in each of the six metros, within 40 km, for ads up to 30 days
+old. It needs a free key from [developer.adzuna.com](https://developer.adzuna.com/signup) in
+`ADZUNA_APP_ID` / `ADZUNA_APP_KEY`; the key is kept on the home PC (in `home.env`), so only the home
+fetch reads Adzuna, and the key is never saved in a raw file or an error message. A search with more
+than 200 results makes the source fail rather than save an incomplete listing. Because Adzuna lists
+ads up to 30 days old, an Adzuna ad older than that is marked removed. Adzuna's terms ask that every
+Adzuna ad shown links to Adzuna, which the site and the issue do ("via Adzuna").
+
+**Not added** (no public JSON job API, so they would need HTML scraping): Edward Jones (BrassRing),
+Stifel and Charles Schwab (iCIMS), Commerce Bank (Phenom), Goldman Sachs (its own site). Toyota
+Financial Services, Piper Sandler and Dell were not found on a public ATS API. Adzuna covers some of
+their ads.
+
 ## The title rule (`watcher/role.py`)
 
-A posting is **in the role** (`in_role = true`) when its title, ignoring case:
+A posting is **in a role** (`in_role = true`, with `role` naming which) when its title, ignoring
+case, names one of four roles at entry level. A title gets the first role that fits:
 
-1. contains the word **analyst** (or analysts), **and**
-2. names the role in one of two ways:
-   - **finance:** "financial analyst", "finance analyst", "analyst, finance", "financial analysis",
-     "financial planning", "FP&A", "finance & strategy", or "financial reporting";
-   - **data:** the word "data", "analytics", "business intelligence", or "BI";
-3. **and** does not name a different specialty that shares those words: crime (financial crimes),
-   AML, KYC / know your customer, security / cyber, data center, data entry.
+1. **`ib` — investment banking:** names the function ("investment banking", "M&A", "mergers &
+   acquisitions", "leveraged finance", "equity / debt capital markets", "ECM", "DCM"), is an analyst
+   or intern title, and is not a support or sales and trading job inside the bank (operations,
+   credit, talent, legal, compliance, risk, marketing, engineering, support, sales, trading, global
+   markets). Coverage groups such as "Technology" or "Healthcare" stay in.
+2. **`wealth` — wealth management:** "wealth" with analyst, associate, planner or strategist; a
+   client associate, or client service in a wealth setting (wealth, private bank / client / wealth,
+   financial advisor, Merrill, registered); a financial advisor trainee track (associate financial
+   advisor, advisor trainee, advisor development program); or a private banker, relationship manager,
+   client advisor or client manager in a wealth setting. Legal, compliance, engineering, technology,
+   audit and recruiting jobs are left out.
+3. **`finance` — financial analyst:** contains "analyst" and "financial analyst", "finance analyst",
+   "analyst, finance", "financial analysis", "financial planning", "FP&A", "finance & strategy", or
+   "financial reporting".
+4. **`data` — data analytics:** contains "analyst" and "data", "analytics", "business
+   intelligence", or "BI".
 
-"Finance" on its own is not enough, because banks name business lines and advisory groups with it
-("Public Finance – Analyst", "Trade Finance – Client Service Analyst", "M&A and Corporate Finance –
-Analyst"). In the role: *Financial Analyst, Senior Data Analyst, FP&A Analyst, Analyst – Financial
-Planning & Analysis, Business Intelligence Analyst, Data Insights Analyst*. Not in it: *Data
-Scientist, Credit Analyst, Investment Banking Analyst, Financial Crimes Analyst, Cybersecurity Data
-Analyst*. The rule is applied when the history is built, so changing it re-labels every day of the
-history.
+Every role leaves out specialties that share the words (crime, AML, KYC / know your customer,
+security / cyber, data center, data entry) and **titles above entry level**: senior / sr, lead,
+principal, staff, manager, director, vice president / VP / AVP, head, chief, managing, supervisor,
+and levels III / 3 and up. A wealth relationship manager or client manager is a job, not a manager
+level, so it stays in.
+
+"Finance" on its own is not enough, because banks name business lines with it ("Public Finance –
+Analyst", "Trade Finance – Client Service Analyst"). In a role: *Financial Analyst, Data Analyst
+Intern, FP&A Analyst, Investment Banking Analyst, Wealth Management Client Associate, Associate
+Financial Advisor, Private Banker*. Not in one: *Senior Data Analyst, Investment Banking Associate,
+Credit Analyst, Corporate & Investment Banking – Trade Operations – Analyst, Private Wealth Advisor,
+Financial Crimes Analyst*. The rule is applied when the history is built, so changing it re-labels
+every day of the history.
+
+## The city rule (`watcher/area.py`)
+
+A posting's **`metro`** is the first of the six watched metro areas its location names: **Dallas**
+(with Plano, Irving, Frisco, Fort Worth, Westlake, Coppell, …), **Austin** (Round Rock, Cedar Park,
+…), **Houston** (The Woodlands, Sugar Land, Katy, Spring, …), **Kansas City** (Overland Park,
+Leawood, Olathe, …), **St. Louis** (Clayton, Creve Coeur, O'Fallon, Chesterfield, …) or **Chicago**
+(Riverwoods, Oak Brook, Naperville, Northbrook, Deerfield, …). Boards write places many ways
+("Dallas TX 1445", "Us - Tx - Houston", "OFallon Missouri", "US-Chicago"), so a place name counts
+only when the text around it agrees: a state written next to it must be one of that metro's states
+("Westlake OH", "Arlington, VA", "Dallas, GA" do not count); a name shared with towns elsewhere
+(Westlake, Arlington, Spring, Clayton, Addison, …) needs its state written; and a name that is only
+part of a longer one does not count ("Saint Louis Park", "Westlake Village", "Silver Spring",
+"Chicago Ave"). Remote-only postings get no metro. Workday shows a posting open in several places
+only under its primary location, so such a posting counts only if its primary location is watched.
+
+A posting is in **your search** (`in_search = true`) when it is in a role and has a metro.
 
 ## The pipeline
 
@@ -78,13 +152,47 @@ Each run takes the UTC date of the moment it starts and:
 2. **Builds the history** (`python -m watcher.build`) from the raw files alone (see below).
 3. **Writes the status file** (`python -m watcher.status`).
 4. **Opens the day's GitHub Issue** (`python -m watcher.issue`), titled with the date, listing the new
-   and the removed postings with links (role postings first), and closes the previous day's issue. It
-   is opened every day, even with no changes.
+   and the removed postings with links (your search first and in full, then your roles in other
+   cities, then everything else), and closes the previous day's issue. It is opened every day, even
+   with no changes.
 5. **Commits** the raw files, the history file, the status file and the run log.
 
 A run that finishes and commits is a successful run, even if some sources failed. A second run on the
 same day replaces that day's raw files and run log, rebuilds the history, and edits that day's issue
-instead of opening another, so each day counts once.
+instead of opening another, so each day counts once. One exception: a source that already has a
+successful raw file from earlier that day (from the home fetch) and that this run cannot fetch,
+because it fails or has no key here, keeps that file and its run-log entry; a failure adds a `note`
+to the entry ("kept the fetch from …; this run failed: …").
+
+## The home fetch
+
+`watcher/home.py` reads the boards GitHub's servers cannot: every source whose ATS is in
+`config.HOME_ATS` (Workday, and Adzuna when its key is set). A Windows scheduled task runs it every
+day at 8:00 AM (and as soon as the PC is on, if it was off then), in a clone of the repository made
+only for it. Each time it:
+
+1. waits while a daily GitHub run is queued or running (checked with `gh`), so the two never push at
+   the same time;
+2. fetches those boards;
+3. resets the clone to `origin/main`, saves the boards that answered into today's raw files and run
+   log (like `fetch --only`: other sources' files stay), rebuilds the history and status, commits
+   ("Home fetch <date>: …"), pushes, and updates today's issue;
+4. if the push is refused because the daily run pushed first, repeats step 3 on top of it without
+   fetching again.
+
+A board that fails at home changes nothing. Whichever of the two runs comes first in a UTC day, the
+day ends with both runs' boards, because the daily run keeps the home fetch's files (see above). The
+command refuses to run in a folder without a `.home-clone` file, because step 3 throws away local
+changes.
+
+Setup, once, in PowerShell from any copy of the repository:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\setup-home.ps1
+# optional, for Adzuna: put the free key in the home clone
+Set-Content $env:USERPROFILE\job-watcher-home\home.env "ADZUNA_APP_ID=<id>`nADZUNA_APP_KEY=<key>"
+Start-ScheduledTask -TaskName "Job Watcher home fetch"   # run it now; log: job-watcher-home\home-fetch.log
+```
 
 ### Build the history file from the raw files
 
@@ -98,7 +206,8 @@ workflow checks this on every push by rebuilding and comparing with the committe
 
 - every posting from every source is converted to the common columns (`watcher/normalize.py`); every
   posting the board returns is kept, not only the ones in the role;
-- each posting is marked in the role or not with the title rule;
+- each posting is labelled with the title rule (`in_role`, `role`), the city rule (`metro`) and
+  both (`in_search`), from its latest title and location;
 - a posting seen for the first time gets that day as `first_seen`;
 - every posting its source lists that day gets that day as `last_seen`;
 - an open posting is marked `removed`, with that day as `removed_date`, when its source has a raw file
@@ -119,6 +228,9 @@ workflow checks this on every push by rebuilding and comparing with the committe
 | `posted_date` | the board's posting date, UTC (first non-empty value seen); empty when the board gives none |
 | `url` | the posting's page, where you apply |
 | `in_role` | `true` / `false`, the title rule |
+| `role` | which role: `ib`, `wealth`, `finance`, `data`, or empty |
+| `metro` | which watched metro area: `Dallas`, `Austin`, `Houston`, `Kansas City`, `St. Louis`, `Chicago`, or empty |
+| `in_search` | `true` / `false`: in a role **and** in a watched metro |
 | `first_run` | `true` if the posting was listed in its source's first raw file (already open when watching began) |
 | `first_seen`, `last_seen` | first and latest date its source listed it |
 | `status`, `removed_date` | `open` or `removed`, and the date it was removed |
@@ -128,8 +240,9 @@ All dates are UTC dates written `YYYY-MM-DD`.
 **`data/status.json`** describes the latest run: `run_time` (UTC), `run_date`, `first_run_date` (date of
 the earliest raw file), `days_with_success` (number of different dates with a raw file), `open`,
 `new_today` (first seen in the latest run, first-run postings left out), `removed_today`, `in_role` (the
-same three counts for the role), and `sources` (one entry per source: `name`, `employer`, `ats`, `ok`,
-`count`, `error`).
+same three counts for the roles, any city), `in_search` (the same three counts for your search),
+`search` (the role labels and metro names), and `sources` (one entry per source: `name`, `employer`,
+`ats`, `ok`, `count`, `error`, and `note` when a file was kept from an earlier fetch that day).
 
 **`data/raw/<date>/<source>.json.gz`** is one envelope per source per day:
 `{source, employer, ats, board, board_url, search, fetched_at, responses: [{request, json}, ...]}`,
@@ -149,6 +262,9 @@ One exception keeps the repository small: Workday repeats its whole filter menu 
 | SmartRecruiters | `id` | `name` | `location.fullLocation` (or city, region, country) | `department.label` | `releasedDate` | `jobs.smartrecruiters.com/<company>/<id>` |
 | Workday | requisition ID at the end of `externalPath` | `title` | `locationsText`; for "3 Locations", the primary location from the link | (none) | from "Posted N Days Ago" and the fetch date; "30+ Days Ago" is empty | board URL + `externalPath` |
 | Oracle HCM | `Id` | `Title` | `PrimaryLocation` | `JobFunction` or `JobFamily` | `PostedDate` | candidate-experience URL + `/job/<Id>` |
+| Adzuna | `id` | `title` (search highlighting removed) | `location.area`: "<place>, <state>" | `category.label` | `created` | `redirect_url` |
+
+For Adzuna, `employer` is the ad's own `company.display_name`, not the source's.
 
 Text is trimmed to one line. Locations are tidied so boards can be compared: a trailing
 "United States" is dropped, US state names become codes ("Purchase, New York" → "Purchase, NY"),
@@ -161,15 +277,15 @@ with a light and a dark theme. Each page loads `data/history.csv` and `data/stat
 and does its calculations there.
 
 - **Today** (`index.html`): time of the last run, the status of every source, the four counts from
-  the status file (days with a successful run, open, new today, removed today), and the new and
-  removed postings of the latest run.
-- **Browse** (`browse.html`): open postings, with a switch between the role (default) and all
-  postings, filters for employer, location and days open, a title search, a sort by first-seen date,
+  the status file (days with a successful run, open, new today, removed today, each with the count
+  in your search), and the new and removed postings of the latest run (your search shown first).
+- **Browse** (`browse.html`): open postings, with a switch between your search (default) and all
+  postings, filters for role, city, employer, location and days open, a title search, a sort by first-seen date,
   an Apply link on every posting, and a star that saves a posting to a shortlist kept in the browser
   (`localStorage`), which survives a reload.
 - **Market** (`market.html`): six sections computed from the history file, each with a heading that
   states the finding, a paragraph and a chart (plus a table of the numbers): new postings per day
-  (all and in the role), removed postings per day, open postings per employer, median days open,
+  (all and in your search), removed postings per day, open postings per employer, median days open,
   the share removed within seven days, and top locations. First-run postings are left out where the
   definitions say so.
 
@@ -186,9 +302,10 @@ python -m pytest
 
 The pytest suite covers the conversion of each of the six ATS formats to the common columns
 (`tests/test_normalize.py`, using raw fixtures in `tests/fixtures/`), the title rule
-(`tests/test_role.py`), the first-seen, last-seen, removed and reopened logic and reproducible
-rebuilds (`tests/test_history.py`), failure isolation and same-day reruns in the fetcher
-(`tests/test_fetch.py`), and the status file and issue body (`tests/test_status_issue.py`).
+(`tests/test_role.py`), the city rule (`tests/test_area.py`), the first-seen, last-seen, removed and
+reopened logic and reproducible rebuilds (`tests/test_history.py`), failure isolation and same-day
+reruns in the fetcher (`tests/test_fetch.py`), Adzuna, Workday filters and the home fetch
+(`tests/test_new_sources.py`), and the status file and issue body (`tests/test_status_issue.py`).
 `.github/workflows/tests.yml` runs them on every push and after every daily run.
 
 ## Run it locally
@@ -210,23 +327,29 @@ python -m http.server                 # then open http://localhost:8000
 | `README.md` | This document. |
 | `requirements.txt` | Python dependencies: `requests` (HTTP) and `pytest` (tests). |
 | `pytest.ini` | pytest settings: test folder and import path. |
-| `.gitignore` | Keeps the virtual environment, caches and `scratch/` out of git. |
+| `.gitignore` | Keeps the virtual environment, caches, `scratch/`, and the home fetch's marker, key file and log out of git. |
 | `.gitattributes` | LF line endings everywhere (so the history rebuilds byte-identically on any OS); `.gz`/`.png` are binary. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are, without Jekyll. |
 | `watcher/__init__.py` | Marks `watcher` as a Python package. |
-| `watcher/config.py` | The watch list (20 sources with ATS, board and search term), paths, site URL, the 5,000 cap. |
+| `watcher/config.py` | The watch list (35 sources with ATS, board, search term or filters), the Adzuna searches, the boards read at home, paths, site URL, the 5,000 cap. |
 | `watcher/fetch.py` | Step 1: one fetcher per ATS (paging, retries, completeness checks); writes raw files and the run log. |
 | `watcher/normalize.py` | One converter per ATS from a raw file to the common columns; date and location cleaning. |
-| `watcher/role.py` | The title rule. |
+| `watcher/role.py` | The title rule: four roles at entry level. |
+| `watcher/area.py` | The city rule: the six metro areas. |
+| `watcher/home.py` | The home fetch: reads the Workday boards (and Adzuna) from a home PC and pushes them. |
+| `scripts/setup-home.ps1` | One-time setup of the home fetch: its own clone, a virtual environment, the scheduled task. |
+| `scripts/home-fetch.ps1` | What the scheduled task runs: the home fetch, logged to `home-fetch.log`. |
 | `watcher/build.py` | Step 2: replays the raw files into `data/history.csv`. |
 | `watcher/status.py` | Step 3: writes `data/status.json`. |
 | `watcher/issue.py` | Step 4: opens or updates the day's GitHub Issue and closes the previous one. |
 | `watcher/run.py` | Runs steps 1–3 (and optionally 4) in one command. |
 | `tests/conftest.py` | Test helpers that write small raw files and run logs into a temporary folder. |
 | `tests/test_normalize.py` | Conversion of each ATS to the common columns; location, date and Workday helpers. |
-| `tests/test_role.py` | Titles in and out of the role. |
+| `tests/test_role.py` | Titles in and out of each role, and above entry level. |
+| `tests/test_area.py` | Location texts in and out of each metro area. |
+| `tests/test_new_sources.py` | Adzuna (conversion, paging, keys never saved), Workday filters and cap, keeping the home fetch's files, the home fetch's guards. |
 | `tests/test_history.py` | first_seen / last_seen / removed / reopened / first_run, sorting, reproducible rebuild. |
-| `tests/test_fetch.py` | A failing source is isolated; empty boards fail; same-day reruns replace files; 5,000 cap. |
+| `tests/test_fetch.py` | A failing source is isolated; empty boards fail; same-day reruns replace files but keep an earlier good file for a failing source; 5,000 cap. |
 | `tests/test_status_issue.py` | Status counts and the daily issue body (links, empty days, truncation). |
 | `tests/fixtures/*.json` | One sample raw file per ATS (greenhouse, lever, ashby, smartrecruiters, workday, oracle). |
 | `tests/fixtures/make_fixtures.py` | Regenerates those fixtures. |

@@ -16,9 +16,14 @@ source order within a date) and replays them:
 
 A source with no raw file for a date (it failed that day) changes nothing.
 The descriptive columns take the latest listing's values, except posted_date,
-which keeps the first non-empty value. in_role applies the title rule
-(role.py) to the final title, so a rule change reaches every day of the
-history. Rows are sorted by posting_id. The same raw files always produce the
+which keeps the first non-empty value. Three rules label every posting,
+applied to its final title and location, so a rule change reaches every day
+of the history:
+
+  in_role    the title is one of the watched roles at entry level (role.py),
+             and role says which: ib, wealth, finance or data;
+  metro      the watched metro area the location names (area.py), or empty;
+  in_search  both: a watched role in a watched metro area. Rows are sorted by posting_id. The same raw files always produce the
 same file, byte for byte.
 """
 from __future__ import annotations
@@ -33,10 +38,11 @@ from pathlib import Path
 from . import config
 from .fetch import read_raw
 from .normalize import normalize
-from .role import in_role
+from .area import metro_of
+from .role import role_of
 
 COLUMNS = ["posting_id", "source", "source_id", "employer", "title", "location", "department",
-           "posted_date", "url", "in_role", "first_run", "first_seen", "last_seen", "status",
+           "posted_date", "url", "in_role", "role", "metro", "in_search", "first_run", "first_seen", "last_seen", "status",
            "removed_date"]
 
 _DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -87,7 +93,10 @@ def build_history(raw_dir: Path) -> list[dict]:
             apply_day(history, open_ids, first_day, day, read_raw(path))
     rows = sorted(history.values(), key=lambda r: r["posting_id"])
     for row in rows:
-        row["in_role"] = in_role(row["title"])
+        row["role"] = role_of(row["title"])
+        row["metro"] = metro_of(row["location"])
+        row["in_role"] = bool(row["role"])
+        row["in_search"] = bool(row["role"] and row["metro"])
     return rows
 
 
@@ -119,7 +128,9 @@ def main(argv: list[str] | None = None) -> int:
     write_history(rows, args.data_dir / "history.csv")
     n_open = sum(r["status"] == "open" for r in rows)
     n_role = sum(r["in_role"] and r["status"] == "open" for r in rows)
-    print(f"history.csv: {len(rows)} postings, {n_open} open, {n_role} open in role")
+    n_search = sum(r["in_search"] and r["status"] == "open" for r in rows)
+    print(f"history.csv: {len(rows)} postings, {n_open} open, {n_role} open in role, "
+          f"{n_search} open in your search (role and city)")
     return 0
 
 

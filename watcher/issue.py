@@ -5,7 +5,10 @@
 
 The issue is titled with the run date (YYYY-MM-DD) and lists the postings
 first seen that day (first-run postings left out) and the postings removed
-that day, each with a link. It is opened every day, even with no changes. A
+that day, each with a link. Each list puts your search first (a watched role
+in a watched metro, always listed in full), then the watched roles in other
+cities, then everything else; the last two are shortened when the body would
+be too long. It is opened every day, even with no changes. A
 second run on the same date edits that date's issue instead of opening a new
 one. Every other open daily issue is closed.
 """
@@ -20,7 +23,9 @@ from pathlib import Path
 import requests
 
 from . import config
+from .area import METROS
 from .build import read_history
+from .role import ROLES
 
 LABEL = "daily-report"
 API = "https://api.github.com"
@@ -33,7 +38,9 @@ def _md(text: str) -> str:
 
 def _line(row: dict) -> str:
     where = f" · {_md(row['location'])}" if row["location"] else ""
-    return f"- [{_md(row['title'])}]({row['url']}) — {_md(row['employer'])}{where}"
+    role = f" · _{ROLES[row['role']]}_" if row.get("role") in ROLES else ""
+    via = " · via [Adzuna](https://www.adzuna.com)" if row["source"] == "adzuna" else ""
+    return f"- [{_md(row['title'])}]({row['url']}) — {_md(row['employer'])}{where}{role}{via}"
 
 
 def _sorted(rows: list[dict]) -> list[dict]:
@@ -57,18 +64,22 @@ def render(status: dict, rows: list[dict], site_url: str, limit: int = BODY_LIMI
     gone = _sorted([r for r in rows if r["removed_date"] == day])
     ok = [s for s in status["sources"] if s["ok"]]
     failed = [s for s in status["sources"] if not s["ok"]]
-    role = status["in_role"]
+    role, mine = status["in_role"], status["in_search"]
+    roles = ", ".join(label.lower() for label in ROLES.values())
 
     head = [
         f"Run at **{status['run_time'].replace('T', ' ').replace('Z', ' UTC')}** · "
         f"{len(ok)}/{len(status['sources'])} sources ok · "
         f"[Today]({site_url}) · [Browse]({site_url}browse.html) · [Market]({site_url}market.html)",
         "",
-        "| | All postings | Financial / data analyst |",
-        "|---|---:|---:|",
-        f"| Open | {status['open']:,} | {role['open']:,} |",
-        f"| New today | {status['new_today']:,} | {role['new_today']:,} |",
-        f"| Removed today | {status['removed_today']:,} | {role['removed_today']:,} |",
+        f"**Your search:** entry-level {roles} roles in {', '.join(METROS)}.",
+        "",
+        "| | All postings | Your roles, any city | Your search |",
+        "|---|---:|---:|---:|",
+        f"| Open | {status['open']:,} | {role['open']:,} | {mine['open']:,} |",
+        f"| New today | {status['new_today']:,} | {role['new_today']:,} | {mine['new_today']:,} |",
+        f"| Removed today | {status['removed_today']:,} | {role['removed_today']:,} "
+        f"| {mine['removed_today']:,} |",
         "",
     ]
     if failed:
@@ -76,12 +87,15 @@ def render(status: dict, rows: list[dict], site_url: str, limit: int = BODY_LIMI
         head += [f"- {s['employer']} ({s['ats']}): {s['error']}" for s in failed] + [""]
 
     def body(cap_new: int | None, cap_gone: int | None) -> str:
-        parts = head + [f"## New postings ({len(new)})", ""]
-        parts += _section("Financial / data analyst", [r for r in new if r["in_role"] == "true"])
-        parts += _section("Other roles", [r for r in new if r["in_role"] != "true"], cap_new)
-        parts += [f"## Removed postings ({len(gone)})", ""]
-        parts += _section("Financial / data analyst", [r for r in gone if r["in_role"] == "true"])
-        parts += _section("Other roles", [r for r in gone if r["in_role"] != "true"], cap_gone)
+        parts = list(head)
+        for heading, listed, cap in (("New postings", new, cap_new),
+                                     ("Removed postings", gone, cap_gone)):
+            parts += [f"## {heading} ({len(listed)})", ""]
+            parts += _section("Your search", [r for r in listed if r["in_search"] == "true"])
+            parts += _section("Your roles in other cities",
+                              [r for r in listed if r["in_role"] == "true" and r["in_search"] != "true"],
+                              cap)
+            parts += _section("Other postings", [r for r in listed if r["in_role"] != "true"], cap)
         return "\n".join(parts).rstrip() + "\n"
 
     text = body(None, None)

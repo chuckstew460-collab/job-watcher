@@ -70,13 +70,28 @@ def test_empty_board_counts_as_a_failure(boards, tmp_path):
 
 
 def test_second_run_same_day_replaces_the_days_files(boards, tmp_path):
-    boards.update(a=["X"], b=["Y"])
-    fetch.run(tmp_path, [src("a"), src("b")], now=NOW)
-    boards.update(b=RuntimeError("down"))
-    log = fetch.run(tmp_path, [src("a"), src("b")], now=NOW.replace(hour=20))
-    assert [p.name for p in (tmp_path / "raw" / DAY).iterdir()] == ["a.json.gz"]
+    boards.update(a=["X"], b=["Y"], c=RuntimeError("down"))
+    fetch.run(tmp_path, [src("a"), src("b"), src("c")], now=NOW)
+    (tmp_path / "raw" / DAY / "stale.json.gz").write_bytes(b"")  # not in this run: removed
+    boards.update(a=["X", "Z"])
+    log = fetch.run(tmp_path, [src("a"), src("b"), src("c")], now=NOW.replace(hour=20))
+    assert sorted(p.name for p in (tmp_path / "raw" / DAY).iterdir()) == ["a.json.gz", "b.json.gz"]
     assert log["run_time"] == "2026-11-09T20:05:00Z"
-    assert [r["ok"] for r in log["sources"]] == [True, False]
+    assert [(r["name"], r["ok"], r["count"]) for r in log["sources"]] == [
+        ("a", True, 2), ("b", True, 1), ("c", False, 0)]
+
+
+def test_failing_source_keeps_its_earlier_good_file_from_the_same_day(boards, tmp_path):
+    # the home fetch saved b in the morning; the daily run later cannot reach b
+    boards.update(b=["Y", "W"])
+    fetch.run(tmp_path, [src("b")], now=NOW, whole_day=False)
+    boards.update(a=["X"], b=requests.HTTPError("429 Client Error: Too Many Requests"))
+    log = fetch.run(tmp_path, [src("a"), src("b")], now=NOW.replace(hour=20))
+    assert sorted(p.name for p in (tmp_path / "raw" / DAY).iterdir()) == ["a.json.gz", "b.json.gz"]
+    assert read_raw(tmp_path / "raw" / DAY / "b.json.gz")["fetched_at"] == "2026-11-09T13:05:00Z"
+    b = {r["name"]: r for r in log["sources"]}["b"]
+    assert b["ok"] and b["count"] == 2 and b["error"] == ""
+    assert "kept the fetch from 2026-11-09T13:05:00Z" in b["note"] and "429" in b["note"]
 
 
 def test_partial_run_replaces_only_named_sources(boards, tmp_path):

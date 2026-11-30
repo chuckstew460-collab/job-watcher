@@ -4,7 +4,7 @@
 //
 // Definitions (first-run postings were already open when the tool started
 // watching their board, so their start date is unknown):
-//   1. new per day      first_seen = day, first_run = false (all, and in role)
+//   1. new per day      first_seen = day, first_run = false (all, and in your search)
 //   2. removed per day  removed_date = day
 //   3. open by employer status = open
 //   4. days open        removed, not first-run: removed_date - first_seen; median
@@ -49,7 +49,7 @@ function render(rows) {
   const fresh = rows.filter((r) => !r.first_run);          // start date known
   const open = rows.filter((r) => r.status === "open");
   const removed = rows.filter((r) => r.status === "removed");
-  const roleRows = rows.filter((r) => r.in_role);
+  const roleRows = rows.filter((r) => r.in_search);
 
   const head = h("div", { class: "page-head" },
     h("p", { class: "eyebrow", text: `Market · ${fmtDayYear(first)} to ${fmtDayYear(last)}` }),
@@ -64,7 +64,7 @@ function render(rows) {
 
   // ------------------------------------------------------------ 1. new per day
   const newAll = countBy(fresh, "first_seen");
-  const newRole = countBy(fresh.filter((r) => r.in_role), "first_seen");
+  const newRole = countBy(fresh.filter((r) => r.in_search), "first_seen");
   const series1 = days.map((d) => ({ day: d, all: newAll.get(d) || 0, role: newRole.get(d) || 0 }));
   const afterFirst = series1.slice(1);
   const totNew = afterFirst.reduce((a, d) => a + d.all, 0);
@@ -78,28 +78,28 @@ function render(rows) {
   } else {
     const avg = totNew / afterFirst.length, avgRole = totNewRole / afterFirst.length;
     const peak = afterFirst.reduce((a, b) => (b.all > a.all ? b : a));
-    const [t1, c1] = chartBox("All postings", ALL), [t2, c2] = chartBox("Your role (financial / data analyst)", ROLE);
+    const [t1, c1] = chartBox("All postings", ALL), [t2, c2] = chartBox("Your search (your searchs in your cities)", ROLE);
     s1 = section(1, "s1",
-      `About ${fmt(Math.round(avg))} new postings appear each day, ${avgRole < 1 ? avgRole.toFixed(1) : fmt(Math.round(avgRole))} of them in your role`,
+      `About ${fmt(Math.round(avg))} new postings appear each day, ${avgRole < 1 ? avgRole.toFixed(1) : fmt(Math.round(avgRole))} of them in your search`,
       `Postings first seen on each day, leaving out first-run postings. Over the ${plural(afterFirst.length, "day")} `
       + `after the first run (${fmtDay(first)}), the boards added ${fmt(totNew)} new postings, ${fmt(totNewRole)} `
-      + `in your role. The busiest day was ${fmtDay(peak.day)} with ${fmt(peak.all)}. The first day shows zero `
+      + `in your search. The busiest day was ${fmtDay(peak.day)} with ${fmt(peak.all)}. The first day shows zero `
       + "because everything listed then was already open. The two charts have their own scales.",
       h("div", { class: "multiples" }, h("div", {}, t1, c1), h("div", {}, t2, c2)),
       tableView([{ key: "date", label: "Date" }, { key: "all", label: "New, all postings", num: true },
-                 { key: "role", label: "New, your role", num: true }],
+                 { key: "role", label: "New, your search", num: true }],
                 series1.map((d) => ({ date: d.day, all: d.all, role: d.role }))));
     queueMicrotask(() => {
       columns(c1, { labels: days, values: series1.map((d) => d.all), color: ALL, name: "new postings", fmtLabel: fmtDay });
-      columns(c2, { labels: days, values: series1.map((d) => d.role), color: ROLE, name: "new in your role", fmtLabel: fmtDay });
+      columns(c2, { labels: days, values: series1.map((d) => d.role), color: ROLE, name: "new in your search", fmtLabel: fmtDay });
     });
   }
 
   // ------------------------------------------------------------ 2. removed per day
   const remAll = countBy(removed, "removed_date");
-  const remRole = countBy(removed.filter((r) => r.in_role), "removed_date");
+  const remRole = countBy(removed.filter((r) => r.in_search), "removed_date");
   const series2 = days.map((d) => ({ day: d, all: remAll.get(d) || 0, role: remRole.get(d) || 0 }));
-  const totRem = removed.length, totRemRole = removed.filter((r) => r.in_role).length;
+  const totRem = removed.length, totRemRole = removed.filter((r) => r.in_search).length;
   let s2;
   if (!totRem) {
     s2 = section(2, "s2", "No postings have been removed yet",
@@ -108,25 +108,25 @@ function render(rows) {
   } else {
     const span = Math.max(1, watched - 1);
     const peak = series2.reduce((a, b) => (b.all > a.all ? b : a));
-    const [t1, c1] = chartBox("All postings", ALL), [t2, c2] = chartBox("Your role (financial / data analyst)", ROLE);
+    const [t1, c1] = chartBox("All postings", ALL), [t2, c2] = chartBox("Your search (your searchs in your cities)", ROLE);
     s2 = section(2, "s2",
-      `About ${fmt(Math.round(totRem / span))} postings come down each day, ${fmt(totRemRole)} in your role so far`,
+      `About ${fmt(Math.round(totRem / span))} postings come down each day, ${fmt(totRemRole)} in your search so far`,
       `Postings with a removed date on each day: the board answered that day but no longer listed them. `
       + `${fmt(totRem)} postings are currently removed (a posting that is listed again reopens and loses its `
       + `removed date). The most removals came on ${fmtDay(peak.day)}, with ${fmt(peak.all)}.`,
       h("div", { class: "multiples" }, h("div", {}, t1, c1), h("div", {}, t2, c2)),
       tableView([{ key: "date", label: "Date" }, { key: "all", label: "Removed, all postings", num: true },
-                 { key: "role", label: "Removed, your role", num: true }],
+                 { key: "role", label: "Removed, your search", num: true }],
                 series2.map((d) => ({ date: d.day, all: d.all, role: d.role }))));
     queueMicrotask(() => {
       columns(c1, { labels: days, values: series2.map((d) => d.all), color: ALL, name: "removed", fmtLabel: fmtDay });
-      columns(c2, { labels: days, values: series2.map((d) => d.role), color: ROLE, name: "removed in your role", fmtLabel: fmtDay });
+      columns(c2, { labels: days, values: series2.map((d) => d.role), color: ROLE, name: "removed in your search", fmtLabel: fmtDay });
     });
   }
 
   // ------------------------------------------------------------ 3. open per employer
   const empAll = countBy(open, "employer");
-  const empRole = countBy(open.filter((r) => r.in_role), "employer");
+  const empRole = countBy(open.filter((r) => r.in_search), "employer");
   const employers = [...empAll].map(([employer, n]) => ({ employer, n, role: empRole.get(employer) || 0 }))
     .sort((a, b) => b.n - a.n || a.employer.localeCompare(b.employer));
   const topEmp = employers[0];
@@ -135,15 +135,15 @@ function render(rows) {
   const s3 = section(3, "s3",
     `${topEmp.employer} has the most open postings: ${fmt(topEmp.n)} of ${fmt(open.length)}`,
     `Open postings at each employer as of the last run (${fmtDay(last)}). ${topEmp.employer} alone lists `
-    + `${pct(topEmp.n / open.length)} of everything open. In your role, ${topRoleEmp.employer} leads with `
+    + `${pct(topEmp.n / open.length)} of everything open. In your search, ${topRoleEmp.employer} leads with `
     + `${fmt(topRoleEmp.role)} open postings. JPMorgan Chase is read with the search term "analyst" because its `
-    + "full board lists more than 5,000 postings; hover a bar for the in-role count.",
+    + "full board lists more than 5,000 postings; hover a bar for the in-search count.",
     c3,
     tableView([{ key: "employer", label: "Employer" }, { key: "n", label: "Open postings", num: true },
-               { key: "role", label: "Open in your role", num: true }], employers));
+               { key: "role", label: "Open in your search", num: true }], employers));
   queueMicrotask(() => hbars(c3, {
     items: employers.map((e) => ({ label: e.employer, value: e.n,
-      extra: [{ value: fmt(e.role), label: "in your role", color: ROLE }] })),
+      extra: [{ value: fmt(e.role), label: "in your search", color: ROLE }] })),
     color: ALL, name: "open postings" }));
 
   // ------------------------------------------------------------ 4. days open
@@ -159,13 +159,13 @@ function render(rows) {
     const maxD = Math.max(...durations);
     const bins = Array.from({ length: maxD }, (_, i) => i + 1);
     const hist = countBy(durations.map((d) => ({ d })), "d");
-    const roleDur = removed.filter((r) => !r.first_run && r.in_role).map((r) => daysBetween(r.first_seen, r.removed_date));
+    const roleDur = removed.filter((r) => !r.first_run && r.in_search).map((r) => daysBetween(r.first_seen, r.removed_date));
     const c4 = h("div", { class: "chart" });
     s4 = section(4, "s4",
       `Postings that closed stayed up a median of ${plural(med, "day")}`,
       `For the ${fmt(durations.length)} removed postings that are not first-run postings, days open is the `
       + `removed date minus the first-seen date. The median is ${plural(med, "day")}`
-      + (roleDur.length ? ` (${plural(median(roleDur), "day")} for the ${fmt(roleDur.length)} in your role)` : "")
+      + (roleDur.length ? ` (${plural(median(roleDur), "day")} for the ${fmt(roleDur.length)} in your search)` : "")
       + `. The history is ${plural(watched, "day")} long, so no posting can show more than `
       + `${plural(watched - 1, "day")} yet; the median will rise as longer-lived postings close.`,
       h("div", { class: "chart-title" }, h("span", { class: "key", style: `background:${ALL}` }),
@@ -208,23 +208,23 @@ function render(rows) {
       `Among the ${fmt(sAll.n)} postings that are not first-run postings and were first seen on or before `
       + `${fmtDay(cutoff)} (at least seven days before the last run), ${fmt(sAll.quick)} were removed seven `
       + "days or less after they were first seen."
-      + (sRole.n ? ` In your role the share is ${pct(sRole.quick / sRole.n)} of ${fmt(sRole.n)}.` : ""),
+      + (sRole.n ? ` In your search the share is ${pct(sRole.quick / sRole.n)} of ${fmt(sRole.n)}.` : ""),
       c5,
       tableView([{ key: "scope", label: "Postings" }, { key: "n", label: "Eligible", num: true },
                  { key: "quick", label: "Removed ≤ 7 days", num: true }, { key: "later", label: "Removed > 7 days", num: true },
                  { key: "open", label: "Still open", num: true }, { key: "share", label: "Share ≤ 7 days", num: true }],
                 [{ scope: "All postings", ...sAll, share: pct(sAll.quick / sAll.n, 1) },
-                 { scope: "Your role", ...sRole, share: sRole.n ? pct(sRole.quick / sRole.n, 1) : "–" }]));
+                 { scope: "Your search", ...sRole, share: sRole.n ? pct(sRole.quick / sRole.n, 1) : "–" }]));
     queueMicrotask(() => segmented(c5, {
       rows: [{ label: "All postings", note: `${fmt(sAll.n)} eligible`, parts: parts(sAll) },
-             ...(sRole.n ? [{ label: "Your role", note: `${fmt(sRole.n)} eligible`, parts: parts(sRole) }] : [])],
+             ...(sRole.n ? [{ label: "Your search", note: `${fmt(sRole.n)} eligible`, parts: parts(sRole) }] : [])],
       legend: parts(sAll) }));
   }
 
   // ------------------------------------------------------------ 6. top locations
   const withLoc = open.filter((r) => r.location);
   const locAll = countBy(withLoc, "location");
-  const locRole = countBy(withLoc.filter((r) => r.in_role), "location");
+  const locRole = countBy(withLoc.filter((r) => r.in_search), "location");
   const locs = [...locAll].map(([location, n]) => ({ location, n, role: locRole.get(location) || 0 }))
     .sort((a, b) => b.n - a.n || a.location.localeCompare(b.location));
   const top = locs.slice(0, 12);
@@ -235,14 +235,14 @@ function render(rows) {
     `${top[0].location} has the most open postings: ${fmt(top[0].n)}`,
     `Open postings grouped by location as the boards write it (tidied: US states shortened, "United States" `
     + `dropped). The top ${top.length} of ${fmt(locs.length)} locations hold ${pct(topShare)} of open postings. `
-    + `For your role, ${roleTop.location} leads with ${fmt(roleTop.role)}. A posting open in several places counts `
+    + `For your search, ${roleTop.location} leads with ${fmt(roleTop.role)}. A posting open in several places counts `
     + "once, under its primary location.",
     c6,
     tableView([{ key: "location", label: "Location" }, { key: "n", label: "Open postings", num: true },
-               { key: "role", label: "Open in your role", num: true }], locs.slice(0, 50), "Show the top 50"));
+               { key: "role", label: "Open in your search", num: true }], locs.slice(0, 50), "Show the top 50"));
   queueMicrotask(() => hbars(c6, {
     items: top.map((l) => ({ label: l.location, value: l.n,
-      extra: [{ value: fmt(l.role), label: "in your role", color: ROLE }] })),
+      extra: [{ value: fmt(l.role), label: "in your search", color: ROLE }] })),
     color: ALL, name: "open postings" }));
 
   app.replaceChildren(head, s1, s2, s3, s4, s5, s6);

@@ -79,11 +79,23 @@ def test_removal_only_touches_its_own_source(put, data_dir):
 
 def test_latest_title_wins_and_in_role_follows_it(put, data_dir):
     put(D1, "acme", [(1, "Analyst")])
-    put(D2, "acme", [(1, "Senior Data Analyst", "Chicago, IL")])
+    put(D2, "acme", [(1, "Data Analyst", "Chicago, IL")])
     row = history(data_dir)["acme:1"]
-    assert row["title"] == "Senior Data Analyst"
+    assert row["title"] == "Data Analyst"
     assert row["location"] == "Chicago, IL"
-    assert row["in_role"] is True
+    assert row["in_role"] is True and row["role"] == "data"
+    assert row["metro"] == "Chicago" and row["in_search"] is True
+
+
+def test_in_search_needs_both_a_watched_role_and_a_watched_metro(put, data_dir):
+    put(D1, "acme", [(1, "Data Analyst", "Plano, TX"), (2, "Data Analyst", "New York, NY"),
+                     (3, "Teller", "Houston, TX"), (4, "Investment Banking Analyst", "Houston"),
+                     (5, "Senior Data Analyst", "Chicago, IL")])
+    h = history(data_dir)
+    got = [(h[f"acme:{i}"]["role"], h[f"acme:{i}"]["metro"], h[f"acme:{i}"]["in_search"])
+           for i in range(1, 6)]
+    assert got == [("data", "Dallas", True), ("data", "", False), ("", "Houston", False),
+                   ("ib", "Houston", True), ("", "Chicago", False)]
 
 
 def test_posted_date_keeps_first_value(data_dir, make_env):
@@ -130,7 +142,7 @@ def test_rebuild_reproduces_the_same_file(put, data_dir):
 def test_title_rule_change_applies_to_every_day(put, data_dir, monkeypatch):
     put(D1, "acme", [(1, "Teller")])
     put(D2, "acme", [(2, "Data Analyst")])
-    monkeypatch.setattr(build, "in_role", lambda title: "Teller" in title)
+    monkeypatch.setattr(build, "role_of", lambda title: "data" if "Teller" in title else "")
     h = history(data_dir)
     assert h["acme:1"]["in_role"] is True and h["acme:2"]["in_role"] is False
 

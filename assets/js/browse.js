@@ -2,13 +2,14 @@
 // days open), title search, sort by first-seen date, apply links, and a
 // starred shortlist saved in this browser.
 import { initChrome, h, icon, loadHistory, fmt, fmtDay, daysBetween, lastRunDate, shortlist,
-         plural, errorBox } from "./common.js";
+         plural, errorBox, ROLE_LABELS, METROS, viaAdzuna } from "./common.js";
 
 initChrome("browse.html");
 const app = document.getElementById("app");
 const PAGE = 60;
 
-const state = { scope: "role", q: "", employer: "", location: "", days: "any", sort: "newest", limit: PAGE };
+const state = { scope: "role", q: "", role: "", metro: "", employer: "", location: "", days: "any",
+                sort: "newest", limit: PAGE };
 
 
 function daysOpen(r, last) {
@@ -43,7 +44,7 @@ function render(rows) {
   // ------------------------------------------------------------ controls
   const scopeBtns = {
     role: h("button", { type: "button" }, h("span", { class: "dot role" }),
-      `Your role ${fmt(open.filter((r) => r.in_role).length)}`),
+      `Your search ${fmt(open.filter((r) => r.in_search).length)}`),
     all: h("button", { type: "button" }, h("span", { class: "dot all" }), `All postings ${fmt(open.length)}`),
     starred: h("button", { type: "button" }, icon("star", "state-icon"), h("span", { id: "star-count" })),
   };
@@ -52,6 +53,12 @@ function render(rows) {
   }
   const search = h("input", { type: "search", id: "q", placeholder: "e.g. FP&A, SQL, intern", autocomplete: "off" });
   search.addEventListener("input", () => { state.q = search.value.trim().toLowerCase(); state.limit = PAGE; paint(); });
+  const roleSel = h("select", { id: "role" }, h("option", { value: "", text: "All roles" }),
+    Object.entries(ROLE_LABELS).map(([k, label]) => h("option", { value: k, text: label })));
+  roleSel.addEventListener("change", () => { state.role = roleSel.value; state.limit = PAGE; paint(); });
+  const metroSel = h("select", { id: "metro" }, h("option", { value: "", text: "Any city" }),
+    METROS.map((m) => h("option", { value: m, text: m })));
+  metroSel.addEventListener("change", () => { state.metro = metroSel.value; state.limit = PAGE; paint(); });
   const empSel = h("select", { id: "emp" }, h("option", { value: "", text: "All employers" }),
     employers.map((e) => h("option", { value: e, text: e })));
   empSel.addEventListener("change", () => { state.employer = empSel.value; state.limit = PAGE; paint(); });
@@ -72,8 +79,9 @@ function render(rows) {
   sortSel.addEventListener("change", () => { state.sort = sortSel.value; paint(); });
   const clear = h("button", { type: "button", class: "more-btn", style: "margin:0" }, "Clear filters");
   clear.addEventListener("click", () => {
-    Object.assign(state, { q: "", employer: "", location: "", days: "any", limit: PAGE });
-    search.value = ""; empSel.value = ""; locInput.value = ""; daysSel.value = "any";
+    Object.assign(state, { q: "", role: "", metro: "", employer: "", location: "", days: "any", limit: PAGE });
+    search.value = ""; roleSel.value = ""; metroSel.value = ""; empSel.value = ""; locInput.value = "";
+    daysSel.value = "any";
     paint();
   });
 
@@ -89,12 +97,15 @@ function render(rows) {
       h("p", { class: "eyebrow", text: `Browse · as of ${fmtDay(last)}` }),
       h("h1", { text: "Open postings" }),
       h("p", { class: "lede", text: `${fmt(open.length)} postings are open at ${employers.length} employers. `
+        + "Your search is the entry-level roles below in your six cities. "
         + "Star a posting to keep it on your shortlist; the shortlist is saved in this browser." })),
     h("div", { class: "card" },
       h("div", { class: "segmented", role: "group", "aria-label": "Which postings", style: "margin-bottom:14px" },
         Object.values(scopeBtns)),
       h("div", { class: "controls" },
         field("Search titles", "q", search, "grow"),
+        field("Role", "role", roleSel, "w-days"),
+        field("City", "metro", metroSel, "w-days"),
         field("Employer", "emp", empSel, "w-emp"),
         field("Location", "loc", h("div", { style: "display:contents" }, locInput, locList), "w-loc"),
         field("Days open", "days", daysSel, "w-days"),
@@ -109,10 +120,10 @@ function render(rows) {
       return Object.entries(saved).map(([id, snap]) => byId.get(id) || {
         posting_id: id, title: snap.title, employer: snap.employer, url: snap.url, location: snap.location || "",
         department: "", first_seen: last, status: "removed", removed_date: last, first_run: false, in_role: false,
-        gone: true,
+        in_search: false, role: "", metro: "", gone: true,
       });
     }
-    return state.scope === "role" ? open.filter((r) => r.in_role) : open;
+    return state.scope === "role" ? open.filter((r) => r.in_search) : open;
   }
 
   function paint() {
@@ -121,6 +132,8 @@ function render(rows) {
     const keepDays = DAY_FILTERS[state.days];
     const matches = source().filter((r) =>
       (!state.q || r.title.toLowerCase().includes(state.q))
+      && (!state.role || r.role === state.role)
+      && (!state.metro || r.metro === state.metro)
       && (!state.employer || r.employer === state.employer)
       && (!state.location || r.location.toLowerCase().includes(state.location))
       && keepDays(daysOpen(r, last)));
@@ -128,7 +141,7 @@ function render(rows) {
     matches.sort((a, b) => dir * a.first_seen.localeCompare(b.first_seen)
       || a.employer.localeCompare(b.employer) || a.title.localeCompare(b.title));
 
-    const what = state.scope === "starred" ? "starred" : state.scope === "role" ? "open in your role" : "open";
+    const what = state.scope === "starred" ? "starred" : state.scope === "role" ? "open in your search" : "open";
     count.textContent = `${plural(matches.length, "posting")} ${what}`;
     list.replaceChildren(...matches.slice(0, state.limit).map((r) => item(r, last)));
     if (!matches.length) {
@@ -158,12 +171,14 @@ function render(rows) {
     });
     const seen = r.gone ? "no longer in the history"
       : r.first_run ? `listed since watching began ${fmtDay(r.first_seen)}` : `first seen ${fmtDay(r.first_seen)}`;
-    return h("li", { class: `posting${r.in_role ? " in-role" : ""}` },
+    return h("li", { class: `posting${r.in_search ? " in-role" : ""}` },
       h("div", { class: "star-cell" }, star),
       h("div", { class: "title" }, h("a", { href: r.url, target: "_blank", rel: "noopener", text: r.title })),
       h("div", { class: "meta" },
         h("strong", { style: "font-weight:500;color:var(--ink)", text: r.employer }),
         r.location ? [h("span", { class: "sep", text: "·" }), r.location] : null,
+        ROLE_LABELS[r.role] ? [h("span", { class: "sep", text: "·" }), ROLE_LABELS[r.role]] : null,
+        viaAdzuna(r),
         r.department ? [h("span", { class: "sep", text: "·" }), r.department] : null,
         h("span", { class: "sep", text: "·" }), seen,
         r.posted_date ? [h("span", { class: "sep", text: "·" }), `posted ${fmtDay(r.posted_date)}`] : null),

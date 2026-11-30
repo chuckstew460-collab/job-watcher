@@ -78,7 +78,7 @@ export function initChrome(current) {
       h("a", { class: "brand", href: "index.html" },
         h("img", { src: "assets/icons/favicon.svg", alt: "", width: 28, height: 28 }),
         h("span", { text: "Job Watcher" }),
-        h("small", { text: "Finance & data analyst" })),
+        h("small", { text: "Finance, data & wealth roles" })),
       h("nav", { class: "nav-links", "aria-label": "Pages" },
         PAGES.map(([href, label]) =>
           h("a", { href, "aria-current": href === current ? "page" : null, text: label }))),
@@ -107,7 +107,8 @@ export function initChrome(current) {
   const foot = document.getElementById("site-foot");
   if (foot) {
     foot.replaceChildren(h("div", { class: "inner" },
-      h("span", { text: "Pulled every day from 20 employer job boards by GitHub Actions." }),
+      h("span", {}, "Pulled every day from employer job boards, and ",
+        h("a", { href: "https://www.adzuna.com", text: "Jobs by Adzuna" }), "."),
       h("span", {},
         h("a", { href: "https://github.com/chuckstew460-collab/job-watcher", text: "Source & data" }),
         " · ",
@@ -165,9 +166,29 @@ export async function loadHistory() {
       const row = {};
       header.forEach((col, i) => { row[col] = cells[i]; });
       row.in_role = row.in_role === "true";
+      row.in_search = row.in_search === "true";
       row.first_run = row.first_run === "true";
       return row;
     });
+}
+
+// What the search watches. status.json carries the live list; this is the
+// fallback for a status file written before the search existed.
+export const ROLE_LABELS = { ib: "Investment banking", wealth: "Wealth management",
+                             finance: "Financial analyst", data: "Data analytics" };
+export const METROS = ["Dallas", "Austin", "Houston", "Kansas City", "St. Louis", "Chicago"];
+export function searchText(status) {
+  const roles = Object.values(status?.search?.roles || ROLE_LABELS).map((r) => r.toLowerCase());
+  const metros = status?.search?.metros || METROS;
+  return `entry-level ${roles.slice(0, -1).join(", ")} and ${roles.at(-1)} roles in `
+    + `${metros.slice(0, -1).join(", ")} and ${metros.at(-1)}`;
+}
+
+// Adzuna's terms: every Adzuna ad shown links to Adzuna.
+export function viaAdzuna(r) {
+  return r.source === "adzuna"
+    ? [h("span", { class: "sep", text: "·" }), "via ", h("a", { href: "https://www.adzuna.com", text: "Adzuna" })]
+    : null;
 }
 
 // RFC 4180 CSV: quoted fields may hold commas, doubled quotes and newlines.

@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import os
 import shutil
 import sys
 import time
@@ -43,9 +44,10 @@ class Client:
         self.responses: list[dict] = []
 
     def call(self, method: str, url: str, *, params: dict | None = None, body: dict | None = None,
-             drop: tuple[str, ...] = ()):
+             drop: tuple[str, ...] = (), hide: tuple[str, ...] = ()):
         """Make one request and keep its JSON. Keys named in `drop` are not kept
-        (used only for Workday's filter menu, which repeats on every page)."""
+        (used only for Workday's filter menu, which repeats on every page).
+        Params named in `hide` (API keys) are sent but never saved."""
         for attempt in range(1, self.tries + 1):
             try:
                 resp = self.session.request(method, url, params=params, json=body, timeout=self.timeout)
@@ -61,7 +63,7 @@ class Client:
                 time.sleep(2 ** attempt)
         request = {"method": method, "url": url}
         if params:
-            request["params"] = params
+            request["params"] = {k: v for k, v in params.items() if k not in hide}
         if body:
             request["body"] = body
         kept = {k: v for k, v in data.items() if k not in drop} if drop and isinstance(data, dict) else data
@@ -109,6 +111,9 @@ def fetch_smartrecruiters(src: dict, c: Client) -> None:
             break
 
 
+WORKDAY_COUNT_CAP = 2000  # some Workday boards report this when they hold more
+
+
 def fetch_workday(src: dict, c: Client) -> None:
     url = f"https://{src['host']}/wday/cxs/{src['tenant']}/{src['site']}/jobs"
     page = 20  # the largest page Workday accepts
@@ -118,12 +123,15 @@ def fetch_workday(src: dict, c: Client) -> None:
         while True:
             # The facet list (the board's filter menu) is identical on every
             # page and can be 200 KB; keep it on the first page only.
-            data = c.call("POST", url, body={"appliedFacets": {}, "limit": page, "offset": offset,
-                                             "searchText": src.get("search", "")},
+            data = c.call("POST", url, body={"appliedFacets": src.get("facets", {}), "limit": page,
+                                             "offset": offset, "searchText": src.get("search", "")},
                           drop=("facets",) if offset else ())
             if total is None:  # only the first page reliably carries the total
                 total = data.get("total", 0)
                 _check_size(src, total)
+                if total == WORKDAY_COUNT_CAP:
+                    raise SourceError(f"board reports exactly {total} postings, Workday's counting "
+                                      "cap, so the listing cannot be checked; add facets to narrow it")
             posts = data.get("jobPostings") or []
             # A few entries carry only a requisition number (no title or link);
             # they count toward the total but are not postings anyone can open.
@@ -161,6 +169,36 @@ def fetch_oracle(src: dict, c: Client) -> None:
             break
 
 
+def fetch_adzuna(src: dict, c: Client) -> None:
+    """Every title search in config.ADZUNA, in every metro, page by page."""
+    app_id, app_key = os.environ.get("ADZUNA_APP_ID"), os.environ.get("ADZUNA_APP_KEY")
+    if not (app_id and app_key):
+        raise SourceError("ADZUNA_APP_ID and ADZUNA_APP_KEY are not set")
+    a = config.ADZUNA
+    per_page = 50
+    first = True
+    for metro, where in a["where"].items():
+        for title in a["titles"]:
+            page = 1
+            while True:
+                if not first:
+                    time.sleep(a["pause_seconds"])
+                first = False
+                data = c.call(
+                    "GET", f"https://api.adzuna.com/v1/api/jobs/{a['country']}/search/{page}",
+                    params={"app_id": app_id, "app_key": app_key, "title_only": title, "where": where,
+                            "distance": a["distance_km"], "max_days_old": a["max_days_old"],
+                            "results_per_page": per_page, "content-type": "application/json"},
+                    hide=("app_id", "app_key"))
+                count = data.get("count") or 0
+                if count > a["max_pages"] * per_page:
+                    raise SourceError(f"'{title}' in {metro} has {count} results, more than the "
+                                      f"{a['max_pages'] * per_page} read; narrow config.ADZUNA")
+                if not data.get("results") or page * per_page >= count:
+                    break
+                page += 1
+
+
 FETCHERS = {
     "greenhouse": fetch_greenhouse,
     "lever": fetch_lever,
@@ -168,7 +206,22 @@ FETCHERS = {
     "smartrecruiters": fetch_smartrecruiters,
     "workday": fetch_workday,
     "oracle": fetch_oracle,
+    "adzuna": fetch_adzuna,
 }
+
+
+def available(src: dict) -> bool:
+    """A source that needs a key (needs_env) is skipped where the key is not set."""
+    return all(os.environ.get(name) for name in src.get("needs_env", []))
+
+
+def _scrub(text: str, src: dict) -> str:
+    """Remove key values (needs_env) from an error message: it is saved and published."""
+    for name in src.get("needs_env", []):
+        value = os.environ.get(name)
+        if value:
+            text = text.replace(value, "***")
+    return text
 
 
 def board_url(src: dict) -> str:
@@ -209,7 +262,7 @@ def fetch_source(src: dict, fetched_at: str) -> tuple[dict, dict | None]:
         result.update(ok=True, count=count)
     except Exception as exc:  # one source failing must not stop the run
         envelope = None
-        result["error"] = f"{type(exc).__name__}: {exc}"[:300]
+        result["error"] = _scrub(f"{type(exc).__name__}: {exc}", src)[:300]
     result["requests"] = len(client.responses)
     result["seconds"] = round(time.monotonic() - started, 1)
     return result, envelope
@@ -225,41 +278,71 @@ def read_raw(path: Path) -> dict:
     return json.loads(gzip.decompress(path.read_bytes()).decode("utf-8"))
 
 
+def fetch_all(sources: list[dict], run_time: str, workers: int = 8) -> list[tuple[dict, dict | None]]:
+    """Fetch every source in parallel: [(result for the run log, raw envelope or None)]."""
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        return list(pool.map(lambda s: fetch_source(s, run_time), sources))
+
+
 def run(data_dir: Path = config.DATA_DIR, sources: list[dict] | None = None,
         now: datetime | None = None, workers: int = 8, whole_day: bool = True) -> dict:
-    """Fetch the sources and write that day's raw files and run log.
-
-    whole_day=True (the daily run) replaces everything saved for the date, so a
-    rerun leaves no stale files. whole_day=False (--only) replaces just the
-    named sources and keeps the rest of the day.
-    """
+    """Fetch the sources and write that day's raw files and run log (see save)."""
     sources = config.SOURCES if sources is None else sources
     now = now or datetime.now(timezone.utc)
     run_time = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    day = now.date().isoformat()
+    return save(data_dir, fetch_all(sources, run_time, workers), run_time, whole_day)
 
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        outcomes = list(pool.map(lambda s: fetch_source(s, run_time), sources))
 
+def save(data_dir: Path, outcomes: list[tuple[dict, dict | None]], run_time: str,
+         whole_day: bool = True) -> dict:
+    """Write fetch outcomes as the raw files and run log of run_time's date.
+
+    whole_day=True (the daily run) replaces everything saved for the date, so a
+    rerun leaves no stale files, with one exception: a source with a successful
+    raw file from earlier that day (from the home fetch, see home.py) that this
+    run could not fetch (it failed, or it was skipped for lack of a key) keeps
+    that file and its log entry; a failure adds a note to the entry.
+    whole_day=False (--only, home.py) replaces just the given sources and keeps
+    the rest of the day.
+    """
+    day = run_time[:10]
     day_dir = data_dir / "raw" / day
     log_path = data_dir / "runs" / f"{day}.json"
-    kept = []
+    old = json.loads(log_path.read_text(encoding="utf-8"))["sources"] if log_path.exists() else []
+    earlier_ok = {r["name"]: r for r in old if r["ok"]}
+    results = [result for result, _ in outcomes]
+    kept, kept_files = [], {}
     if whole_day:
+        attempted = {result["name"]: i for i, (result, _) in enumerate(outcomes)}
+        fetched = {result["name"] for result, envelope in outcomes if envelope is not None}
+        for name, entry in earlier_ok.items():
+            path = day_dir / f"{name}.json.gz"
+            if name in fetched or not path.exists():
+                continue
+            kept_files[path.name] = path.read_bytes()
+            if name in attempted:
+                i = attempted[name]
+                when = read_raw(path).get("fetched_at", "earlier today")
+                results[i] = dict(entry, note=f"kept the fetch from {when}; this run failed: "
+                                              f"{results[i]['error']}"[:300])
+            else:
+                kept.append(entry)
         if day_dir.exists():
             shutil.rmtree(day_dir)
     else:
-        names = {s["name"] for s in sources}
+        names = {result["name"] for result, _ in outcomes}
         for name in names:
             (day_dir / f"{name}.json.gz").unlink(missing_ok=True)
-        if log_path.exists():
-            old = json.loads(log_path.read_text(encoding="utf-8"))["sources"]
-            kept = [r for r in old if r["name"] not in names]
+        kept = [r for r in old if r["name"] not in names]
+    for name, data in kept_files.items():
+        day_dir.mkdir(parents=True, exist_ok=True)
+        (day_dir / name).write_bytes(data)
     for result, envelope in outcomes:
         if envelope is not None:
             write_raw(envelope, day_dir / f"{result['name']}.json.gz")
 
     order = {s["name"]: i for i, s in enumerate(config.SOURCES)}
-    results = sorted(kept + [r for r, _ in outcomes], key=lambda r: order.get(r["name"], len(order)))
+    results = sorted(kept + results, key=lambda r: order.get(r["name"], len(order)))
     log = {"run_time": run_time, "date": day, "sources": results}
     log_path.parent.mkdir(parents=True, exist_ok=True)
     log_path.write_text(json.dumps(log, indent=2) + "\n", encoding="utf-8", newline="\n")
@@ -271,7 +354,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--data-dir", type=Path, default=config.DATA_DIR)
     ap.add_argument("--only", help="comma-separated source names; replaces only their files for the day")
     args = ap.parse_args(argv)
-    sources = config.SOURCES
+    sources = [s for s in config.SOURCES if available(s)]
     if args.only:
         wanted = set(args.only.split(","))
         sources = [s for s in sources if s["name"] in wanted]

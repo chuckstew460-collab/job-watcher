@@ -7,9 +7,30 @@
   "new_today": 3,
   "removed_today": 71,
   "in_role": {
-    "open": 197,
+    "open": 657,
+    "new_today": 0,
+    "removed_today": 2
+  },
+  "in_search": {
+    "open": 58,
     "new_today": 0,
     "removed_today": 0
+  },
+  "search": {
+    "roles": {
+      "ib": "Investment banking",
+      "wealth": "Wealth management",
+      "finance": "Financial analyst",
+      "data": "Data analytics"
+    },
+    "metros": [
+      "Dallas",
+      "Austin",
+      "Houston",
+      "Kansas City",
+      "St. Louis",
+      "Chicago"
+    ]
   },
   "sources": [
     {

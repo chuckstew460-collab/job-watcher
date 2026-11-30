@@ -64,4 +64,70 @@ SOURCES = [
 
     # --- SmartRecruiters (api.smartrecruiters.com posting API) ---
     {"name": "experian", "employer": "Experian", "ats": "smartrecruiters", "board": "Experian"},
+
+    # --- Added 2026-11-30 for the six watched metros (watcher/area.py) ---
+    # Workday. Citi's board reports exactly 2,000 postings (Workday's counting
+    # cap), so it is read with its "United States" country filter (~1,400).
+    {"name": "citi", "employer": "Citi", "ats": "workday",
+     "host": "citi.wd5.myworkdayjobs.com", "tenant": "citi", "site": "2",
+     "facets": {"Country_and_Jurisdiction": ["bc33aa3152ec42d4995f4791a106ed09"]}},
+    {"name": "texas-capital", "employer": "Texas Capital", "ats": "workday",
+     "host": "texascapitalbank.wd12.myworkdayjobs.com", "tenant": "texascapitalbank", "site": "Careers"},
+    {"name": "umb", "employer": "UMB", "ats": "workday",
+     "host": "umb.wd1.myworkdayjobs.com", "tenant": "umb", "site": "UMBExternal"},
+    {"name": "american-century", "employer": "American Century Investments", "ats": "workday",
+     "host": "americancentury.wd5.myworkdayjobs.com", "tenant": "americancentury",
+     "site": "AmericanCenturyInvestments"},
+    {"name": "federal-reserve", "employer": "Federal Reserve", "ats": "workday",
+     "host": "rb.wd5.myworkdayjobs.com", "tenant": "rb", "site": "FRS"},
+    {"name": "cme-group", "employer": "CME Group", "ats": "workday",
+     "host": "cmegroup.wd1.myworkdayjobs.com", "tenant": "cmegroup", "site": "cme_careers"},
+    {"name": "morningstar", "employer": "Morningstar", "ats": "workday",
+     "host": "morningstar.wd5.myworkdayjobs.com", "tenant": "morningstar", "site": "Morningstar"},
+    {"name": "tiaa-nuveen", "employer": "TIAA / Nuveen", "ats": "workday",
+     "host": "tiaa.wd1.myworkdayjobs.com", "tenant": "tiaa", "site": "Search"},
+    {"name": "baird", "employer": "Baird", "ats": "workday",
+     "host": "baird.wd1.myworkdayjobs.com", "tenant": "baird", "site": "Careers"},
+    # Houlihan Lokey keeps three boards: campus, lateral (experienced) and corporate.
+    {"name": "houlihan-lokey-campus", "employer": "Houlihan Lokey", "ats": "workday",
+     "host": "hl.wd1.myworkdayjobs.com", "tenant": "hl", "site": "Campus"},
+    {"name": "houlihan-lokey-lateral", "employer": "Houlihan Lokey", "ats": "workday",
+     "host": "hl.wd1.myworkdayjobs.com", "tenant": "hl", "site": "Lateral"},
+    {"name": "houlihan-lokey-corporate", "employer": "Houlihan Lokey", "ats": "workday",
+     "host": "hl.wd1.myworkdayjobs.com", "tenant": "hl", "site": "Corporate"},
+    # Greenhouse.
+    {"name": "william-blair", "employer": "William Blair", "ats": "greenhouse", "board": "williamblair"},
+    {"name": "lincoln-international", "employer": "Lincoln International", "ats": "greenhouse",
+     "board": "lincolninternational"},
+
+    # --- Adzuna (api.adzuna.com): many employers, searched by title and city ---
+    # Needs a free key (developer.adzuna.com) in ADZUNA_APP_ID / ADZUNA_APP_KEY;
+    # without them the source is skipped. The key lives only on the home PC, so
+    # only the home fetch (home.py) reads Adzuna. Each posting keeps its own
+    # employer, and every Adzuna posting shown on the site links to Adzuna, as
+    # Adzuna's terms require.
+    {"name": "adzuna", "employer": "Adzuna", "ats": "adzuna", "board_url": "https://www.adzuna.com",
+     "needs_env": ["ADZUNA_APP_ID", "ADZUNA_APP_KEY"]},
 ]
+
+# What the Adzuna source asks for: each title search, in each metro, within
+# distance_km of it, for postings up to max_days_old days old. A search with more
+# results than max_pages * 50 makes the source fail (an incomplete listing would
+# mark postings as removed), so narrow it rather than raising max_pages a lot.
+ADZUNA = {
+    "country": "us",
+    "where": {"Dallas": "Dallas, Texas", "Austin": "Austin, Texas", "Houston": "Houston, Texas",
+              "Kansas City": "Kansas City, Missouri", "St. Louis": "St. Louis, Missouri",
+              "Chicago": "Chicago, Illinois"},
+    "titles": ["data analyst", "financial analyst", "fp&a", "investment banking", "wealth",
+               "client associate", "private banker", "financial advisor"],
+    "distance_km": 40,
+    "max_days_old": 30,
+    "max_pages": 4,
+    "pause_seconds": 2.5,  # stays under 25 requests a minute
+}
+
+# Boards read by the home fetch (home.py) from a home connection: Workday has
+# refused GitHub's servers since 2026-11-16 (HTTP 429), and Adzuna's key is
+# kept on the home PC.
+HOME_ATS = ("workday", "adzuna")

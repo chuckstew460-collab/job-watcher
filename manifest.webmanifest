@@ -1,7 +1,7 @@
 {
   "name": "Job Watcher",
   "short_name": "Job Watcher",
-  "description": "Daily watch of financial and data analyst postings at 20 employers.",
+  "description": "Daily watch of entry-level finance, data, wealth management and investment banking postings in Dallas, Austin, Houston, Kansas City, St. Louis and Chicago.",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",
