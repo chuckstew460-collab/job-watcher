@@ -20,6 +20,7 @@ def test_status_counts(put, log, data_dir):
     assert s["run_time"] == f"{D2}T13:00:00Z" and s["run_date"] == D2
     assert s["first_run_date"] == D1
     assert s["days_with_success"] == 2
+    assert s["run_dates"] == [D1, D2]
     assert s["open"] == 5            # 1, 2, 4, 5, 9
     assert s["new_today"] == 2       # 4 and 5; zeta:9 is a first-run posting
     assert s["removed_today"] == 1   # 3
@@ -37,6 +38,7 @@ def test_day_with_every_source_failing_is_not_a_success(put, log, data_dir):
     build(data_dir)
     s = build_status(data_dir)
     assert s["days_with_success"] == 1
+    assert s["run_dates"] == [D1]  # the day every source failed is not a run date
     assert s["run_date"] == D2 and s["new_today"] == 0 and s["open"] == 1
 
 

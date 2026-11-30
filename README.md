@@ -264,7 +264,8 @@ workflow checks this on every push by rebuilding and comparing with the committe
 All dates are UTC dates written `YYYY-MM-DD`.
 
 **`data/status.json`** describes the latest run: `run_time` (UTC), `run_date`, `first_run_date` (date of
-the earliest raw file), `days_with_success` (number of different dates with a raw file), `open`,
+the earliest raw file), `days_with_success` (number of different dates with a raw file), `run_dates`
+(those dates, oldest first), `open`,
 `new_today` (first seen in the latest run, first-run postings left out), `removed_today`, `in_role` (the
 same three counts for the roles, any city), `in_search` (the same three counts for your search),
 `search` (the role labels and metro names), and `sources` (one entry per source: `name`, `employer`,
@@ -307,8 +308,9 @@ openings in your search (same role and city). Escape closes it.
 - **Today** (`index.html`): a dashboard for your search. The number of open postings in it; how many
   are new since your last visit (the browser remembers the data date of your previous visit); the
   health of the job boards (a warning when any failed, the boards read by the home fetch marked with a
-  house); four tiles (open in your search with a 14-day sparkline, new this week, closed this week,
-  your tracker); a role × city matrix of open postings in your search, each square a link into Browse
+  house); five tiles (days running, with "every day since" the first run and one square per day of
+  the last five weeks, filled when that day has a successful run; open in your search with a 14-day
+  sparkline; new this week; closed this week; your tracker); a role × city matrix of open postings in your search, each square a link into Browse
   filtered to that role and city; this week's new and closed postings in your search; and, folded
   away, everything that changed in the last run.
 - **Browse** (`browse.html`): open postings, with a switch between your search (default), all

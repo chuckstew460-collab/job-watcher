@@ -9,6 +9,7 @@ raw folders, and data/history.csv. Keys:
   run_date            its UTC date
   first_run_date      date of the earliest raw file
   days_with_success   number of different dates with a raw file
+  run_dates           those dates, oldest first (the site draws one square per day)
   open                open postings
   new_today           postings first seen on run_date, leaving out first-run postings
   removed_today       postings removed on run_date
@@ -56,6 +57,7 @@ def build_status(data_dir: Path) -> dict:
         "run_date": day,
         "first_run_date": days[0] if days else None,
         "days_with_success": len(days),
+        "run_dates": days,
         **counts(rows, day),
         "in_role": counts([r for r in rows if r["in_role"] == "true"], day),
         "in_search": counts([r for r in rows if r["in_search"] == "true"], day),

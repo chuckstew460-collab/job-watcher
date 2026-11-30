@@ -3,7 +3,7 @@
 // role x city matrix (click a cell to browse it), this week's new and closed
 // postings, and everything that changed in the last run.
 import { initChrome, h, icon, loadStatus, loadHistory, fmt, fmtRunTime, relTime, fmtWeekday, fmtDay,
-         plural, errorBox, searchText, viaAdzuna, lastRunDate, addDays, dateRange, ROLE_LABELS, METROS,
+         fmtDayYear, daysBetween, plural, errorBox, searchText, viaAdzuna, lastRunDate, addDays, dateRange, ROLE_LABELS, METROS,
          visitInfo, isNewSince, browseLink, openPosting, saveButton, sparkline, openPerDay, tracker,
          ageText } from "./common.js";
 
@@ -73,6 +73,30 @@ function tile(label, value, sub, extra, href) {
     h("div", { class: "label", text: label }),
     h("div", { class: "spark-row" }, h("div", { class: "value", text: value }), extra),
     h("div", { class: "sub" }, sub));
+}
+
+// Days running: how many days have a successful run, whether that is every day
+// since the first one, and one square per day for the last five weeks.
+function runningTile(status) {
+  const n = status.days_with_success;
+  const first = status.first_run_date, lastRun = status.run_date;
+  if (!first) return tile("Days running", fmt(n), "No successful run yet");
+  const span = daysBetween(first, lastRun) + 1;
+  const every = n >= span;
+  const ran = new Set(status.run_dates || []);
+  const from = span > 35 ? addDays(lastRun, -34) : first;
+  const days = dateRange(from, lastRun);
+  const strip = status.run_dates
+    ? h("div", { class: "streak", role: "img",
+                 "aria-label": `${fmt(days.filter((d) => ran.has(d)).length)} of the last ${plural(days.length, "day")} had a successful run` },
+        days.map((d) => h("i", { class: ran.has(d) ? "on" : "", title: `${fmtDay(d)}: ${ran.has(d) ? "ran" : "no successful run"}` })))
+    : null;
+  return h("div", { class: "card tile" },
+    h("div", { class: "label", text: "Days running" }),
+    h("div", { class: "value", text: fmt(n) }),
+    h("div", { class: "sub", text: every ? `Every day since ${fmtDayYear(first)}`
+      : `${fmt(n)} of the ${fmt(span)} days since ${fmtDay(first)}` }),
+    strip);
 }
 
 function matrix(open) {
@@ -173,7 +197,8 @@ function render(status, rows) {
   const tc = tracker.counts();
   const tracked = Object.values(tc).reduce((a, b) => a + b, 0);
   const diff = openMine.length - (trend[0] || 0);
-  const tiles = h("div", { class: "tiles" },
+  const tiles = h("div", { class: "tiles five" },
+    runningTile(status),
     tile("Open in your search", fmt(openMine.length),
       diff === 0 ? `Same as on ${fmtDay(days14[0])}`
         : `${fmt(Math.abs(diff))} ${diff > 0 ? "more" : "fewer"} than on ${fmtDay(days14[0])}`,
