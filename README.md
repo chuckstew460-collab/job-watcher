@@ -19,7 +19,7 @@ Since 2026-11-16 Workday answers GitHub's servers with HTTP 429 (Too Many Reques
 answering a home connection, so the Workday boards are read by the **home fetch**, a scheduled task
 on a home PC (see [The home fetch](#the-home-fetch)). The daily GitHub run is unchanged.
 
-## Watch list: 34 employer boards on 6 applicant tracking systems, plus Adzuna
+## Watch list: 63 employer boards on 6 applicant tracking systems, plus Adzuna
 
 Every board is read through the JSON API of the applicant tracking system (ATS) that hosts it, with
 a plain request and no login. No HTML page is ever parsed.
@@ -58,7 +58,31 @@ a plain request and no login. No HTML page is ever parsed.
 | `houlihan-lokey-campus`, `-lateral`, `-corporate` | Houlihan Lokey | Workday | `hl.wd1.myworkdayjobs.com/wday/cxs/hl/{Campus,Lateral,Corporate}/jobs` | |
 | `william-blair` | William Blair | Greenhouse | `boards-api.greenhouse.io/v1/boards/williamblair/jobs` (+ `/departments`) | |
 | `lincoln-international` | Lincoln International | Greenhouse | `boards-api.greenhouse.io/v1/boards/lincolninternational/jobs` (+ `/departments`) | |
+| `ameriprise` | Ameriprise Financial | Workday | `ameriprise.wd5.myworkdayjobs.com/wday/cxs/ameriprise/Ameriprise/jobs` | |
+| `moelis` | Moelis & Company | Workday | `moelis.wd1.myworkdayjobs.com/wday/cxs/moelis/Experienced-Hires/jobs` | |
+| `pjt-partners` | PJT Partners | Workday | `pjtpartners.wd1.myworkdayjobs.com/wday/cxs/pjtpartners/Careers/jobs` | |
+| `guggenheim-investments` | Guggenheim Investments | Workday | `guggenheiminvestment.wd5.myworkdayjobs.com/wday/cxs/guggenheiminvestment/External/jobs` | |
+| `guggenheim-partners` | Guggenheim Partners | Workday | `guggenheim.wd1.myworkdayjobs.com/wday/cxs/guggenheim/Guggenheim_Partners/jobs` | |
+| `stout` | Stout | Workday | `stout.wd5.myworkdayjobs.com/wday/cxs/stout/Stout-Careers/jobs` | |
+| `invesco` | Invesco | Workday | `invesco.wd1.myworkdayjobs.com/wday/cxs/invesco/IVZ/jobs` | |
+| `wintrust` | Wintrust | Workday | `wintrust.wd1.myworkdayjobs.com/wday/cxs/wintrust/Search/jobs` | |
+| `ally` | Ally | Workday | `ally.wd1.myworkdayjobs.com/wday/cxs/ally/Ally/jobs` | |
+| `toyota` | Toyota North America | Workday | `toyota.wd503.myworkdayjobs.com/wday/cxs/toyota/TMNA/jobs` | |
+| `att`, `att-college` | AT&T | Workday | `att.wd1.myworkdayjobs.com/wday/cxs/att/{ATTGeneral,ATTcollege}/jobs` | |
+| `vistra` | Vistra | Workday | `vst.wd5.myworkdayjobs.com/wday/cxs/vst/vistra_careers/jobs` | |
+| `occidental`, `occidental-university` | Occidental | Workday | `oxy.wd5.myworkdayjobs.com/wday/cxs/oxy/{Corporate,UniversityRelations}/jobs` | |
+| `conocophillips` | ConocoPhillips | Workday | `conocophillips.wd1.myworkdayjobs.com/wday/cxs/conocophillips/External/jobs` | |
+| `centene` | Centene | Workday | `centene.wd5.myworkdayjobs.com/wday/cxs/centene/centene_external/jobs` | |
+| `ameren` | Ameren | Workday | `ameren.wd1.myworkdayjobs.com/wday/cxs/ameren/External/jobs` | |
+| `allstate` | Allstate | Workday | `allstate.wd5.myworkdayjobs.com/wday/cxs/allstate/allstate_careers/jobs` | |
+| `motorola-solutions` | Motorola Solutions | Workday | `motorolasolutions.wd5.myworkdayjobs.com/wday/cxs/motorolasolutions/Careers/jobs` | |
+| `huron` | Huron | Workday | `huron.wd1.myworkdayjobs.com/wday/cxs/huron/huroncareers/jobs` | |
+| `jump-trading`, `imc`, `optiver`, `enova`, `chime`, `sofi`, `sprout-social` | Jump Trading, IMC Trading, Optiver, Enova, Chime, SoFi, Sprout Social | Greenhouse | `boards-api.greenhouse.io/v1/boards/{jumptrading,imc,optiverus,enova,chime,sofi,sproutsocial}/jobs` | |
+| `match-group` | Match Group | Lever | `api.lever.co/v0/postings/matchgroup?mode=json` | |
 | `adzuna` | many (each ad's own employer) | Adzuna | `api.adzuna.com/v1/api/jobs/us/search/<page>` | title searches by city |
+
+The second round (Ameriprise down to Match Group, added 2026-11-30) was chosen by fetching about 60
+candidate boards and keeping those with openings in the six metros and in the four roles.
 
 **Search term.** JPMorgan Chase's board lists about 7,000 postings, more than 5,000, so it is
 requested with the search term **`analyst`** (about 1,000 postings). Every other board is read in full.
@@ -80,6 +104,8 @@ than 200 results makes the source fail rather than save an incomplete listing. B
 ads up to 30 days old, an Adzuna ad older than that is marked removed. Adzuna's terms ask that every
 Adzuna ad shown links to Adzuna, which the site and the issue do ("via Adzuna").
 
+**Not added yet:** T-Mobile, Sysco and Abbott are on Workday but report exactly 2,000 postings (the
+counting cap), so each would need a location filter like Citi's.
 **Not added** (no public JSON job API, so they would need HTML scraping): Edward Jones (BrassRing),
 Stifel and Charles Schwab (iCIMS), Commerce Bank (Phenom), Goldman Sachs (its own site). Toyota
 Financial Services, Piper Sandler and Dell were not found on a public ATS API. Adzuna covers some of
@@ -272,17 +298,29 @@ repeated or empty parts and "(HQ)" are removed, and all-caps words get title cas
 
 ## The site
 
-Three pages share one navigation bar, one set of fonts (IBM Plex Sans and Mono) and one set of colors,
+Four pages share one navigation bar, one set of fonts (IBM Plex Sans and Mono) and one set of colors,
 with a light and a dark theme. Each page loads `data/history.csv` and `data/status.json` in the browser
-and does its calculations there.
+and does its calculations there. Clicking any posting opens a side panel with its details (status,
+posting date, first seen, age), an Apply link, your tracker stage and notes, and up to five similar
+openings in your search (same role and city). Escape closes it.
 
-- **Today** (`index.html`): time of the last run, the status of every source, the four counts from
-  the status file (days with a successful run, open, new today, removed today, each with the count
-  in your search), and the new and removed postings of the latest run (your search shown first).
-- **Browse** (`browse.html`): open postings, with a switch between your search (default) and all
-  postings, filters for role, city, employer, location and days open, a title search, a sort by first-seen date,
-  an Apply link on every posting, and a star that saves a posting to a shortlist kept in the browser
-  (`localStorage`), which survives a reload.
+- **Today** (`index.html`): a dashboard for your search. The number of open postings in it; how many
+  are new since your last visit (the browser remembers the data date of your previous visit); the
+  health of the job boards (a warning when any failed, the boards read by the home fetch marked with a
+  house); four tiles (open in your search with a 14-day sparkline, new this week, closed this week,
+  your tracker); a role × city matrix of open postings in your search, each square a link into Browse
+  filtered to that role and city; this week's new and closed postings in your search; and, folded
+  away, everything that changed in the last run.
+- **Browse** (`browse.html`): open postings, with a switch between your search (default), all
+  postings and the ones in your tracker; one-click role and city filters that show how many postings
+  each holds; a title search (press `/`); more filters (employer, location, days open, sort); a
+  "new since your last visit" toggle; an Apply link and a bookmark (save to your tracker) on every
+  posting. The filters are kept in the address, so a filtered view can be bookmarked.
+- **Tracker** (`tracker.html`): every posting you saved, on a board with five columns (Saved,
+  Applied, Interviewing, Offer, Closed). Drag a card to another column or use its menu; the applied
+  date is recorded the first time a posting moves to Applied; a card shows when its posting has
+  closed. A summary counts each stage, and **Export CSV** downloads the whole tracker. The tracker
+  and notes are kept in this browser (`localStorage`); the old star shortlist moves into it as Saved.
 - **Market** (`market.html`): six sections computed from the history file, each with a heading that
   states the finding, a paragraph and a chart (plus a table of the numbers): new postings per day
   (all and in your search), removed postings per day, open postings per employer, median days open,
@@ -331,7 +369,7 @@ python -m http.server                 # then open http://localhost:8000
 | `.gitattributes` | LF line endings everywhere (so the history rebuilds byte-identically on any OS); `.gz`/`.png` are binary. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are, without Jekyll. |
 | `watcher/__init__.py` | Marks `watcher` as a Python package. |
-| `watcher/config.py` | The watch list (35 sources with ATS, board, search term or filters), the Adzuna searches, the boards read at home, paths, site URL, the 5,000 cap. |
+| `watcher/config.py` | The watch list (64 sources with ATS, board, search term or filters), the Adzuna searches, the boards read at home, paths, site URL, the 5,000 cap. |
 | `watcher/fetch.py` | Step 1: one fetcher per ATS (paging, retries, completeness checks); writes raw files and the run log. |
 | `watcher/normalize.py` | One converter per ATS from a raw file to the common columns; date and location cleaning. |
 | `watcher/role.py` | The title rule: four roles at entry level. |
@@ -357,6 +395,7 @@ python -m http.server                 # then open http://localhost:8000
 | `.github/workflows/tests.yml` | Runs pytest on every push and after each daily run, and checks the history rebuilds from the raw files. |
 | `index.html` | The Today page. |
 | `browse.html` | The Browse page. |
+| `tracker.html` | The Tracker page. |
 | `market.html` | The Market page. |
 | `manifest.webmanifest` | Web app manifest (name, icons, start URL) that makes the site installable. |
 | `sw.js` | Service worker: network-first with an offline copy of pages and data. |
@@ -364,7 +403,8 @@ python -m http.server                 # then open http://localhost:8000
 | `assets/js/common.js` | Shared code: nav bar, theme switch, data loading, CSV parser, dates, shortlist, service worker registration. |
 | `assets/js/charts.js` | Chart kit for the Market page: column chart, ranked bars, segmented bar, tooltip, table view. |
 | `assets/js/today.js` | Builds the Today page. |
-| `assets/js/browse.js` | Builds the Browse page (filters, search, sort, stars). |
+| `assets/js/browse.js` | Builds the Browse page (scope, role and city pills, search, filters in the address, bookmarks). |
+| `assets/js/tracker.js` | Builds the Tracker page (stage board, drag and drop, CSV export). |
 | `assets/js/market.js` | Computes the six Market sections from the history file. |
 | `assets/icons/favicon.svg` | Site icon. |
 | `assets/icons/icon-192.png`, `icon-512.png`, `maskable-512.png`, `apple-touch-icon.png` | App icons for installing. |

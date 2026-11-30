@@ -4,11 +4,12 @@
 //          files are always fresh), and a copy of each answer is kept.
 // Offline: the kept copy is served, so the site opens and shows the last data
 //          this device loaded.
-const CACHE = "job-watcher-v2";
+const CACHE = "job-watcher-v3";
 const SHELL = [
   "./",
   "index.html",
   "browse.html",
+  "tracker.html",
   "market.html",
   "manifest.webmanifest",
   "assets/css/site.css",
@@ -16,6 +17,7 @@ const SHELL = [
   "assets/js/charts.js",
   "assets/js/today.js",
   "assets/js/browse.js",
+  "assets/js/tracker.js",
   "assets/js/market.js",
   "assets/icons/favicon.svg",
   "assets/icons/icon-192.png",

@@ -6,6 +6,7 @@ export const DATA = { history: "data/history.csv", status: "data/status.json" };
 const PAGES = [
   ["index.html", "Today"],
   ["browse.html", "Browse"],
+  ["tracker.html", "Tracker"],
   ["market.html", "Market"],
 ];
 
@@ -37,6 +38,14 @@ const ICONS = {
   moon: '<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   sun: '<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  bookmark: '<path d="M6.5 3.5h11a1 1 0 011 1v16l-6.5-4.2-6.5 4.2v-16a1 1 0 011-1z" fill="currentColor"/>',
+  bookmarkOutline: '<path d="M6.5 3.5h11a1 1 0 011 1v16l-6.5-4.2-6.5 4.2v-16a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  home: '<path d="M4 11.5L12 5l8 6.5V20a1 1 0 01-1 1h-4.5v-5.5h-5V21H5a1 1 0 01-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+  download: '<path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  arrow: '<path d="M5 12h13m0 0l-5-5m5 5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="currentColor"/>',
+  warn: '<path d="M12 3.5l9.5 16.5h-19z" fill="currentColor"/><path d="M12 9.5v5M12 17.2v.3" stroke="#0b0b0b" stroke-width="2" stroke-linecap="round"/>',
 };
 
 export function icon(name, cls = "") {
@@ -78,7 +87,7 @@ export function initChrome(current) {
       h("a", { class: "brand", href: "index.html" },
         h("img", { src: "assets/icons/favicon.svg", alt: "", width: 28, height: 28 }),
         h("span", { text: "Job Watcher" }),
-        h("small", { text: "Finance, data & wealth roles" })),
+        h("small", { text: "Entry-level finance roles" })),
       h("nav", { class: "nav-links", "aria-label": "Pages" },
         PAGES.map(([href, label]) =>
           h("a", { href, "aria-current": href === current ? "page" : null, text: label }))),
@@ -108,7 +117,8 @@ export function initChrome(current) {
   if (foot) {
     foot.replaceChildren(h("div", { class: "inner" },
       h("span", {}, "Pulled every day from employer job boards, and ",
-        h("a", { href: "https://www.adzuna.com", text: "Jobs by Adzuna" }), "."),
+        h("a", { href: "https://www.adzuna.com", text: "Jobs by Adzuna" }),
+        ". Your tracker and notes stay in this browser."),
       h("span", {},
         h("a", { href: "https://github.com/chuckstew460-collab/job-watcher", text: "Source & data" }),
         " · ",
@@ -278,20 +288,219 @@ export function median(values) {
   return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
 }
 
-// ------------------------------------------------------------------ shortlist (this browser only)
-const SHORTLIST_KEY = "jw-shortlist";
-export const shortlist = {
-  all() { return store(SHORTLIST_KEY) || {}; },
-  has(id) { return Boolean(this.all()[id]); },
-  toggle(row) {
+// ------------------------------------------------------------------ tracker (this browser only)
+// Every posting you save, with the stage you are at, your notes and dates.
+// It replaces the old star shortlist (jw-shortlist), which is moved in once.
+export const STAGES = [
+  ["saved", "Saved"], ["applied", "Applied"], ["interviewing", "Interviewing"],
+  ["offer", "Offer"], ["closed", "Closed"],
+];
+export const STAGE_LABEL = Object.fromEntries(STAGES);
+const TRACKER_KEY = "jw-tracker";
+
+function snapshot(row) {
+  return { title: row.title, employer: row.employer, url: row.url, location: row.location || "",
+           role: row.role || "", metro: row.metro || "" };
+}
+
+export const tracker = {
+  all() {
+    let list = store(TRACKER_KEY);
+    if (!list) {
+      list = {};
+      for (const [id, s] of Object.entries(store("jw-shortlist") || {})) {
+        list[id] = { ...s, role: "", metro: "", stage: "saved", notes: "", added: s.starred || new Date().toISOString(),
+                     updated: s.starred || new Date().toISOString() };
+      }
+      store(TRACKER_KEY, list);
+    }
+    return list;
+  },
+  get(id) { return this.all()[id] || null; },
+  set(row, patch) {
     const list = this.all();
-    if (list[row.posting_id]) delete list[row.posting_id];
-    else list[row.posting_id] = { title: row.title, employer: row.employer, url: row.url,
-                                  location: row.location, starred: new Date().toISOString() };
-    store(SHORTLIST_KEY, list);
-    return Boolean(list[row.posting_id]);
+    const now = new Date().toISOString();
+    const item = list[row.posting_id] || { ...snapshot(row), stage: "saved", notes: "", added: now };
+    Object.assign(item, patch, { updated: now });
+    if (patch.stage === "applied" && !item.applied) item.applied = now.slice(0, 10);
+    list[row.posting_id] = item;
+    store(TRACKER_KEY, list);
+    notifyTracker();
+    return item;
+  },
+  remove(id) {
+    const list = this.all();
+    delete list[id];
+    store(TRACKER_KEY, list);
+    notifyTracker();
+  },
+  counts() {
+    const c = Object.fromEntries(STAGES.map(([k]) => [k, 0]));
+    for (const item of Object.values(this.all())) c[item.stage] = (c[item.stage] || 0) + 1;
+    return c;
   },
 };
+function notifyTracker() { window.dispatchEvent(new Event("trackerchange")); }
+
+// The bookmark button: one tap saves a posting to the tracker, another removes it.
+export function saveButton(row, { onChange } = {}) {
+  const btn = h("button", { type: "button", class: "save-btn" });
+  const paint = () => {
+    const item = tracker.get(row.posting_id);
+    btn.setAttribute("aria-pressed", String(Boolean(item)));
+    btn.replaceChildren(icon(item ? "bookmark" : "bookmarkOutline"));
+    const label = item ? `In your tracker (${STAGE_LABEL[item.stage]}); click to remove` : "Save to your tracker";
+    btn.setAttribute("aria-label", `${label}: ${row.title}`);
+    btn.title = label;
+  };
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (tracker.get(row.posting_id)) tracker.remove(row.posting_id);
+    else tracker.set(row, { stage: "saved" });
+    paint();
+    onChange?.();
+  });
+  window.addEventListener("trackerchange", paint);
+  paint();
+  return btn;
+}
+
+// ------------------------------------------------------------------ "new since your last visit"
+// Remembers the data date of your previous visit, so postings first seen after
+// it can be marked. It moves on only when newer data arrives, so a reload keeps
+// the marks.
+export function visitInfo(dataDay) {
+  let v = store("jw-visit");
+  if (!v) v = { last: dataDay, current: dataDay };
+  else if (dataDay > v.current) v = { last: v.current, current: dataDay };
+  store("jw-visit", v);
+  return { since: v.last < v.current ? v.last : null };
+}
+export const isNewSince = (r, since) => Boolean(since) && !r.first_run && r.first_seen > since;
+
+// ------------------------------------------------------------------ filters in the address
+export function readParams(defaults) {
+  const p = new URLSearchParams(location.search);
+  const out = { ...defaults };
+  for (const k of Object.keys(defaults)) if (p.has(k)) out[k] = p.get(k);
+  return out;
+}
+export function writeParams(state, defaults) {
+  const p = new URLSearchParams();
+  for (const [k, v] of Object.entries(state)) if (k in defaults && v !== defaults[k] && v !== "") p.set(k, v);
+  const qs = p.toString();
+  history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
+}
+export const browseLink = (params) => `browse.html?${new URLSearchParams(params).toString()}`;
+
+// ------------------------------------------------------------------ posting age
+export function ageText(r, lastDay) {
+  if (r.status === "removed") return `Closed ${fmtDay(r.removed_date)}`;
+  if (r.posted_date) {
+    const d = daysBetween(r.posted_date, lastDay);
+    return d <= 0 ? "Posted today" : `Posted ${plural(d, "day")} ago`;
+  }
+  if (r.first_run) return `Listed since ${fmtDay(r.first_seen)}`;
+  const d = daysBetween(r.first_seen, lastDay);
+  return d === 0 ? "First seen today" : `First seen ${plural(d, "day")} ago`;
+}
+
+// ------------------------------------------------------------------ the posting panel
+// A side panel with everything known about one posting, your tracker stage and
+// notes, and up to five similar openings in your search.
+let panelReturnFocus = null;
+export function openPosting(r, { rows = [], lastDay = "", onOpen } = {}) {
+  closePosting();
+  panelReturnFocus = document.activeElement;
+  const item = tracker.get(r.posting_id);
+  const stageSel = h("select", { id: "panel-stage", "aria-label": "Tracker stage" },
+    h("option", { value: "", text: "Not tracked" }),
+    STAGES.map(([k, label]) => h("option", { value: k, text: label, selected: item?.stage === k })));
+  const notes = h("textarea", { id: "panel-notes", rows: 4, placeholder: "Recruiter, referral, follow-up date…",
+                                disabled: !item });
+  notes.value = item?.notes || "";
+  const saved = h("span", { class: "muted small", "aria-live": "polite" });
+  stageSel.addEventListener("change", () => {
+    if (!stageSel.value) { tracker.remove(r.posting_id); notes.disabled = true; saved.textContent = "Removed from your tracker"; return; }
+    tracker.set(r, { stage: stageSel.value });
+    notes.disabled = false;
+    saved.textContent = `Moved to ${STAGE_LABEL[stageSel.value]}`;
+  });
+  let timer;
+  notes.addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { tracker.set(r, { notes: notes.value }); saved.textContent = "Notes saved"; }, 400);
+  });
+
+  const similar = rows.filter((x) => x.posting_id !== r.posting_id && x.status === "open" && x.in_search
+    && x.role === r.role && x.metro === r.metro).slice(0, 5);
+  const fact = (label, value) => (value ? h("div", { class: "fact" }, h("dt", { text: label }), h("dd", { text: value })) : null);
+  const closeBtn = h("button", { type: "button", class: "icon-btn", "aria-label": "Close", onclick: closePosting }, icon("close"));
+
+  const panel = h("aside", { class: "panel", role: "dialog", "aria-modal": "true", "aria-labelledby": "panel-title" },
+    h("div", { class: "panel-head" },
+      h("div", { class: "panel-tags" },
+        r.in_search ? h("span", { class: "tag accent" }, h("span", { class: "dot role" }), "Your search") : null,
+        ROLE_LABELS[r.role] ? h("span", { class: "tag", text: ROLE_LABELS[r.role] }) : null,
+        r.metro ? h("span", { class: "tag", text: r.metro }) : null,
+        r.status === "removed" ? h("span", { class: "tag muted-tag", text: "Closed" }) : null),
+      closeBtn),
+    h("h2", { id: "panel-title", text: r.title }),
+    h("p", { class: "panel-employer" }, h("strong", { text: r.employer }), r.location ? ` · ${r.location}` : "",
+      viaAdzuna(r)),
+    h("a", { class: "btn primary", href: r.url, target: "_blank", rel: "noopener" },
+      r.status === "removed" ? "View the posting" : "Open the posting to apply", icon("external", "state-icon")),
+    h("dl", { class: "facts" },
+      fact("Status", r.status === "removed" ? `Closed ${fmtDay(r.removed_date)}` : "Open"),
+      fact("Posted", r.posted_date ? fmtDayYear(r.posted_date) : ""),
+      fact("First seen", r.first_run ? `${fmtDayYear(r.first_seen)} (already open when watching began)` : fmtDayYear(r.first_seen)),
+      fact("Age", lastDay ? ageText(r, lastDay) : ""),
+      fact("Department", r.department)),
+    h("div", { class: "panel-track" },
+      h("label", { for: "panel-stage", text: "Your tracker" }), stageSel,
+      h("label", { for: "panel-notes", text: "Notes" }), notes, saved),
+    similar.length ? h("div", { class: "panel-similar" },
+      h("h3", { text: `More ${ROLE_LABELS[r.role]?.toLowerCase() || ""} openings in ${r.metro}` }),
+      h("ul", {}, similar.map((s) => h("li", {},
+        h("button", { type: "button", class: "link-btn", onclick: () => openPosting(s, { rows, lastDay, onOpen }) }, s.title),
+        h("span", { class: "muted small", text: ` ${s.employer}` }))))) : null);
+  const backdrop = h("div", { class: "panel-backdrop", onclick: closePosting });
+  document.body.append(backdrop, panel);
+  document.body.classList.add("panel-open");
+  requestAnimationFrame(() => { panel.classList.add("in"); backdrop.classList.add("in"); });
+  closeBtn.focus();
+  onOpen?.(r);
+}
+export function closePosting() {
+  document.querySelectorAll(".panel, .panel-backdrop").forEach((el) => el.remove());
+  if (document.body.classList.contains("panel-open")) {
+    document.body.classList.remove("panel-open");
+    panelReturnFocus?.focus?.();
+  }
+}
+addEventListener("keydown", (e) => { if (e.key === "Escape") closePosting(); });
+
+// ------------------------------------------------------------------ sparkline (de-emphasis line, accent end)
+export function sparkline(values, { width = 120, height = 32, label = "" } = {}) {
+  const wrap = document.createElement("span");
+  if (values.length < 2) return wrap;
+  const max = Math.max(...values, 1), min = Math.min(...values, 0);
+  const x = (i) => 2 + (i * (width - 6)) / (values.length - 1);
+  const y = (v) => height - 3 - ((v - min) * (height - 6)) / (max - min || 1);
+  const d = values.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
+  const last = values.length - 1;
+  wrap.innerHTML = `<svg class="spark" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img">`
+    + `<path d="${d}" fill="none" stroke="var(--spark)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
+    + `<circle cx="${x(last).toFixed(1)}" cy="${y(values[last]).toFixed(1)}" r="4" fill="var(--role)" stroke="var(--surface)" stroke-width="2"/></svg>`;
+  wrap.firstChild.setAttribute("aria-label", label);
+  return wrap.firstChild;
+}
+
+// Open postings in your search on each day: first seen by then, not yet removed.
+export function openPerDay(rows, days) {
+  return days.map((d) => rows.filter((r) => r.in_search && r.first_seen <= d
+    && (!r.removed_date || r.removed_date > d)).length);
+}
 
 export function errorBox(err) {
   return h("div", { class: "error-box", role: "alert" },
