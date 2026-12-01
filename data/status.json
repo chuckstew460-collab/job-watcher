@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-01T14:05:40Z",
+  "run_time": "2026-12-01T15:27:24Z",
   "run_date": "2026-12-01",
   "first_run_date": "2026-11-09",
   "days_with_success": 23,
@@ -28,18 +28,18 @@
     "2026-11-30",
     "2026-12-01"
   ],
-  "open": 21496,
-  "new_today": 263,
-  "removed_today": 390,
+  "open": 21507,
+  "new_today": 371,
+  "removed_today": 510,
   "in_role": {
-    "open": 843,
-    "new_today": 8,
-    "removed_today": 13
+    "open": 846,
+    "new_today": 20,
+    "removed_today": 22
   },
   "in_search": {
-    "open": 101,
-    "new_today": 1,
-    "removed_today": 0
+    "open": 104,
+    "new_today": 5,
+    "removed_today": 1
   },
   "search": {
     "roles": {
@@ -71,7 +71,7 @@
       "employer": "Bank of America",
       "ats": "workday",
       "ok": true,
-      "count": 1979,
+      "count": 1971,
       "error": ""
     },
     {
@@ -79,7 +79,7 @@
       "employer": "Wells Fargo",
       "ats": "workday",
       "ok": true,
-      "count": 1098,
+      "count": 1110,
       "error": ""
     },
     {
@@ -87,7 +87,7 @@
       "employer": "Morgan Stanley",
       "ats": "workday",
       "ok": true,
-      "count": 1098,
+      "count": 1097,
       "error": ""
     },
     {
@@ -95,7 +95,7 @@
       "employer": "Capital One",
       "ats": "workday",
       "ok": true,
-      "count": 2024,
+      "count": 2023,
       "error": ""
     },
     {
@@ -103,7 +103,7 @@
       "employer": "U.S. Bank",
       "ats": "workday",
       "ok": true,
-      "count": 1013,
+      "count": 1024,
       "error": ""
     },
     {
@@ -111,7 +111,7 @@
       "employer": "State Street",
       "ats": "workday",
       "ok": true,
-      "count": 925,
+      "count": 930,
       "error": ""
     },
     {
@@ -127,7 +127,7 @@
       "employer": "Fidelity Investments",
       "ats": "workday",
       "ok": true,
-      "count": 834,
+      "count": 831,
       "error": ""
     },
     {
@@ -143,7 +143,7 @@
       "employer": "Mastercard",
       "ats": "workday",
       "ok": true,
-      "count": 521,
+      "count": 522,
       "error": ""
     },
     {
@@ -151,7 +151,7 @@
       "employer": "S&P Global",
       "ats": "workday",
       "ok": true,
-      "count": 362,
+      "count": 363,
       "error": ""
     },
     {
@@ -223,7 +223,7 @@
       "employer": "Citi",
       "ats": "workday",
       "ok": true,
-      "count": 1399,
+      "count": 1398,
       "error": ""
     },
     {
@@ -231,7 +231,7 @@
       "employer": "Texas Capital",
       "ats": "workday",
       "ok": true,
-      "count": 110,
+      "count": 111,
       "error": ""
     },
     {
@@ -255,7 +255,7 @@
       "employer": "Federal Reserve",
       "ats": "workday",
       "ok": true,
-      "count": 134,
+      "count": 133,
       "error": ""
     },
     {
@@ -263,7 +263,7 @@
       "employer": "CME Group",
       "ats": "workday",
       "ok": true,
-      "count": 74,
+      "count": 72,
       "error": ""
     },
     {
@@ -271,7 +271,7 @@
       "employer": "Morningstar",
       "ats": "workday",
       "ok": true,
-      "count": 173,
+      "count": 174,
       "error": ""
     },
     {
@@ -279,7 +279,7 @@
       "employer": "TIAA / Nuveen",
       "ats": "workday",
       "ok": true,
-      "count": 170,
+      "count": 168,
       "error": ""
     },
     {
@@ -287,7 +287,7 @@
       "employer": "Baird",
       "ats": "workday",
       "ok": true,
-      "count": 129,
+      "count": 128,
       "error": ""
     },
     {
@@ -295,7 +295,7 @@
       "employer": "Houlihan Lokey",
       "ats": "workday",
       "ok": true,
-      "count": 44,
+      "count": 51,
       "error": ""
     },
     {
@@ -303,7 +303,7 @@
       "employer": "Houlihan Lokey",
       "ats": "workday",
       "ok": true,
-      "count": 90,
+      "count": 92,
       "error": ""
     },
     {
@@ -311,7 +311,7 @@
       "employer": "Houlihan Lokey",
       "ats": "workday",
       "ok": true,
-      "count": 27,
+      "count": 28,
       "error": ""
     },
     {
@@ -335,7 +335,7 @@
       "employer": "Ameriprise Financial",
       "ats": "workday",
       "ok": true,
-      "count": 183,
+      "count": 184,
       "error": ""
     },
     {
@@ -351,7 +351,7 @@
       "employer": "PJT Partners",
       "ats": "workday",
       "ok": true,
-      "count": 43,
+      "count": 42,
       "error": ""
     },
     {
@@ -383,7 +383,7 @@
       "employer": "Invesco",
       "ats": "workday",
       "ok": true,
-      "count": 198,
+      "count": 199,
       "error": ""
     },
     {
@@ -399,7 +399,7 @@
       "employer": "Ally",
       "ats": "workday",
       "ok": true,
-      "count": 72,
+      "count": 75,
       "error": ""
     },
     {
@@ -414,9 +414,9 @@
       "name": "att",
       "employer": "AT&T",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://att.wd1.myworkdayjobs.com/wday/cxs/att/ATTGeneral/jobs"
+      "ok": true,
+      "count": 1052,
+      "error": ""
     },
     {
       "name": "att-college",
@@ -431,7 +431,7 @@
       "employer": "Vistra",
       "ats": "workday",
       "ok": true,
-      "count": 175,
+      "count": 174,
       "error": ""
     },
     {
@@ -463,7 +463,7 @@
       "employer": "Centene",
       "ats": "workday",
       "ok": true,
-      "count": 420,
+      "count": 418,
       "error": ""
     },
     {
@@ -479,7 +479,7 @@
       "employer": "Allstate",
       "ats": "workday",
       "ok": true,
-      "count": 353,
+      "count": 355,
       "error": ""
     },
     {
@@ -487,7 +487,7 @@
       "employer": "Motorola Solutions",
       "ats": "workday",
       "ok": true,
-      "count": 864,
+      "count": 847,
       "error": ""
     },
     {
@@ -495,7 +495,7 @@
       "employer": "Huron",
       "ats": "workday",
       "ok": true,
-      "count": 270,
+      "count": 269,
       "error": ""
     },
     {

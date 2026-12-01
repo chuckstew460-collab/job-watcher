@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-01T14:05:40Z",
+  "run_time": "2026-12-01T15:27:24Z",
   "date": "2026-12-01",
   "sources": [
     {
@@ -19,10 +19,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 1979,
+      "count": 1971,
       "error": "",
-      "requests": 199,
-      "seconds": 121.3
+      "requests": 99,
+      "seconds": 66.4
     },
     {
       "name": "wells-fargo",
@@ -30,10 +30,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 1098,
+      "count": 1110,
       "error": "",
-      "requests": 55,
-      "seconds": 60.9
+      "requests": 56,
+      "seconds": 62.0
     },
     {
       "name": "morgan-stanley",
@@ -41,10 +41,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 1098,
+      "count": 1097,
       "error": "",
       "requests": 55,
-      "seconds": 46.8
+      "seconds": 50.4
     },
     {
       "name": "capital-one",
@@ -52,10 +52,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 2024,
+      "count": 2023,
       "error": "",
       "requests": 102,
-      "seconds": 31.5
+      "seconds": 32.9
     },
     {
       "name": "us-bank",
@@ -63,10 +63,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 1013,
+      "count": 1024,
       "error": "",
-      "requests": 51,
-      "seconds": 57.0
+      "requests": 52,
+      "seconds": 54.5
     },
     {
       "name": "state-street",
@@ -74,10 +74,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 925,
+      "count": 930,
       "error": "",
       "requests": 47,
-      "seconds": 36.9
+      "seconds": 42.3
     },
     {
       "name": "northern-trust",
@@ -88,7 +88,7 @@
       "count": 625,
       "error": "",
       "requests": 32,
-      "seconds": 28.8
+      "seconds": 24.8
     },
     {
       "name": "fidelity",
@@ -96,10 +96,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 834,
+      "count": 831,
       "error": "",
       "requests": 42,
-      "seconds": 39.0
+      "seconds": 35.6
     },
     {
       "name": "blackrock",
@@ -110,7 +110,7 @@
       "count": 232,
       "error": "",
       "requests": 12,
-      "seconds": 5.5
+      "seconds": 5.7
     },
     {
       "name": "mastercard",
@@ -118,10 +118,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 521,
+      "count": 522,
       "error": "",
       "requests": 27,
-      "seconds": 28.7
+      "seconds": 26.7
     },
     {
       "name": "sp-global",
@@ -129,10 +129,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 362,
+      "count": 363,
       "error": "",
       "requests": 19,
-      "seconds": 15.8
+      "seconds": 16.2
     },
     {
       "name": "stripe",
@@ -228,10 +228,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 1399,
+      "count": 1398,
       "error": "",
       "requests": 70,
-      "seconds": 59.1
+      "seconds": 59.9
     },
     {
       "name": "texas-capital",
@@ -239,10 +239,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 110,
+      "count": 111,
       "error": "",
       "requests": 6,
-      "seconds": 3.7
+      "seconds": 3.6
     },
     {
       "name": "umb",
@@ -253,7 +253,7 @@
       "count": 149,
       "error": "",
       "requests": 8,
-      "seconds": 6.9
+      "seconds": 5.4
     },
     {
       "name": "american-century",
@@ -264,7 +264,7 @@
       "count": 16,
       "error": "",
       "requests": 1,
-      "seconds": 1.2
+      "seconds": 1.1
     },
     {
       "name": "federal-reserve",
@@ -272,10 +272,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 134,
+      "count": 133,
       "error": "",
       "requests": 7,
-      "seconds": 5.5
+      "seconds": 6.5
     },
     {
       "name": "cme-group",
@@ -283,10 +283,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 74,
+      "count": 72,
       "error": "",
       "requests": 4,
-      "seconds": 3.5
+      "seconds": 2.9
     },
     {
       "name": "morningstar",
@@ -294,10 +294,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 173,
+      "count": 174,
       "error": "",
       "requests": 9,
-      "seconds": 10.8
+      "seconds": 10.3
     },
     {
       "name": "tiaa-nuveen",
@@ -305,10 +305,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 170,
+      "count": 168,
       "error": "",
       "requests": 9,
-      "seconds": 6.4
+      "seconds": 6.7
     },
     {
       "name": "baird",
@@ -316,10 +316,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 129,
+      "count": 128,
       "error": "",
       "requests": 7,
-      "seconds": 5.6
+      "seconds": 6.0
     },
     {
       "name": "houlihan-lokey-campus",
@@ -327,10 +327,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 44,
+      "count": 51,
       "error": "",
       "requests": 3,
-      "seconds": 2.4
+      "seconds": 2.7
     },
     {
       "name": "houlihan-lokey-lateral",
@@ -338,10 +338,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 90,
+      "count": 92,
       "error": "",
       "requests": 5,
-      "seconds": 3.8
+      "seconds": 5.1
     },
     {
       "name": "houlihan-lokey-corporate",
@@ -349,10 +349,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 27,
+      "count": 28,
       "error": "",
       "requests": 2,
-      "seconds": 1.9
+      "seconds": 1.8
     },
     {
       "name": "william-blair",
@@ -382,10 +382,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 183,
+      "count": 184,
       "error": "",
       "requests": 10,
-      "seconds": 7.8
+      "seconds": 7.6
     },
     {
       "name": "moelis",
@@ -396,7 +396,7 @@
       "count": 26,
       "error": "",
       "requests": 2,
-      "seconds": 1.5
+      "seconds": 1.4
     },
     {
       "name": "pjt-partners",
@@ -404,10 +404,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 43,
+      "count": 42,
       "error": "",
       "requests": 3,
-      "seconds": 2.3
+      "seconds": 2.0
     },
     {
       "name": "guggenheim-investments",
@@ -440,7 +440,7 @@
       "count": 43,
       "error": "",
       "requests": 3,
-      "seconds": 2.1
+      "seconds": 2.6
     },
     {
       "name": "invesco",
@@ -448,10 +448,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 198,
+      "count": 199,
       "error": "",
       "requests": 10,
-      "seconds": 4.3
+      "seconds": 4.2
     },
     {
       "name": "wintrust",
@@ -462,7 +462,7 @@
       "count": 177,
       "error": "",
       "requests": 9,
-      "seconds": 6.0
+      "seconds": 6.4
     },
     {
       "name": "ally",
@@ -470,10 +470,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 72,
+      "count": 75,
       "error": "",
       "requests": 4,
-      "seconds": 2.7
+      "seconds": 3.2
     },
     {
       "name": "toyota",
@@ -484,18 +484,18 @@
       "count": 125,
       "error": "",
       "requests": 7,
-      "seconds": 6.6
+      "seconds": 5.7
     },
     {
       "name": "att",
       "employer": "AT&T",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://att.wd1.myworkdayjobs.com/wday/cxs/att/ATTGeneral/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 1052,
+      "error": "",
+      "requests": 53,
+      "seconds": 42.0
     },
     {
       "name": "att-college",
@@ -506,7 +506,7 @@
       "count": 7,
       "error": "",
       "requests": 1,
-      "seconds": 0.9
+      "seconds": 1.0
     },
     {
       "name": "vistra",
@@ -514,10 +514,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 175,
+      "count": 174,
       "error": "",
       "requests": 9,
-      "seconds": 3.3
+      "seconds": 3.8
     },
     {
       "name": "occidental",
@@ -528,7 +528,7 @@
       "count": 54,
       "error": "",
       "requests": 3,
-      "seconds": 2.4
+      "seconds": 2.5
     },
     {
       "name": "occidental-university",
@@ -550,7 +550,7 @@
       "count": 17,
       "error": "",
       "requests": 1,
-      "seconds": 1.4
+      "seconds": 3.8
     },
     {
       "name": "centene",
@@ -558,10 +558,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 420,
+      "count": 418,
       "error": "",
-      "requests": 22,
-      "seconds": 20.1
+      "requests": 21,
+      "seconds": 18.1
     },
     {
       "name": "ameren",
@@ -572,7 +572,7 @@
       "count": 77,
       "error": "",
       "requests": 4,
-      "seconds": 2.1
+      "seconds": 1.9
     },
     {
       "name": "allstate",
@@ -580,10 +580,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 353,
+      "count": 355,
       "error": "",
       "requests": 18,
-      "seconds": 15.6
+      "seconds": 15.9
     },
     {
       "name": "motorola-solutions",
@@ -591,10 +591,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 864,
+      "count": 847,
       "error": "",
-      "requests": 44,
-      "seconds": 33.5
+      "requests": 43,
+      "seconds": 27.1
     },
     {
       "name": "huron",
@@ -602,10 +602,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 270,
+      "count": 269,
       "error": "",
       "requests": 14,
-      "seconds": 10.8
+      "seconds": 10.5
     },
     {
       "name": "jump-trading",
