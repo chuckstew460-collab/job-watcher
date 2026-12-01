@@ -103,6 +103,43 @@ def test_partial_run_replaces_only_named_sources(boards, tmp_path):
     assert {r["name"]: r["ok"] for r in log["sources"]} == {"a": True, "b": True}
 
 
+@pytest.mark.parametrize("error", [
+    requests.exceptions.ChunkedEncodingError("Response ended prematurely"),
+    requests.ConnectionError("reset"),
+    requests.Timeout("slow"),
+])
+def test_a_dropped_or_cut_off_answer_is_tried_again(monkeypatch, error):
+    calls = []
+
+    def flaky(self, method, url, **kw):
+        calls.append(url)
+        if len(calls) == 1:
+            raise error
+        resp = requests.Response()
+        resp.status_code = 200
+        resp._content = b'{"jobs": []}'
+        return resp
+
+    monkeypatch.setattr(requests.Session, "request", flaky)
+    monkeypatch.setattr(fetch.time, "sleep", lambda s: None)
+    assert fetch.Client().call("GET", "https://example.com/jobs") == {"jobs": []}
+    assert len(calls) == 2
+
+
+def test_a_source_that_keeps_cutting_off_fails_after_four_tries(monkeypatch):
+    calls = []
+
+    def broken(self, method, url, **kw):
+        calls.append(url)
+        raise requests.exceptions.ChunkedEncodingError("Response ended prematurely")
+
+    monkeypatch.setattr(requests.Session, "request", broken)
+    monkeypatch.setattr(fetch.time, "sleep", lambda s: None)
+    with pytest.raises(requests.exceptions.ChunkedEncodingError):
+        fetch.Client().call("GET", "https://example.com/jobs")
+    assert len(calls) == 4
+
+
 def test_boards_over_5000_need_a_search_term():
     with pytest.raises(SourceError, match="search term"):
         fetch._check_size({"name": "big"}, 7075)

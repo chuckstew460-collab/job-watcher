@@ -33,9 +33,15 @@ class SourceError(Exception):
     """The source answered, but not with a complete, usable job list."""
 
 
+# Network failures worth another try: no connection, too slow, or an answer cut
+# off partway through (AT&T's board did that on 2026-12-01, 40 pages into 53).
+RETRY_ERRORS = (requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError,
+                requests.exceptions.ContentDecodingError)
+
+
 class Client:
-    """Small HTTP helper: JSON only, retries on throttling and server errors,
-    and keeps every response so it can be saved as the raw file."""
+    """Small HTTP helper: JSON only, retries on throttling, server errors and
+    dropped connections, and keeps every response so it can be saved as the raw file."""
 
     def __init__(self, timeout: int = 60, tries: int = 4):
         self.session = requests.Session()
@@ -57,7 +63,7 @@ class Client:
                 resp.raise_for_status()
                 data = resp.json()  # a non-JSON answer (an HTML page) is a failure
                 break
-            except (requests.ConnectionError, requests.Timeout):
+            except RETRY_ERRORS:
                 if attempt == self.tries:
                     raise
                 time.sleep(2 ** attempt)
