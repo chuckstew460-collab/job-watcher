@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-01T01:55:22Z",
+  "run_time": "2026-12-01T14:05:40Z",
   "date": "2026-12-01",
   "sources": [
     {
@@ -18,11 +18,11 @@
       "employer": "Bank of America",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://ghr.wd1.myworkdayjobs.com/wday/cxs/ghr/lateral-us/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 1979,
+      "error": "",
+      "requests": 199,
+      "seconds": 121.3
     },
     {
       "name": "wells-fargo",
@@ -30,109 +30,109 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 1158,
+      "count": 1098,
       "error": "",
-      "requests": 116,
-      "seconds": 99.4
+      "requests": 55,
+      "seconds": 60.9
     },
     {
       "name": "morgan-stanley",
       "employer": "Morgan Stanley",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://ms.wd5.myworkdayjobs.com/wday/cxs/ms/External/jobs",
-      "requests": 0,
-      "seconds": 14.4
+      "ok": true,
+      "count": 1098,
+      "error": "",
+      "requests": 55,
+      "seconds": 46.8
     },
     {
       "name": "capital-one",
       "employer": "Capital One",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://capitalone.wd12.myworkdayjobs.com/wday/cxs/capitalone/Capital_One/jobs",
-      "requests": 0,
-      "seconds": 14.3
+      "ok": true,
+      "count": 2024,
+      "error": "",
+      "requests": 102,
+      "seconds": 31.5
     },
     {
       "name": "us-bank",
       "employer": "U.S. Bank",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://usbank.wd1.myworkdayjobs.com/wday/cxs/usbank/US_Bank_Careers/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 1013,
+      "error": "",
+      "requests": 51,
+      "seconds": 57.0
     },
     {
       "name": "state-street",
       "employer": "State Street",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://statestreet.wd1.myworkdayjobs.com/wday/cxs/statestreet/Global/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 925,
+      "error": "",
+      "requests": 47,
+      "seconds": 36.9
     },
     {
       "name": "northern-trust",
       "employer": "Northern Trust",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://ntrs.wd1.myworkdayjobs.com/wday/cxs/ntrs/northerntrust/jobs",
-      "requests": 0,
-      "seconds": 14.3
+      "ok": true,
+      "count": 625,
+      "error": "",
+      "requests": 32,
+      "seconds": 28.8
     },
     {
       "name": "fidelity",
       "employer": "Fidelity Investments",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://fmr.wd1.myworkdayjobs.com/wday/cxs/fmr/FidelityCareers/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 834,
+      "error": "",
+      "requests": 42,
+      "seconds": 39.0
     },
     {
       "name": "blackrock",
       "employer": "BlackRock",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://blackrock.wd1.myworkdayjobs.com/wday/cxs/blackrock/BlackRock_Professional/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 232,
+      "error": "",
+      "requests": 12,
+      "seconds": 5.5
     },
     {
       "name": "mastercard",
       "employer": "Mastercard",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 521,
+      "error": "",
+      "requests": 27,
+      "seconds": 28.7
     },
     {
       "name": "sp-global",
       "employer": "S&P Global",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://spgi.wd5.myworkdayjobs.com/wday/cxs/spgi/SPGI_Careers/jobs",
-      "requests": 0,
-      "seconds": 14.3
+      "ok": true,
+      "count": 362,
+      "error": "",
+      "requests": 19,
+      "seconds": 15.8
     },
     {
       "name": "stripe",
@@ -227,132 +227,132 @@
       "employer": "Citi",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://citi.wd5.myworkdayjobs.com/wday/cxs/citi/2/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 1399,
+      "error": "",
+      "requests": 70,
+      "seconds": 59.1
     },
     {
       "name": "texas-capital",
       "employer": "Texas Capital",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://texascapitalbank.wd12.myworkdayjobs.com/wday/cxs/texascapitalbank/Careers/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 110,
+      "error": "",
+      "requests": 6,
+      "seconds": 3.7
     },
     {
       "name": "umb",
       "employer": "UMB",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://umb.wd1.myworkdayjobs.com/wday/cxs/umb/UMBExternal/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 149,
+      "error": "",
+      "requests": 8,
+      "seconds": 6.9
     },
     {
       "name": "american-century",
       "employer": "American Century Investments",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://americancentury.wd5.myworkdayjobs.com/wday/cxs/americancentury/AmericanCenturyInvestments/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 16,
+      "error": "",
+      "requests": 1,
+      "seconds": 1.2
     },
     {
       "name": "federal-reserve",
       "employer": "Federal Reserve",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://rb.wd5.myworkdayjobs.com/wday/cxs/rb/FRS/jobs",
-      "requests": 0,
-      "seconds": 14.3
+      "ok": true,
+      "count": 134,
+      "error": "",
+      "requests": 7,
+      "seconds": 5.5
     },
     {
       "name": "cme-group",
       "employer": "CME Group",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://cmegroup.wd1.myworkdayjobs.com/wday/cxs/cmegroup/cme_careers/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 74,
+      "error": "",
+      "requests": 4,
+      "seconds": 3.5
     },
     {
       "name": "morningstar",
       "employer": "Morningstar",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://morningstar.wd5.myworkdayjobs.com/wday/cxs/morningstar/Morningstar/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 173,
+      "error": "",
+      "requests": 9,
+      "seconds": 10.8
     },
     {
       "name": "tiaa-nuveen",
       "employer": "TIAA / Nuveen",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://tiaa.wd1.myworkdayjobs.com/wday/cxs/tiaa/Search/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 170,
+      "error": "",
+      "requests": 9,
+      "seconds": 6.4
     },
     {
       "name": "baird",
       "employer": "Baird",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://baird.wd1.myworkdayjobs.com/wday/cxs/baird/Careers/jobs",
-      "requests": 0,
-      "seconds": 14.3
+      "ok": true,
+      "count": 129,
+      "error": "",
+      "requests": 7,
+      "seconds": 5.6
     },
     {
       "name": "houlihan-lokey-campus",
       "employer": "Houlihan Lokey",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://hl.wd1.myworkdayjobs.com/wday/cxs/hl/Campus/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 44,
+      "error": "",
+      "requests": 3,
+      "seconds": 2.4
     },
     {
       "name": "houlihan-lokey-lateral",
       "employer": "Houlihan Lokey",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://hl.wd1.myworkdayjobs.com/wday/cxs/hl/Lateral/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 90,
+      "error": "",
+      "requests": 5,
+      "seconds": 3.8
     },
     {
       "name": "houlihan-lokey-corporate",
       "employer": "Houlihan Lokey",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://hl.wd1.myworkdayjobs.com/wday/cxs/hl/Corporate/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 27,
+      "error": "",
+      "requests": 2,
+      "seconds": 1.9
     },
     {
       "name": "william-blair",
@@ -381,33 +381,33 @@
       "employer": "Ameriprise Financial",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://ameriprise.wd5.myworkdayjobs.com/wday/cxs/ameriprise/Ameriprise/jobs",
-      "requests": 2,
-      "seconds": 30.0
+      "ok": true,
+      "count": 183,
+      "error": "",
+      "requests": 10,
+      "seconds": 7.8
     },
     {
       "name": "moelis",
       "employer": "Moelis & Company",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://moelis.wd1.myworkdayjobs.com/wday/cxs/moelis/Experienced-Hires/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 26,
+      "error": "",
+      "requests": 2,
+      "seconds": 1.5
     },
     {
       "name": "pjt-partners",
       "employer": "PJT Partners",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://pjtpartners.wd1.myworkdayjobs.com/wday/cxs/pjtpartners/Careers/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 43,
+      "error": "",
+      "requests": 3,
+      "seconds": 2.3
     },
     {
       "name": "guggenheim-investments",
@@ -415,21 +415,21 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 24,
+      "count": 22,
       "error": "",
       "requests": 2,
-      "seconds": 14.7
+      "seconds": 1.2
     },
     {
       "name": "guggenheim-partners",
       "employer": "Guggenheim Partners",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://guggenheim.wd1.myworkdayjobs.com/wday/cxs/guggenheim/Guggenheim_Partners/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 5,
+      "error": "",
+      "requests": 1,
+      "seconds": 1.0
     },
     {
       "name": "stout",
@@ -440,40 +440,40 @@
       "count": 43,
       "error": "",
       "requests": 3,
-      "seconds": 3.8
+      "seconds": 2.1
     },
     {
       "name": "invesco",
       "employer": "Invesco",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://invesco.wd1.myworkdayjobs.com/wday/cxs/invesco/IVZ/jobs",
-      "requests": 0,
-      "seconds": 14.4
+      "ok": true,
+      "count": 198,
+      "error": "",
+      "requests": 10,
+      "seconds": 4.3
     },
     {
       "name": "wintrust",
       "employer": "Wintrust",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://wintrust.wd1.myworkdayjobs.com/wday/cxs/wintrust/Search/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 177,
+      "error": "",
+      "requests": 9,
+      "seconds": 6.0
     },
     {
       "name": "ally",
       "employer": "Ally",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://ally.wd1.myworkdayjobs.com/wday/cxs/ally/Ally/jobs",
-      "requests": 0,
-      "seconds": 14.4
+      "ok": true,
+      "count": 72,
+      "error": "",
+      "requests": 4,
+      "seconds": 2.7
     },
     {
       "name": "toyota",
@@ -481,10 +481,10 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 130,
+      "count": 125,
       "error": "",
       "requests": 7,
-      "seconds": 8.5
+      "seconds": 6.6
     },
     {
       "name": "att",
@@ -502,55 +502,55 @@
       "employer": "AT&T",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://att.wd1.myworkdayjobs.com/wday/cxs/att/ATTcollege/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 7,
+      "error": "",
+      "requests": 1,
+      "seconds": 0.9
     },
     {
       "name": "vistra",
       "employer": "Vistra",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://vst.wd5.myworkdayjobs.com/wday/cxs/vst/vistra_careers/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 175,
+      "error": "",
+      "requests": 9,
+      "seconds": 3.3
     },
     {
       "name": "occidental",
       "employer": "Occidental",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://oxy.wd5.myworkdayjobs.com/wday/cxs/oxy/Corporate/jobs",
-      "requests": 0,
-      "seconds": 14.4
+      "ok": true,
+      "count": 54,
+      "error": "",
+      "requests": 3,
+      "seconds": 2.4
     },
     {
       "name": "occidental-university",
       "employer": "Occidental",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://oxy.wd5.myworkdayjobs.com/wday/cxs/oxy/UniversityRelations/jobs",
-      "requests": 0,
-      "seconds": 14.3
+      "ok": true,
+      "count": 9,
+      "error": "",
+      "requests": 1,
+      "seconds": 1.0
     },
     {
       "name": "conocophillips",
       "employer": "ConocoPhillips",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://conocophillips.wd1.myworkdayjobs.com/wday/cxs/conocophillips/External/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 17,
+      "error": "",
+      "requests": 1,
+      "seconds": 1.4
     },
     {
       "name": "centene",
@@ -558,54 +558,54 @@
       "ats": "workday",
       "search": "",
       "ok": true,
-      "count": 429,
+      "count": 420,
       "error": "",
       "requests": 22,
-      "seconds": 17.5
+      "seconds": 20.1
     },
     {
       "name": "ameren",
       "employer": "Ameren",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://ameren.wd1.myworkdayjobs.com/wday/cxs/ameren/External/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 77,
+      "error": "",
+      "requests": 4,
+      "seconds": 2.1
     },
     {
       "name": "allstate",
       "employer": "Allstate",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://allstate.wd5.myworkdayjobs.com/wday/cxs/allstate/allstate_careers/jobs",
-      "requests": 0,
-      "seconds": 14.3
+      "ok": true,
+      "count": 353,
+      "error": "",
+      "requests": 18,
+      "seconds": 15.6
     },
     {
       "name": "motorola-solutions",
       "employer": "Motorola Solutions",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://motorolasolutions.wd5.myworkdayjobs.com/wday/cxs/motorolasolutions/Careers/jobs",
-      "requests": 0,
-      "seconds": 14.3
+      "ok": true,
+      "count": 864,
+      "error": "",
+      "requests": 44,
+      "seconds": 33.5
     },
     {
       "name": "huron",
       "employer": "Huron",
       "ats": "workday",
       "search": "",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://huron.wd1.myworkdayjobs.com/wday/cxs/huron/huroncareers/jobs",
-      "requests": 0,
-      "seconds": 14.2
+      "ok": true,
+      "count": 270,
+      "error": "",
+      "requests": 14,
+      "seconds": 10.8
     },
     {
       "name": "jump-trading",
