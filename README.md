@@ -19,7 +19,7 @@ Since 2026-11-16 Workday answers GitHub's servers with HTTP 429 (Too Many Reques
 answering a home connection, so the Workday boards are read by the **home fetch**, a scheduled task
 on a home PC (see [The home fetch](#the-home-fetch)). The daily GitHub run is unchanged.
 
-## Watch list: 63 employer boards on 6 applicant tracking systems, plus Adzuna
+## Watch list: 63 employer boards on 6 applicant tracking systems (plus Adzuna, not active)
 
 Every board is read through the JSON API of the applicant tracking system (ATS) that hosts it, with
 a plain request and no login. No HTML page is ever parsed.
@@ -94,7 +94,9 @@ so its real size cannot be checked; it is read with its own "United States" coun
 (`facets` in `config.py`, about 1,400 postings). The fetcher refuses any Workday board that reports
 exactly 2,000.
 
-**Adzuna** (added 2026-11-30) searches many employers' ads at once: each title search in
+**Adzuna** (added 2026-11-30, **not active**: no key has been set on the home PC, so the fetcher
+skips it and there are no Adzuna raw files, history rows or status entries; the 63 boards above are
+the watch list) searches many employers' ads at once: each title search in
 `config.ADZUNA` (data analyst, financial analyst, FP&A, investment banking, wealth, client associate,
 private banker, financial advisor), in each of the six metros, within 40 km, for ads up to 30 days
 old. It needs a free key from [developer.adzuna.com](https://developer.adzuna.com/signup) in
@@ -305,16 +307,20 @@ and does its calculations there. Clicking any posting opens a side panel with it
 posting date, first seen, age), an Apply link, your tracker stage and notes, and up to five similar
 openings in your search (same role and city). Escape closes it.
 
-- **Today** (`index.html`): a dashboard for your search. The number of open postings in it; how many
-  are new since your last visit (the browser remembers the data date of your previous visit); the
-  health of the job boards (a warning when any failed, the boards read by the home fetch marked with a
-  house); five tiles (days running, with "every day since" the first run and one square per day of
-  the last five weeks, filled when that day has a successful run; open in your search with a 14-day
-  sparkline; new this week; closed this week; your tracker); a role × city matrix of open postings in your search, each square a link into Browse
-  filtered to that role and city; this week's new and closed postings in your search; and, folded
-  away, everything that changed in the last run.
-- **Browse** (`browse.html`): open postings, with a switch between your search (default), all
-  postings and the ones in your tracker; one-click role and city filters that show how many postings
+- **Today** (`index.html`): the last run at a glance. The time of the last run; the status of every
+  job board (ok or failed, with its posting count; a warning when any failed, the boards read by the
+  home fetch marked with a house); the four counts from `status.json` as tiles: days with a
+  successful run (with "every day since" the first run and one square per day of the last five
+  weeks), open postings (with a 14-day sparkline), new today and removed today, each split into your
+  role and your search, plus your tracker; the lists of new and removed postings in the last run
+  (all of them by default, or only those in your role or your search; 30 shown, then "Show all");
+  then your search: the number open in it, how many are new since your last visit (the browser
+  remembers the data date of your previous visit), a role × city matrix of open postings in your
+  search, each square a link into Browse filtered to that role and city, and this week's new and
+  closed postings in your search.
+- **Browse** (`browse.html`): open postings, with a switch between postings in your role
+  (`in_role`, the default) and all postings, plus your search (role and city) and the ones in your
+  tracker; one-click role and city filters that show how many postings
   each holds; a title search (press `/`); more filters (employer, location, days open, sort); a
   "new since your last visit" toggle; an Apply link and a bookmark (save to your tracker) on every
   posting. The filters are kept in the address, so a filtered view can be bookmarked.
@@ -325,7 +331,8 @@ openings in your search (same role and city). Escape closes it.
   and notes are kept in this browser (`localStorage`); the old star shortlist moves into it as Saved.
 - **Market** (`market.html`): six sections computed from the history file, each with a heading that
   states the finding, a paragraph and a chart (plus a table of the numbers): new postings per day
-  (all and in your search), removed postings per day, open postings per employer, median days open,
+  (all and in your role, with your search in the table), removed postings per day (all and in your
+  role), open postings per employer, median days open,
   the share removed within seven days, and top locations. First-run postings are left out where the
   definitions say so.
 
@@ -404,8 +411,8 @@ python -m http.server                 # then open http://localhost:8000
 | `assets/css/site.css` | The shared look: color tokens (light and dark), nav bar, cards, lists, charts. |
 | `assets/js/common.js` | Shared code: nav bar, theme switch, data loading, CSV parser, dates, shortlist, service worker registration. |
 | `assets/js/charts.js` | Chart kit for the Market page: column chart, ranked bars, segmented bar, tooltip, table view. |
-| `assets/js/today.js` | Builds the Today page. |
-| `assets/js/browse.js` | Builds the Browse page (scope, role and city pills, search, filters in the address, bookmarks). |
+| `assets/js/today.js` | Builds the Today page (last run, board status, the four status counts, the last run's new and removed lists, your search). |
+| `assets/js/browse.js` | Builds the Browse page (your role / all postings switch, role and city pills, search, filters in the address, bookmarks). |
 | `assets/js/tracker.js` | Builds the Tracker page (stage board, drag and drop, CSV export). |
 | `assets/js/market.js` | Computes the six Market sections from the history file. |
 | `assets/icons/favicon.svg` | Site icon. |
