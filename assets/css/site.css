@@ -194,6 +194,7 @@ footer .inner {
 .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
 .dot.role { background: var(--role); }
 .dot.all { background: var(--all); }
+.dot.search { background: transparent; box-shadow: inset 0 0 0 2px var(--role); }
 
 /* ---------------------------------------------------------------- sources */
 .sources { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 16px; }

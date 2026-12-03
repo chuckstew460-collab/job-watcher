@@ -1,7 +1,9 @@
-// Today page: your search at a glance. The headline count, what is new since
-// your last visit, the health of the job boards, four tiles with trends, the
-// role x city matrix (click a cell to browse it), this week's new and closed
-// postings, and everything that changed in the last run.
+// Today page: the last run at a glance. The time of the last run and the status
+// of every job board; the four counts from data/status.json (days with a
+// successful run, open, new today, removed today) plus your tracker; the lists
+// of new and removed postings in the last run (all of them, or those in your
+// role or your search); then your search: the role x city matrix (click a cell
+// to browse it) and this week's new and closed postings.
 import { initChrome, h, icon, loadStatus, loadHistory, fmt, fmtRunTime, relTime, fmtWeekday, fmtDay,
          fmtDayYear, daysBetween, plural, errorBox, searchText, viaAdzuna, lastRunDate, addDays, dateRange, ROLE_LABELS, METROS,
          visitInfo, isNewSince, browseLink, openPosting, saveButton, sparkline, openPerDay, tracker,
@@ -41,7 +43,7 @@ function list(rows, ctx, empty, opts = {}, cap = 12) {
   const ul = h("ul", { class: "postings" }, rows.slice(0, cap).map((r) => item(r, ctx, opts)));
   return rows.length > cap
     ? [ul, h("a", { class: "more-btn", style: "display:inline-block;text-decoration:none;color:var(--ink)",
-                    href: browseLink({}) }, `See all ${fmt(rows.length)} in Browse`)]
+                    href: browseLink({ scope: "search" }) }, `See all ${fmt(rows.length)} in Browse`)]
     : ul;
 }
 
@@ -65,7 +67,7 @@ function health(status) {
   return h("section", { class: `health${failed.length ? " bad" : ""}`, "aria-label": "Job boards" },
     failed.length ? icon("warn", "warn-icon") : icon("check", "state-icon ok"),
     h("span", { text }),
-    h("details", {}, h("summary", { text: `Show all ${n} boards` }), chips));
+    h("details", { open: true }, h("summary", { text: `Status of all ${n} boards` }), chips));
 }
 
 function tile(label, value, sub, extra, href) {
@@ -92,7 +94,7 @@ function runningTile(status) {
         days.map((d) => h("i", { class: ran.has(d) ? "on" : "", title: `${fmtDay(d)}: ${ran.has(d) ? "ran" : "no successful run"}` })))
     : null;
   return h("div", { class: "card tile" },
-    h("div", { class: "label", text: "Days running" }),
+    h("div", { class: "label", text: "Days with a successful run" }),
     h("div", { class: "value", text: fmt(n) }),
     h("div", { class: "sub", text: every ? `Every day since ${fmtDayYear(first)}`
       : `${fmt(n)} of the ${fmt(span)} days since ${fmtDay(first)}` }),
@@ -109,7 +111,7 @@ function matrix(open) {
     const what = `${plural(v, "opening")} in ${label.toLowerCase()}, ${metro}`;
     return h("td", {}, v
       ? h("button", { type: "button", class: `cell l${level(v)}`, "aria-label": `${what}: browse them`, title: `${what} — click to browse`,
-                      onclick: () => { location.href = browseLink({ role, metro }); } }, fmt(v))
+                      onclick: () => { location.href = browseLink({ scope: "search", role, metro }); } }, fmt(v))
       : h("span", { class: "cell zero", "aria-label": `No openings in ${label.toLowerCase()}, ${metro}` }, "–"));
   };
   const colTotal = (j) => grid.reduce((a, row) => a + row[j], 0);
@@ -121,10 +123,10 @@ function matrix(open) {
       h("table", { class: "matrix" },
         h("thead", {}, h("tr", {}, h("th", { scope: "col" }, h("span", { class: "visually-hidden", text: "Role" })),
           METROS.map((m) => h("th", { scope: "col" },
-            h("a", { href: browseLink({ metro: m }), style: "color:inherit;text-decoration:none", text: m }))),
+            h("a", { href: browseLink({ scope: "search", metro: m }), style: "color:inherit;text-decoration:none", text: m }))),
           h("th", { scope: "col", text: "All" }))),
         h("tbody", {}, roles.map(([k, label], i) => h("tr", {},
-          h("th", { scope: "row" }, h("a", { href: browseLink({ role: k }), style: "color:inherit;text-decoration:none", text: label })),
+          h("th", { scope: "row" }, h("a", { href: browseLink({ scope: "search", role: k }), style: "color:inherit;text-decoration:none", text: label })),
           METROS.map((m, j) => cell(k, label, m, grid[i][j])),
           h("td", { class: "total", text: fmt(grid[i].reduce((a, b) => a + b, 0)) })))),
         h("tfoot", {}, h("tr", {}, h("th", { scope: "row", style: "text-align:left", text: "All" }),
@@ -134,28 +136,35 @@ function matrix(open) {
       h("span", { class: "steps" }, [1, 2, 3, 4, 5, 6, 7].map((l) => h("i", { style: `background:var(--heat-${l})` }))), "More"));
 }
 
-function postingList(title, list, emptyText, ctx, removed) {
-  const mine = list.filter((r) => r.in_search);
-  let scope = mine.length ? "mine" : "all";
+// One list from the last run, with a switch: every posting in it (the
+// default), only those in your role (in_role), or only those in your search.
+function postingList(title, list, emptyText, ctx, removed, id) {
+  const scopes = [
+    { key: "all", label: "All", rows: list, dot: null, none: emptyText },
+    { key: "role", label: "Your role", rows: list.filter((r) => r.in_role), dot: "dot role",
+      none: "None in your role in this run." },
+    { key: "search", label: "Your search", rows: list.filter((r) => r.in_search), dot: "dot search",
+      none: "None in your search in this run." },
+  ];
+  let scope = "all";
   let limit = 30;
   const body = h("div");
-  const mineBtn = h("button", { type: "button" }, h("span", { class: "dot role" }), `Your search ${fmt(mine.length)}`);
-  const allBtn = h("button", { type: "button" }, `All ${fmt(list.length)}`);
   const paint = () => {
-    mineBtn.setAttribute("aria-pressed", String(scope === "mine"));
-    allBtn.setAttribute("aria-pressed", String(scope === "all"));
-    const shown = scope === "all" ? list : mine;
-    if (!shown.length) { body.replaceChildren(h("p", { class: "empty", text: scope === "all" ? emptyText : "None in your search in this run." })); return; }
+    for (const s of scopes) s.btn.setAttribute("aria-pressed", String(scope === s.key));
+    const { rows: shown, none } = scopes.find((s) => s.key === scope);
+    if (!shown.length) { body.replaceChildren(h("p", { class: "empty", text: none })); return; }
     body.replaceChildren(h("ul", { class: "postings" }, shown.slice(0, limit).map((r) => item(r, ctx, { closed: removed }))),
       shown.length > limit ? h("button", { class: "more-btn", type: "button", onclick: () => { limit = Infinity; paint(); } },
         `Show all ${fmt(shown.length)}`) : null);
   };
-  mineBtn.addEventListener("click", () => { scope = "mine"; limit = 30; paint(); });
-  allBtn.addEventListener("click", () => { scope = "all"; limit = 30; paint(); });
+  for (const s of scopes) {
+    s.btn = h("button", { type: "button" }, s.dot ? h("span", { class: s.dot }) : null, `${s.label} ${fmt(s.rows.length)}`);
+    s.btn.addEventListener("click", () => { scope = s.key; limit = 30; paint(); });
+  }
   paint();
-  return h("section", { class: "card", "aria-label": title },
+  return h("section", { class: "card", id, "aria-label": title },
     h("div", { class: "list-head" }, h("h2", { text: `${title} (${fmt(list.length)})` }),
-      h("div", { class: "segmented", role: "group", "aria-label": `${title}: which postings` }, mineBtn, allBtn)),
+      h("div", { class: "segmented", role: "group", "aria-label": `${title}: which postings` }, scopes.map((s) => s.btn))),
     body);
 }
 
@@ -173,7 +182,12 @@ function render(status, rows) {
   const closedWeek = mine.filter((r) => r.removed_date && r.removed_date >= weekStart)
     .sort((a, b) => b.removed_date.localeCompare(a.removed_date) || a.employer.localeCompare(b.employer));
   const newSince = since ? openMine.filter((r) => isNewSince(r, since)) : [];
-  const newToday = newWeek.filter((r) => r.first_seen === last).length;
+  const openRole = rows.filter((r) => r.status === "open" && r.in_role).length;
+  // The last run's changes, by the status file's definitions.
+  const added = rows.filter((r) => r.first_seen === day && !r.first_run).sort(byNewest);
+  const removed = rows.filter((r) => r.removed_date === day).sort(byNewest);
+  const split = (list) => `${fmt(list.filter((r) => r.in_role).length)} in your role · `
+    + `${fmt(list.filter((r) => r.in_search).length)} in your search`;
   const when = fmtRunTime(status.run_time);
   const ok = status.sources.filter((s) => s.ok).length;
 
@@ -192,19 +206,18 @@ function render(status, rows) {
       h("div", {}, "Last run ", h("strong", { text: when.local })),
       h("div", { text: `${relTime(status.run_time)} · ${ok} of ${status.sources.length} boards answered` })));
 
+  // The four counts from data/status.json, each split by your role and search.
   const days14 = dateRange(addDays(last, -13), last);
-  const trend = openPerDay(rows, days14);
+  const trend = openPerDay(rows, days14, () => true);
   const tc = tracker.counts();
   const tracked = Object.values(tc).reduce((a, b) => a + b, 0);
-  const diff = openMine.length - (trend[0] || 0);
   const tiles = h("div", { class: "tiles five" },
     runningTile(status),
-    tile("Open in your search", fmt(openMine.length),
-      diff === 0 ? `Same as on ${fmtDay(days14[0])}`
-        : `${fmt(Math.abs(diff))} ${diff > 0 ? "more" : "fewer"} than on ${fmtDay(days14[0])}`,
-      sparkline(trend, { label: `Open postings in your search, last 14 days: from ${trend[0]} to ${trend.at(-1)}` })),
-    tile("New this week", fmt(newWeek.length), [h("span", { class: "dot role" }), `${fmt(newToday)} today`]),
-    tile("Closed this week", fmt(closedWeek.length), ["postings in your search taken down"]),
+    tile("Open postings", fmt(status.open),
+      `${fmt(openRole)} in your role · ${fmt(openMine.length)} in your search`,
+      sparkline(trend, { label: `Open postings, last 14 days: from ${fmt(trend[0])} to ${fmt(trend.at(-1))}` })),
+    tile("New today", fmt(status.new_today), split(added), null, "#last-new"),
+    tile("Removed today", fmt(status.removed_today), split(removed), null, "#last-removed"),
     tile("Your tracker", fmt(tracked),
       tracked ? `${fmt(tc.applied)} applied · ${fmt(tc.interviewing)} interviewing · ${plural(tc.offer, "offer")}`
         : "Save postings to track your applications", null, "tracker.html"));
@@ -217,14 +230,9 @@ function render(status, rows) {
       h("div", { class: "list-head" }, h("h2", { text: `Closed this week (${fmt(closedWeek.length)})` })),
       list(closedWeek, ctx, "None of your search's postings closed in the last seven days.", { closed: true })));
 
-  const added = rows.filter((r) => r.first_seen === day && !r.first_run).sort(byNewest);
-  const removed = rows.filter((r) => r.removed_date === day).sort(byNewest);
-  const everything = h("details", { class: "section-gap" },
-    h("summary", { class: "muted", style: "cursor:pointer;font-weight:500",
-                   text: `Everything that changed in the last run: ${fmt(added.length)} new, ${fmt(removed.length)} removed` }),
-    h("div", { class: "two-col", style: "margin-top:14px" },
-      postingList("New postings", added, "No postings were first seen in this run.", ctx, false),
-      postingList("Removed postings", removed, "No postings were removed in this run.", ctx, true)));
+  const lastRun = h("div", { class: "two-col section-gap" },
+    postingList(`New in the last run, ${fmtDay(day)}`, added, "No postings were first seen in this run.", ctx, false, "last-new"),
+    postingList(`Removed in the last run, ${fmtDay(day)}`, removed, "No postings were removed in this run.", ctx, true, "last-removed"));
 
-  app.replaceChildren(head, health(status), tiles, matrix(openMine), weekLists, everything);
+  app.replaceChildren(head, health(status), tiles, lastRun, matrix(openMine), weekLists);
 }

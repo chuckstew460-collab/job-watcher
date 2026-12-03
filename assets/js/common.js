@@ -116,9 +116,7 @@ export function initChrome(current) {
   const foot = document.getElementById("site-foot");
   if (foot) {
     foot.replaceChildren(h("div", { class: "inner" },
-      h("span", {}, "Pulled every day from employer job boards, and ",
-        h("a", { href: "https://www.adzuna.com", text: "Jobs by Adzuna" }),
-        ". Your tracker and notes stay in this browser."),
+      h("span", {}, "Pulled every day from employer job boards. Your tracker and notes stay in this browser."),
       h("span", {},
         h("a", { href: "https://github.com/chuckstew460-collab/job-watcher", text: "Source & data" }),
         " · ",
@@ -496,9 +494,11 @@ export function sparkline(values, { width = 120, height = 32, label = "" } = {})
   return wrap.firstChild;
 }
 
-// Open postings in your search on each day: first seen by then, not yet removed.
-export function openPerDay(rows, days) {
-  return days.map((d) => rows.filter((r) => r.in_search && r.first_seen <= d
+// Open postings on each day: first seen by then, not yet removed. By default
+// only the postings in your search; pass keep = () => true for every posting.
+export function openPerDay(rows, days, keep = (r) => r.in_search) {
+  const pool = rows.filter(keep);
+  return days.map((d) => pool.filter((r) => r.first_seen <= d
     && (!r.removed_date || r.removed_date > d)).length);
 }
 
