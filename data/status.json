@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-03T03:14:51Z",
+  "run_time": "2026-12-03T15:02:11Z",
   "run_date": "2026-12-03",
   "first_run_date": "2026-11-09",
   "days_with_success": 25,
@@ -30,13 +30,13 @@
     "2026-12-02",
     "2026-12-03"
   ],
-  "open": 22223,
-  "new_today": 1279,
-  "removed_today": 968,
+  "open": 22227,
+  "new_today": 1347,
+  "removed_today": 1045,
   "in_role": {
-    "open": 860,
+    "open": 857,
     "new_today": 41,
-    "removed_today": 40
+    "removed_today": 43
   },
   "in_search": {
     "open": 105,
@@ -65,7 +65,7 @@
       "employer": "JPMorgan Chase",
       "ats": "oracle",
       "ok": true,
-      "count": 921,
+      "count": 924,
       "error": ""
     },
     {
@@ -82,7 +82,7 @@
       "employer": "Wells Fargo",
       "ats": "workday",
       "ok": true,
-      "count": 1378,
+      "count": 1387,
       "error": ""
     },
     {
@@ -171,7 +171,7 @@
       "employer": "Stripe",
       "ats": "greenhouse",
       "ok": true,
-      "count": 762,
+      "count": 758,
       "error": ""
     },
     {
@@ -195,7 +195,7 @@
       "employer": "Point72",
       "ats": "greenhouse",
       "ok": true,
-      "count": 202,
+      "count": 204,
       "error": ""
     },
     {
@@ -227,7 +227,7 @@
       "employer": "Experian",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 414,
+      "count": 410,
       "error": ""
     },
     {
@@ -335,7 +335,8 @@
       "ats": "workday",
       "ok": true,
       "count": 27,
-      "error": ""
+      "error": "",
+      "note": "kept the fetch from 2026-12-03T03:14:51Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://hl.wd1.myworkdayjobs.com/wday/cxs/hl/Corporate/jobs"
     },
     {
       "name": "william-blair",
@@ -368,7 +369,8 @@
       "ats": "workday",
       "ok": true,
       "count": 24,
-      "error": ""
+      "error": "",
+      "note": "kept the fetch from 2026-12-03T03:14:51Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://moelis.wd1.myworkdayjobs.com/wday/cxs/moelis/Experienced-Hires/jobs"
     },
     {
       "name": "pjt-partners",
@@ -403,8 +405,7 @@
       "ats": "workday",
       "ok": true,
       "count": 44,
-      "error": "",
-      "note": "kept the fetch from 2026-12-03T03:12:03Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://stout.wd5.myworkdayjobs.com/wday/cxs/stout/Stout-Careers/jobs"
+      "error": ""
     },
     {
       "name": "invesco",
@@ -438,7 +439,7 @@
       "employer": "Toyota North America",
       "ats": "workday",
       "ok": true,
-      "count": 133,
+      "count": 131,
       "error": ""
     },
     {
@@ -593,7 +594,7 @@
       "employer": "Sprout Social",
       "ats": "greenhouse",
       "ok": true,
-      "count": 26,
+      "count": 27,
       "error": ""
     },
     {
@@ -601,7 +602,7 @@
       "employer": "Match Group",
       "ats": "lever",
       "ok": true,
-      "count": 74,
+      "count": 73,
       "error": ""
     }
   ]
