@@ -1,5 +1,6 @@
-// Browse page: open postings. Switch between your search, all postings and the
-// ones in your tracker; filter by role and city with one click (each pill shows
+// Browse page: open postings. Switch between postings in your role (the title
+// rule, in_role: the default) and all postings, or narrow to your search (role
+// and city) or the ones in your tracker; filter by role and city with one click (each pill shows
 // how many it holds), search titles, and open any posting in the side panel.
 // Filters live in the address, so a filtered view can be bookmarked or shared,
 // and the Today page's matrix links straight into one.
@@ -10,7 +11,7 @@ import { initChrome, h, icon, loadHistory, fmt, fmtDay, daysBetween, lastRunDate
 initChrome("browse.html");
 const app = document.getElementById("app");
 const PAGE = 60;
-const DEFAULTS = { scope: "search", q: "", role: "", metro: "", employer: "", loc: "", days: "any",
+const DEFAULTS = { scope: "role", q: "", role: "", metro: "", employer: "", loc: "", days: "any",
                    sort: "newest", fresh: "" };
 const state = { ...readParams(DEFAULTS), limit: PAGE };
 
@@ -35,8 +36,9 @@ function render(rows) {
 
   // ------------------------------------------------------------ controls
   const scopeBtns = {
-    search: h("button", { type: "button" }, h("span", { class: "dot role" }), h("span", { class: "lbl" })),
+    role: h("button", { type: "button" }, h("span", { class: "dot role" }), h("span", { class: "lbl" })),
     all: h("button", { type: "button" }, h("span", { class: "dot all" }), h("span", { class: "lbl" })),
+    search: h("button", { type: "button" }, h("span", { class: "dot search" }), h("span", { class: "lbl" })),
     tracked: h("button", { type: "button" }, icon("bookmark", "state-icon"), h("span", { class: "lbl" })),
   };
   for (const [key, btn] of Object.entries(scopeBtns)) {
@@ -120,6 +122,7 @@ function render(rows) {
         metro: snap.metro || "", posted_date: "", source: "", gone: true,
       });
     }
+    if (state.scope === "role") return open.filter((r) => r.in_role);
     return state.scope === "search" ? open.filter((r) => r.in_search) : open;
   }
   const keepOthers = (r, except) => {
@@ -146,9 +149,9 @@ function render(rows) {
 
   function paint() {
     writeParams(state, DEFAULTS);
-    const counts = { search: open.filter((r) => r.in_search).length, all: open.length,
-                     tracked: Object.keys(tracker.all()).length };
-    const names = { search: "Your search", all: "All postings", tracked: "Tracked" };
+    const counts = { role: open.filter((r) => r.in_role).length, all: open.length,
+                     search: open.filter((r) => r.in_search).length, tracked: Object.keys(tracker.all()).length };
+    const names = { role: "Your role", all: "All postings", search: "Your search", tracked: "Tracked" };
     for (const [key, btn] of Object.entries(scopeBtns)) {
       btn.setAttribute("aria-pressed", String(state.scope === key));
       btn.querySelector(".lbl").textContent = `${names[key]} ${fmt(counts[key])}`;
@@ -168,7 +171,8 @@ function render(rows) {
       : (a, b) => dir * a.first_seen.localeCompare(b.first_seen) || a.employer.localeCompare(b.employer)
         || a.title.localeCompare(b.title));
 
-    const what = state.scope === "tracked" ? "in your tracker" : state.scope === "search" ? "open in your search" : "open";
+    const what = { tracked: "in your tracker", role: "open in your role", search: "open in your search" }[state.scope]
+      || "open";
     count.textContent = `${plural(matches.length, "posting")} ${what}`;
     list.replaceChildren(...matches.slice(0, state.limit).map((r) => item(r)));
     if (!matches.length) {
