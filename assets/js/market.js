@@ -4,8 +4,8 @@
 //
 // Definitions (first-run postings were already open when the tool started
 // watching their board, so their start date is unknown):
-//   1. new per day      first_seen = day, first_run = false (all, and in your search)
-//   2. removed per day  removed_date = day
+//   1. new per day      first_seen = day, first_run = false (all, and in your role: in_role)
+//   2. removed per day  removed_date = day (all, and in your role)
 //   3. open by employer status = open
 //   4. days open        removed, not first-run: removed_date - first_seen; median
 //   5. gone in 7 days   not first-run, first_seen <= last run - 7 days:
@@ -64,11 +64,14 @@ function render(rows) {
 
   // ------------------------------------------------------------ 1. new per day
   const newAll = countBy(fresh, "first_seen");
-  const newRole = countBy(fresh.filter((r) => r.in_search), "first_seen");
-  const series1 = days.map((d) => ({ day: d, all: newAll.get(d) || 0, role: newRole.get(d) || 0 }));
+  const newRole = countBy(fresh.filter((r) => r.in_role), "first_seen");
+  const newSearch = countBy(fresh.filter((r) => r.in_search), "first_seen");
+  const series1 = days.map((d) => ({ day: d, all: newAll.get(d) || 0, role: newRole.get(d) || 0,
+                                     search: newSearch.get(d) || 0 }));
   const afterFirst = series1.slice(1);
   const totNew = afterFirst.reduce((a, d) => a + d.all, 0);
   const totNewRole = afterFirst.reduce((a, d) => a + d.role, 0);
+  const totNewSearch = afterFirst.reduce((a, d) => a + d.search, 0);
   let s1;
   if (!afterFirst.length) {
     s1 = section(1, "s1", "No new postings yet: the first day is the baseline",
@@ -78,28 +81,33 @@ function render(rows) {
   } else {
     const avg = totNew / afterFirst.length, avgRole = totNewRole / afterFirst.length;
     const peak = afterFirst.reduce((a, b) => (b.all > a.all ? b : a));
-    const [t1, c1] = chartBox("All postings", ALL), [t2, c2] = chartBox("Your search (your roles in your cities)", ROLE);
+    const [t1, c1] = chartBox("All postings", ALL), [t2, c2] = chartBox("Your role (in_role: the title rule)", ROLE);
     s1 = section(1, "s1",
-      `About ${fmt(Math.round(avg))} new postings appear each day, ${avgRole < 1 ? avgRole.toFixed(1) : fmt(Math.round(avgRole))} of them in your search`,
-      `Postings first seen on each day, leaving out first-run postings. Over the ${plural(afterFirst.length, "day")} `
-      + `after the first run (${fmtDay(first)}), the boards added ${fmt(totNew)} new postings, ${fmt(totNewRole)} `
-      + `in your search. The busiest day was ${fmtDay(peak.day)} with ${fmt(peak.all)}. The first day shows zero `
-      + "because everything listed then was already open. The two charts have their own scales.",
+      `About ${fmt(Math.round(avg))} new postings appear each day, ${avgRole < 1 ? avgRole.toFixed(1) : fmt(Math.round(avgRole))} of them in your role`,
+      `Postings first seen on each day, leaving out first-run postings, for all postings and for your role `
+      + `(in_role = true). Over the ${plural(afterFirst.length, "day")} after the first run (${fmtDay(first)}), `
+      + `the boards added ${fmt(totNew)} new postings, ${fmt(totNewRole)} of them in your role and `
+      + `${fmt(totNewSearch)} in your search (your role in your cities). The busiest day was ${fmtDay(peak.day)} `
+      + `with ${fmt(peak.all)}. The first day shows zero because everything listed then was already open. `
+      + "The two charts have their own scales.",
       h("div", { class: "multiples" }, h("div", {}, t1, c1), h("div", {}, t2, c2)),
       tableView([{ key: "date", label: "Date" }, { key: "all", label: "New, all postings", num: true },
-                 { key: "role", label: "New, your search", num: true }],
-                series1.map((d) => ({ date: d.day, all: d.all, role: d.role }))));
+                 { key: "role", label: "New, your role", num: true }, { key: "search", label: "New, your search", num: true }],
+                series1.map((d) => ({ date: d.day, all: d.all, role: d.role, search: d.search }))));
     queueMicrotask(() => {
       columns(c1, { labels: days, values: series1.map((d) => d.all), color: ALL, name: "new postings", fmtLabel: fmtDay });
-      columns(c2, { labels: days, values: series1.map((d) => d.role), color: ROLE, name: "new in your search", fmtLabel: fmtDay });
+      columns(c2, { labels: days, values: series1.map((d) => d.role), color: ROLE, name: "new in your role", fmtLabel: fmtDay });
     });
   }
 
   // ------------------------------------------------------------ 2. removed per day
   const remAll = countBy(removed, "removed_date");
-  const remRole = countBy(removed.filter((r) => r.in_search), "removed_date");
-  const series2 = days.map((d) => ({ day: d, all: remAll.get(d) || 0, role: remRole.get(d) || 0 }));
-  const totRem = removed.length, totRemRole = removed.filter((r) => r.in_search).length;
+  const remRole = countBy(removed.filter((r) => r.in_role), "removed_date");
+  const remSearch = countBy(removed.filter((r) => r.in_search), "removed_date");
+  const series2 = days.map((d) => ({ day: d, all: remAll.get(d) || 0, role: remRole.get(d) || 0,
+                                     search: remSearch.get(d) || 0 }));
+  const totRem = removed.length, totRemRole = removed.filter((r) => r.in_role).length;
+  const totRemSearch = removed.filter((r) => r.in_search).length;
   let s2;
   if (!totRem) {
     s2 = section(2, "s2", "No postings have been removed yet",
@@ -108,19 +116,20 @@ function render(rows) {
   } else {
     const span = Math.max(1, watched - 1);
     const peak = series2.reduce((a, b) => (b.all > a.all ? b : a));
-    const [t1, c1] = chartBox("All postings", ALL), [t2, c2] = chartBox("Your search (your roles in your cities)", ROLE);
+    const [t1, c1] = chartBox("All postings", ALL), [t2, c2] = chartBox("Your role (in_role: the title rule)", ROLE);
     s2 = section(2, "s2",
-      `About ${fmt(Math.round(totRem / span))} postings come down each day, ${fmt(totRemRole)} in your search so far`,
+      `About ${fmt(Math.round(totRem / span))} postings come down each day, ${fmt(totRemRole)} in your role so far`,
       `Postings with a removed date on each day: the board answered that day but no longer listed them. `
-      + `${fmt(totRem)} postings are currently removed (a posting that is listed again reopens and loses its `
-      + `removed date). The most removals came on ${fmtDay(peak.day)}, with ${fmt(peak.all)}.`,
+      + `${fmt(totRem)} postings are currently removed, ${fmt(totRemRole)} in your role and ${fmt(totRemSearch)} in `
+      + `your search (a posting that is listed again reopens and loses its removed date). The most removals `
+      + `came on ${fmtDay(peak.day)}, with ${fmt(peak.all)}.`,
       h("div", { class: "multiples" }, h("div", {}, t1, c1), h("div", {}, t2, c2)),
       tableView([{ key: "date", label: "Date" }, { key: "all", label: "Removed, all postings", num: true },
-                 { key: "role", label: "Removed, your search", num: true }],
-                series2.map((d) => ({ date: d.day, all: d.all, role: d.role }))));
+                 { key: "role", label: "Removed, your role", num: true }, { key: "search", label: "Removed, your search", num: true }],
+                series2.map((d) => ({ date: d.day, all: d.all, role: d.role, search: d.search }))));
     queueMicrotask(() => {
       columns(c1, { labels: days, values: series2.map((d) => d.all), color: ALL, name: "removed", fmtLabel: fmtDay });
-      columns(c2, { labels: days, values: series2.map((d) => d.role), color: ROLE, name: "removed in your search", fmtLabel: fmtDay });
+      columns(c2, { labels: days, values: series2.map((d) => d.role), color: ROLE, name: "removed in your role", fmtLabel: fmtDay });
     });
   }
 
