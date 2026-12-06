@@ -1,8 +1,8 @@
 {
-  "run_time": "2026-12-05T20:24:55Z",
-  "run_date": "2026-12-05",
+  "run_time": "2026-12-06T20:26:28Z",
+  "run_date": "2026-12-06",
   "first_run_date": "2026-11-09",
-  "days_with_success": 27,
+  "days_with_success": 28,
   "run_dates": [
     "2026-11-09",
     "2026-11-10",
@@ -30,15 +30,16 @@
     "2026-12-02",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-06"
   ],
-  "open": 22145,
-  "new_today": 142,
-  "removed_today": 252,
+  "open": 22094,
+  "new_today": 15,
+  "removed_today": 73,
   "in_role": {
-    "open": 849,
+    "open": 847,
     "new_today": 1,
-    "removed_today": 7
+    "removed_today": 5
   },
   "in_search": {
     "open": 104,
@@ -67,7 +68,7 @@
       "employer": "JPMorgan Chase",
       "ats": "oracle",
       "ok": true,
-      "count": 913,
+      "count": 914,
       "error": ""
     },
     {
@@ -83,7 +84,7 @@
       "employer": "Wells Fargo",
       "ats": "workday",
       "ok": true,
-      "count": 1409,
+      "count": 1371,
       "error": ""
     },
     {
@@ -99,7 +100,7 @@
       "employer": "Capital One",
       "ats": "workday",
       "ok": true,
-      "count": 2037,
+      "count": 2034,
       "error": ""
     },
     {
@@ -179,7 +180,7 @@
       "employer": "Robinhood",
       "ats": "greenhouse",
       "ok": true,
-      "count": 181,
+      "count": 179,
       "error": ""
     },
     {
@@ -306,17 +307,17 @@
       "name": "houlihan-lokey-lateral",
       "employer": "Houlihan Lokey",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://hl.wd1.myworkdayjobs.com/wday/cxs/hl/Lateral/jobs"
+      "ok": true,
+      "count": 92,
+      "error": ""
     },
     {
       "name": "houlihan-lokey-corporate",
       "employer": "Houlihan Lokey",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://hl.wd1.myworkdayjobs.com/wday/cxs/hl/Corporate/jobs"
+      "ok": true,
+      "count": 26,
+      "error": ""
     },
     {
       "name": "william-blair",
@@ -338,9 +339,9 @@
       "name": "ameriprise",
       "employer": "Ameriprise Financial",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://ameriprise.wd5.myworkdayjobs.com/wday/cxs/ameriprise/Ameriprise/jobs"
+      "ok": true,
+      "count": 194,
+      "error": ""
     },
     {
       "name": "moelis",
@@ -411,7 +412,7 @@
       "employer": "Toyota North America",
       "ats": "workday",
       "ok": true,
-      "count": 115,
+      "count": 114,
       "error": ""
     },
     {
@@ -450,9 +451,9 @@
       "name": "occidental-university",
       "employer": "Occidental",
       "ats": "workday",
-      "ok": true,
-      "count": 9,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://oxy.wd5.myworkdayjobs.com/wday/cxs/oxy/UniversityRelations/jobs"
     },
     {
       "name": "conocophillips",
