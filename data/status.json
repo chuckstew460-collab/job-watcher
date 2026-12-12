@@ -1,8 +1,8 @@
 {
-  "run_time": "2026-12-11T05:49:49Z",
-  "run_date": "2026-12-11",
+  "run_time": "2026-12-12T05:50:30Z",
+  "run_date": "2026-12-12",
   "first_run_date": "2026-11-09",
-  "days_with_success": 33,
+  "days_with_success": 34,
   "run_dates": [
     "2026-11-09",
     "2026-11-10",
@@ -36,15 +36,16 @@
     "2026-12-08",
     "2026-12-09",
     "2026-12-10",
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-12"
   ],
-  "open": 22110,
+  "open": 22112,
   "new_today": 225,
-  "removed_today": 373,
+  "removed_today": 295,
   "in_role": {
-    "open": 828,
-    "new_today": 4,
-    "removed_today": 7
+    "open": 824,
+    "new_today": 1,
+    "removed_today": 5
   },
   "in_search": {
     "open": 99,
@@ -73,7 +74,7 @@
       "employer": "JPMorgan Chase",
       "ats": "oracle",
       "ok": true,
-      "count": 892,
+      "count": 880,
       "error": ""
     },
     {
@@ -89,7 +90,7 @@
       "employer": "Wells Fargo",
       "ats": "workday",
       "ok": true,
-      "count": 1458,
+      "count": 1479,
       "error": ""
     },
     {
@@ -105,7 +106,7 @@
       "employer": "Capital One",
       "ats": "workday",
       "ok": true,
-      "count": 2079,
+      "count": 2080,
       "error": ""
     },
     {
@@ -169,7 +170,7 @@
       "employer": "Stripe",
       "ats": "greenhouse",
       "ok": true,
-      "count": 726,
+      "count": 734,
       "error": ""
     },
     {
@@ -177,7 +178,7 @@
       "employer": "Coinbase",
       "ats": "greenhouse",
       "ok": true,
-      "count": 251,
+      "count": 243,
       "error": ""
     },
     {
@@ -209,7 +210,7 @@
       "employer": "Plaid",
       "ats": "ashby",
       "ok": true,
-      "count": 142,
+      "count": 139,
       "error": ""
     },
     {
@@ -225,7 +226,7 @@
       "employer": "Experian",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 418,
+      "count": 419,
       "error": ""
     },
     {
@@ -241,16 +242,16 @@
       "employer": "Texas Capital",
       "ats": "workday",
       "ok": true,
-      "count": 113,
+      "count": 116,
       "error": ""
     },
     {
       "name": "umb",
       "employer": "UMB",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://umb.wd1.myworkdayjobs.com/wday/cxs/umb/UMBExternal/jobs"
+      "ok": true,
+      "count": 142,
+      "error": ""
     },
     {
       "name": "american-century",
@@ -304,9 +305,9 @@
       "name": "houlihan-lokey-campus",
       "employer": "Houlihan Lokey",
       "ats": "workday",
-      "ok": true,
-      "count": 51,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://hl.wd1.myworkdayjobs.com/wday/cxs/hl/Campus/jobs"
     },
     {
       "name": "houlihan-lokey-lateral",
@@ -320,9 +321,9 @@
       "name": "houlihan-lokey-corporate",
       "employer": "Houlihan Lokey",
       "ats": "workday",
-      "ok": true,
-      "count": 21,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://hl.wd1.myworkdayjobs.com/wday/cxs/hl/Corporate/jobs"
     },
     {
       "name": "william-blair",
@@ -337,7 +338,7 @@
       "employer": "Lincoln International",
       "ats": "greenhouse",
       "ok": true,
-      "count": 42,
+      "count": 40,
       "error": ""
     },
     {
@@ -376,9 +377,9 @@
       "name": "guggenheim-partners",
       "employer": "Guggenheim Partners",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://guggenheim.wd1.myworkdayjobs.com/wday/cxs/guggenheim/Guggenheim_Partners/jobs"
+      "ok": true,
+      "count": 4,
+      "error": ""
     },
     {
       "name": "stout",
@@ -417,7 +418,7 @@
       "employer": "Toyota North America",
       "ats": "workday",
       "ok": true,
-      "count": 117,
+      "count": 111,
       "error": ""
     },
     {
@@ -432,17 +433,17 @@
       "name": "att-college",
       "employer": "AT&T",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://att.wd1.myworkdayjobs.com/wday/cxs/att/ATTcollege/jobs"
+      "ok": true,
+      "count": 7,
+      "error": ""
     },
     {
       "name": "vistra",
       "employer": "Vistra",
       "ats": "workday",
-      "ok": true,
-      "count": 172,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://vst.wd5.myworkdayjobs.com/wday/cxs/vst/vistra_careers/jobs"
     },
     {
       "name": "occidental",
@@ -513,7 +514,7 @@
       "employer": "Jump Trading",
       "ats": "greenhouse",
       "ok": true,
-      "count": 74,
+      "count": 71,
       "error": ""
     },
     {
@@ -529,7 +530,7 @@
       "employer": "Optiver",
       "ats": "greenhouse",
       "ok": true,
-      "count": 135,
+      "count": 138,
       "error": ""
     },
     {
@@ -537,7 +538,7 @@
       "employer": "Enova",
       "ats": "greenhouse",
       "ok": true,
-      "count": 31,
+      "count": 30,
       "error": ""
     },
     {
@@ -545,7 +546,7 @@
       "employer": "Chime",
       "ats": "greenhouse",
       "ok": true,
-      "count": 75,
+      "count": 74,
       "error": ""
     },
     {
@@ -553,7 +554,7 @@
       "employer": "SoFi",
       "ats": "greenhouse",
       "ok": true,
-      "count": 58,
+      "count": 60,
       "error": ""
     },
     {
@@ -561,7 +562,7 @@
       "employer": "Sprout Social",
       "ats": "greenhouse",
       "ok": true,
-      "count": 27,
+      "count": 26,
       "error": ""
     },
     {
