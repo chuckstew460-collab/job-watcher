@@ -1,8 +1,8 @@
 {
-  "run_time": "2026-12-12T05:50:30Z",
-  "run_date": "2026-12-12",
+  "run_time": "2026-12-13T04:20:56Z",
+  "run_date": "2026-12-13",
   "first_run_date": "2026-11-09",
-  "days_with_success": 34,
+  "days_with_success": 35,
   "run_dates": [
     "2026-11-09",
     "2026-11-10",
@@ -37,15 +37,16 @@
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-13"
   ],
-  "open": 22112,
-  "new_today": 225,
-  "removed_today": 295,
+  "open": 22048,
+  "new_today": 10,
+  "removed_today": 77,
   "in_role": {
-    "open": 824,
-    "new_today": 1,
-    "removed_today": 5
+    "open": 823,
+    "new_today": 0,
+    "removed_today": 1
   },
   "in_search": {
     "open": 99,
@@ -74,7 +75,7 @@
       "employer": "JPMorgan Chase",
       "ats": "oracle",
       "ok": true,
-      "count": 880,
+      "count": 873,
       "error": ""
     },
     {
@@ -90,7 +91,7 @@
       "employer": "Wells Fargo",
       "ats": "workday",
       "ok": true,
-      "count": 1479,
+      "count": 1430,
       "error": ""
     },
     {
@@ -106,7 +107,7 @@
       "employer": "Capital One",
       "ats": "workday",
       "ok": true,
-      "count": 2080,
+      "count": 2077,
       "error": ""
     },
     {
@@ -170,7 +171,7 @@
       "employer": "Stripe",
       "ats": "greenhouse",
       "ok": true,
-      "count": 734,
+      "count": 732,
       "error": ""
     },
     {
@@ -178,7 +179,7 @@
       "employer": "Coinbase",
       "ats": "greenhouse",
       "ok": true,
-      "count": 243,
+      "count": 245,
       "error": ""
     },
     {
@@ -226,7 +227,7 @@
       "employer": "Experian",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 419,
+      "count": 418,
       "error": ""
     },
     {
@@ -249,9 +250,9 @@
       "name": "umb",
       "employer": "UMB",
       "ats": "workday",
-      "ok": true,
-      "count": 142,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://umb.wd1.myworkdayjobs.com/wday/cxs/umb/UMBExternal/jobs"
     },
     {
       "name": "american-century",
@@ -321,9 +322,9 @@
       "name": "houlihan-lokey-corporate",
       "employer": "Houlihan Lokey",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://hl.wd1.myworkdayjobs.com/wday/cxs/hl/Corporate/jobs"
+      "ok": true,
+      "count": 18,
+      "error": ""
     },
     {
       "name": "william-blair",
@@ -377,9 +378,9 @@
       "name": "guggenheim-partners",
       "employer": "Guggenheim Partners",
       "ats": "workday",
-      "ok": true,
-      "count": 4,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://guggenheim.wd1.myworkdayjobs.com/wday/cxs/guggenheim/Guggenheim_Partners/jobs"
     },
     {
       "name": "stout",
@@ -417,9 +418,9 @@
       "name": "toyota",
       "employer": "Toyota North America",
       "ats": "workday",
-      "ok": true,
-      "count": 111,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://toyota.wd503.myworkdayjobs.com/wday/cxs/toyota/TMNA/jobs"
     },
     {
       "name": "att",
@@ -433,9 +434,9 @@
       "name": "att-college",
       "employer": "AT&T",
       "ats": "workday",
-      "ok": true,
-      "count": 7,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://att.wd1.myworkdayjobs.com/wday/cxs/att/ATTcollege/jobs"
     },
     {
       "name": "vistra",
@@ -449,17 +450,17 @@
       "name": "occidental",
       "employer": "Occidental",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://oxy.wd5.myworkdayjobs.com/wday/cxs/oxy/Corporate/jobs"
+      "ok": true,
+      "count": 47,
+      "error": ""
     },
     {
       "name": "occidental-university",
       "employer": "Occidental",
       "ats": "workday",
-      "ok": true,
-      "count": 9,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://oxy.wd5.myworkdayjobs.com/wday/cxs/oxy/UniversityRelations/jobs"
     },
     {
       "name": "conocophillips",
