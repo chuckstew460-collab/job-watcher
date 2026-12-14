@@ -1,8 +1,8 @@
 {
-  "run_time": "2026-12-13T04:20:56Z",
-  "run_date": "2026-12-13",
+  "run_time": "2026-12-14T03:45:11Z",
+  "run_date": "2026-12-14",
   "first_run_date": "2026-11-09",
-  "days_with_success": 35,
+  "days_with_success": 36,
   "run_dates": [
     "2026-11-09",
     "2026-11-10",
@@ -38,15 +38,16 @@
     "2026-12-10",
     "2026-12-11",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
   ],
-  "open": 22048,
-  "new_today": 10,
-  "removed_today": 77,
+  "open": 21966,
+  "new_today": 21,
+  "removed_today": 108,
   "in_role": {
-    "open": 823,
-    "new_today": 0,
-    "removed_today": 1
+    "open": 822,
+    "new_today": 1,
+    "removed_today": 2
   },
   "in_search": {
     "open": 99,
@@ -75,7 +76,7 @@
       "employer": "JPMorgan Chase",
       "ats": "oracle",
       "ok": true,
-      "count": 873,
+      "count": 870,
       "error": ""
     },
     {
@@ -91,7 +92,7 @@
       "employer": "Wells Fargo",
       "ats": "workday",
       "ok": true,
-      "count": 1430,
+      "count": 1366,
       "error": ""
     },
     {
@@ -107,7 +108,7 @@
       "employer": "Capital One",
       "ats": "workday",
       "ok": true,
-      "count": 2077,
+      "count": 2074,
       "error": ""
     },
     {
@@ -171,7 +172,7 @@
       "employer": "Stripe",
       "ats": "greenhouse",
       "ok": true,
-      "count": 732,
+      "count": 730,
       "error": ""
     },
     {
@@ -187,7 +188,7 @@
       "employer": "Robinhood",
       "ats": "greenhouse",
       "ok": true,
-      "count": 188,
+      "count": 181,
       "error": ""
     },
     {
@@ -195,7 +196,7 @@
       "employer": "Point72",
       "ats": "greenhouse",
       "ok": true,
-      "count": 199,
+      "count": 198,
       "error": ""
     },
     {
@@ -250,9 +251,9 @@
       "name": "umb",
       "employer": "UMB",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://umb.wd1.myworkdayjobs.com/wday/cxs/umb/UMBExternal/jobs"
+      "ok": true,
+      "count": 142,
+      "error": ""
     },
     {
       "name": "american-century",
@@ -274,17 +275,17 @@
       "name": "cme-group",
       "employer": "CME Group",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://cmegroup.wd1.myworkdayjobs.com/wday/cxs/cmegroup/cme_careers/jobs"
+      "ok": true,
+      "count": 60,
+      "error": ""
     },
     {
       "name": "morningstar",
       "employer": "Morningstar",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://morningstar.wd5.myworkdayjobs.com/wday/cxs/morningstar/Morningstar/jobs"
+      "ok": true,
+      "count": 148,
+      "error": ""
     },
     {
       "name": "tiaa-nuveen",
@@ -322,9 +323,9 @@
       "name": "houlihan-lokey-corporate",
       "employer": "Houlihan Lokey",
       "ats": "workday",
-      "ok": true,
-      "count": 18,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://hl.wd1.myworkdayjobs.com/wday/cxs/hl/Corporate/jobs"
     },
     {
       "name": "william-blair",
@@ -354,17 +355,17 @@
       "name": "moelis",
       "employer": "Moelis & Company",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://moelis.wd1.myworkdayjobs.com/wday/cxs/moelis/Experienced-Hires/jobs"
+      "ok": true,
+      "count": 22,
+      "error": ""
     },
     {
       "name": "pjt-partners",
       "employer": "PJT Partners",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://pjtpartners.wd1.myworkdayjobs.com/wday/cxs/pjtpartners/Careers/jobs"
+      "ok": true,
+      "count": 44,
+      "error": ""
     },
     {
       "name": "guggenheim-investments",
@@ -418,9 +419,9 @@
       "name": "toyota",
       "employer": "Toyota North America",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://toyota.wd503.myworkdayjobs.com/wday/cxs/toyota/TMNA/jobs"
+      "ok": true,
+      "count": 106,
+      "error": ""
     },
     {
       "name": "att",
@@ -450,25 +451,25 @@
       "name": "occidental",
       "employer": "Occidental",
       "ats": "workday",
-      "ok": true,
-      "count": 47,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://oxy.wd5.myworkdayjobs.com/wday/cxs/oxy/Corporate/jobs"
     },
     {
       "name": "occidental-university",
       "employer": "Occidental",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://oxy.wd5.myworkdayjobs.com/wday/cxs/oxy/UniversityRelations/jobs"
+      "ok": true,
+      "count": 9,
+      "error": ""
     },
     {
       "name": "conocophillips",
       "employer": "ConocoPhillips",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://conocophillips.wd1.myworkdayjobs.com/wday/cxs/conocophillips/External/jobs"
+      "ok": true,
+      "count": 20,
+      "error": ""
     },
     {
       "name": "centene",
@@ -515,7 +516,7 @@
       "employer": "Jump Trading",
       "ats": "greenhouse",
       "ok": true,
-      "count": 71,
+      "count": 70,
       "error": ""
     },
     {
@@ -523,7 +524,7 @@
       "employer": "IMC Trading",
       "ats": "greenhouse",
       "ok": true,
-      "count": 138,
+      "count": 139,
       "error": ""
     },
     {
@@ -547,7 +548,7 @@
       "employer": "Chime",
       "ats": "greenhouse",
       "ok": true,
-      "count": 74,
+      "count": 75,
       "error": ""
     },
     {
