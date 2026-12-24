@@ -1,8 +1,8 @@
 {
-  "run_time": "2026-12-23T19:15:58Z",
-  "run_date": "2026-12-23",
+  "run_time": "2026-12-24T15:11:59Z",
+  "run_date": "2026-12-24",
   "first_run_date": "2026-11-09",
-  "days_with_success": 45,
+  "days_with_success": 46,
   "run_dates": [
     "2026-11-09",
     "2026-11-10",
@@ -48,20 +48,21 @@
     "2026-12-20",
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
   ],
-  "open": 21569,
-  "new_today": 851,
-  "removed_today": 1085,
+  "open": 21523,
+  "new_today": 195,
+  "removed_today": 296,
   "in_role": {
-    "open": 749,
-    "new_today": 29,
-    "removed_today": 29
+    "open": 752,
+    "new_today": 8,
+    "removed_today": 6
   },
   "in_search": {
-    "open": 91,
-    "new_today": 5,
-    "removed_today": 4
+    "open": 90,
+    "new_today": 0,
+    "removed_today": 1
   },
   "search": {
     "roles": {
@@ -81,19 +82,11 @@
   },
   "sources": [
     {
-      "name": "jpmorgan",
-      "employer": "JPMorgan Chase",
-      "ats": "oracle",
-      "ok": true,
-      "count": 871,
-      "error": ""
-    },
-    {
       "name": "bank-of-america",
       "employer": "Bank of America",
       "ats": "workday",
       "ok": true,
-      "count": 1972,
+      "count": 1973,
       "error": ""
     },
     {
@@ -101,7 +94,7 @@
       "employer": "Wells Fargo",
       "ats": "workday",
       "ok": true,
-      "count": 1505,
+      "count": 1492,
       "error": ""
     },
     {
@@ -109,7 +102,7 @@
       "employer": "Morgan Stanley",
       "ats": "workday",
       "ok": true,
-      "count": 999,
+      "count": 993,
       "error": ""
     },
     {
@@ -117,7 +110,7 @@
       "employer": "Capital One",
       "ats": "workday",
       "ok": true,
-      "count": 1985,
+      "count": 1983,
       "error": ""
     },
     {
@@ -125,7 +118,7 @@
       "employer": "U.S. Bank",
       "ats": "workday",
       "ok": true,
-      "count": 1205,
+      "count": 1197,
       "error": ""
     },
     {
@@ -133,7 +126,7 @@
       "employer": "State Street",
       "ats": "workday",
       "ok": true,
-      "count": 918,
+      "count": 922,
       "error": ""
     },
     {
@@ -141,7 +134,7 @@
       "employer": "Northern Trust",
       "ats": "workday",
       "ok": true,
-      "count": 554,
+      "count": 553,
       "error": ""
     },
     {
@@ -149,7 +142,7 @@
       "employer": "Fidelity Investments",
       "ats": "workday",
       "ok": true,
-      "count": 862,
+      "count": 860,
       "error": ""
     },
     {
@@ -165,7 +158,7 @@
       "employer": "Mastercard",
       "ats": "workday",
       "ok": true,
-      "count": 478,
+      "count": 481,
       "error": ""
     },
     {
@@ -173,71 +166,7 @@
       "employer": "S&P Global",
       "ats": "workday",
       "ok": true,
-      "count": 371,
-      "error": ""
-    },
-    {
-      "name": "stripe",
-      "employer": "Stripe",
-      "ats": "greenhouse",
-      "ok": true,
-      "count": 726,
-      "error": ""
-    },
-    {
-      "name": "coinbase",
-      "employer": "Coinbase",
-      "ats": "greenhouse",
-      "ok": true,
-      "count": 218,
-      "error": ""
-    },
-    {
-      "name": "robinhood",
-      "employer": "Robinhood",
-      "ats": "greenhouse",
-      "ok": true,
-      "count": 216,
-      "error": ""
-    },
-    {
-      "name": "point72",
-      "employer": "Point72",
-      "ats": "greenhouse",
-      "ok": true,
-      "count": 195,
-      "error": ""
-    },
-    {
-      "name": "ramp",
-      "employer": "Ramp",
-      "ats": "ashby",
-      "ok": true,
-      "count": 180,
-      "error": ""
-    },
-    {
-      "name": "plaid",
-      "employer": "Plaid",
-      "ats": "ashby",
-      "ok": true,
-      "count": 126,
-      "error": ""
-    },
-    {
-      "name": "palantir",
-      "employer": "Palantir",
-      "ats": "lever",
-      "ok": true,
-      "count": 315,
-      "error": ""
-    },
-    {
-      "name": "experian",
-      "employer": "Experian",
-      "ats": "smartrecruiters",
-      "ok": true,
-      "count": 381,
+      "count": 377,
       "error": ""
     },
     {
@@ -245,7 +174,7 @@
       "employer": "Citi",
       "ats": "workday",
       "ok": true,
-      "count": 1395,
+      "count": 1390,
       "error": ""
     },
     {
@@ -253,7 +182,7 @@
       "employer": "Texas Capital",
       "ats": "workday",
       "ok": true,
-      "count": 99,
+      "count": 97,
       "error": ""
     },
     {
@@ -261,7 +190,7 @@
       "employer": "UMB",
       "ats": "workday",
       "ok": true,
-      "count": 131,
+      "count": 128,
       "error": ""
     },
     {
@@ -277,7 +206,7 @@
       "employer": "Federal Reserve",
       "ats": "workday",
       "ok": true,
-      "count": 137,
+      "count": 140,
       "error": ""
     },
     {
@@ -285,7 +214,7 @@
       "employer": "CME Group",
       "ats": "workday",
       "ok": true,
-      "count": 57,
+      "count": 58,
       "error": ""
     },
     {
@@ -293,7 +222,7 @@
       "employer": "Morningstar",
       "ats": "workday",
       "ok": true,
-      "count": 146,
+      "count": 140,
       "error": ""
     },
     {
@@ -309,7 +238,7 @@
       "employer": "Baird",
       "ats": "workday",
       "ok": true,
-      "count": 116,
+      "count": 120,
       "error": ""
     },
     {
@@ -325,7 +254,7 @@
       "employer": "Houlihan Lokey",
       "ats": "workday",
       "ok": true,
-      "count": 84,
+      "count": 83,
       "error": ""
     },
     {
@@ -337,27 +266,11 @@
       "error": ""
     },
     {
-      "name": "william-blair",
-      "employer": "William Blair",
-      "ats": "greenhouse",
-      "ok": true,
-      "count": 54,
-      "error": ""
-    },
-    {
-      "name": "lincoln-international",
-      "employer": "Lincoln International",
-      "ats": "greenhouse",
-      "ok": true,
-      "count": 39,
-      "error": ""
-    },
-    {
       "name": "ameriprise",
       "employer": "Ameriprise Financial",
       "ats": "workday",
       "ok": true,
-      "count": 207,
+      "count": 209,
       "error": ""
     },
     {
@@ -397,7 +310,7 @@
       "employer": "Stout",
       "ats": "workday",
       "ok": true,
-      "count": 40,
+      "count": 41,
       "error": ""
     },
     {
@@ -413,7 +326,7 @@
       "employer": "Wintrust",
       "ats": "workday",
       "ok": true,
-      "count": 170,
+      "count": 174,
       "error": ""
     },
     {
@@ -421,7 +334,7 @@
       "employer": "Ally",
       "ats": "workday",
       "ok": true,
-      "count": 69,
+      "count": 63,
       "error": ""
     },
     {
@@ -429,7 +342,7 @@
       "employer": "Toyota North America",
       "ats": "workday",
       "ok": true,
-      "count": 98,
+      "count": 94,
       "error": ""
     },
     {
@@ -437,7 +350,7 @@
       "employer": "AT&T",
       "ats": "workday",
       "ok": true,
-      "count": 1133,
+      "count": 1135,
       "error": ""
     },
     {
@@ -445,7 +358,7 @@
       "employer": "AT&T",
       "ats": "workday",
       "ok": true,
-      "count": 7,
+      "count": 6,
       "error": ""
     },
     {
@@ -453,7 +366,7 @@
       "employer": "Vistra",
       "ats": "workday",
       "ok": true,
-      "count": 168,
+      "count": 169,
       "error": ""
     },
     {
@@ -485,7 +398,7 @@
       "employer": "Centene",
       "ats": "workday",
       "ok": true,
-      "count": 365,
+      "count": 357,
       "error": ""
     },
     {
@@ -493,7 +406,7 @@
       "employer": "Ameren",
       "ats": "workday",
       "ok": true,
-      "count": 90,
+      "count": 92,
       "error": ""
     },
     {
@@ -501,7 +414,7 @@
       "employer": "Allstate",
       "ats": "workday",
       "ok": true,
-      "count": 378,
+      "count": 374,
       "error": ""
     },
     {
@@ -509,7 +422,7 @@
       "employer": "Motorola Solutions",
       "ats": "workday",
       "ok": true,
-      "count": 812,
+      "count": 803,
       "error": ""
     },
     {
@@ -517,71 +430,7 @@
       "employer": "Huron",
       "ats": "workday",
       "ok": true,
-      "count": 236,
-      "error": ""
-    },
-    {
-      "name": "jump-trading",
-      "employer": "Jump Trading",
-      "ats": "greenhouse",
-      "ok": true,
-      "count": 57,
-      "error": ""
-    },
-    {
-      "name": "imc",
-      "employer": "IMC Trading",
-      "ats": "greenhouse",
-      "ok": true,
-      "count": 141,
-      "error": ""
-    },
-    {
-      "name": "optiver",
-      "employer": "Optiver",
-      "ats": "greenhouse",
-      "ok": true,
-      "count": 131,
-      "error": ""
-    },
-    {
-      "name": "enova",
-      "employer": "Enova",
-      "ats": "greenhouse",
-      "ok": true,
-      "count": 31,
-      "error": ""
-    },
-    {
-      "name": "chime",
-      "employer": "Chime",
-      "ats": "greenhouse",
-      "ok": true,
-      "count": 74,
-      "error": ""
-    },
-    {
-      "name": "sofi",
-      "employer": "SoFi",
-      "ats": "greenhouse",
-      "ok": true,
-      "count": 72,
-      "error": ""
-    },
-    {
-      "name": "sprout-social",
-      "employer": "Sprout Social",
-      "ats": "greenhouse",
-      "ok": true,
-      "count": 21,
-      "error": ""
-    },
-    {
-      "name": "match-group",
-      "employer": "Match Group",
-      "ats": "lever",
-      "ok": true,
-      "count": 65,
+      "count": 237,
       "error": ""
     }
   ]
