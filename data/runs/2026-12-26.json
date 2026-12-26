@@ -1,7 +1,18 @@
 {
-  "run_time": "2026-12-26T14:27:33Z",
+  "run_time": "2026-12-26T17:39:01Z",
   "date": "2026-12-26",
   "sources": [
+    {
+      "name": "jpmorgan",
+      "employer": "JPMorgan Chase",
+      "ats": "oracle",
+      "search": "analyst",
+      "ok": false,
+      "count": 0,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "requests": 0,
+      "seconds": 0.4
+    },
     {
       "name": "bank-of-america",
       "employer": "Bank of America",
@@ -11,7 +22,8 @@
       "count": 1969,
       "error": "",
       "requests": 99,
-      "seconds": 48.2
+      "seconds": 48.2,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://ghr.wd1.myworkdayjobs.com/wday/cxs/ghr/lateral-us/jobs"
     },
     {
       "name": "wells-fargo",
@@ -22,7 +34,7 @@
       "count": 1342,
       "error": "",
       "requests": 68,
-      "seconds": 59.5
+      "seconds": 57.0
     },
     {
       "name": "morgan-stanley",
@@ -33,7 +45,8 @@
       "count": 986,
       "error": "",
       "requests": 50,
-      "seconds": 37.9
+      "seconds": 37.9,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://ms.wd5.myworkdayjobs.com/wday/cxs/ms/External/jobs"
     },
     {
       "name": "capital-one",
@@ -44,7 +57,7 @@
       "count": 1974,
       "error": "",
       "requests": 99,
-      "seconds": 27.5
+      "seconds": 23.1
     },
     {
       "name": "us-bank",
@@ -55,7 +68,8 @@
       "count": 1138,
       "error": "",
       "requests": 57,
-      "seconds": 51.6
+      "seconds": 51.6,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://usbank.wd1.myworkdayjobs.com/wday/cxs/usbank/US_Bank_Careers/jobs"
     },
     {
       "name": "state-street",
@@ -66,7 +80,8 @@
       "count": 901,
       "error": "",
       "requests": 46,
-      "seconds": 27.0
+      "seconds": 27.0,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://statestreet.wd1.myworkdayjobs.com/wday/cxs/statestreet/Global/jobs"
     },
     {
       "name": "northern-trust",
@@ -77,7 +92,8 @@
       "count": 538,
       "error": "",
       "requests": 27,
-      "seconds": 15.1
+      "seconds": 15.1,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://ntrs.wd1.myworkdayjobs.com/wday/cxs/ntrs/northerntrust/jobs"
     },
     {
       "name": "fidelity",
@@ -88,7 +104,8 @@
       "count": 852,
       "error": "",
       "requests": 43,
-      "seconds": 31.4
+      "seconds": 31.4,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://fmr.wd1.myworkdayjobs.com/wday/cxs/fmr/FidelityCareers/jobs"
     },
     {
       "name": "blackrock",
@@ -99,7 +116,8 @@
       "count": 250,
       "error": "",
       "requests": 13,
-      "seconds": 4.7
+      "seconds": 4.7,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://blackrock.wd1.myworkdayjobs.com/wday/cxs/blackrock/BlackRock_Professional/jobs"
     },
     {
       "name": "mastercard",
@@ -110,7 +128,8 @@
       "count": 468,
       "error": "",
       "requests": 24,
-      "seconds": 21.6
+      "seconds": 21.6,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs"
     },
     {
       "name": "sp-global",
@@ -121,7 +140,96 @@
       "count": 374,
       "error": "",
       "requests": 19,
-      "seconds": 13.5
+      "seconds": 13.5,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://spgi.wd5.myworkdayjobs.com/wday/cxs/spgi/SPGI_Careers/jobs"
+    },
+    {
+      "name": "stripe",
+      "employer": "Stripe",
+      "ats": "greenhouse",
+      "search": "",
+      "ok": true,
+      "count": 721,
+      "error": "",
+      "requests": 2,
+      "seconds": 0.3
+    },
+    {
+      "name": "coinbase",
+      "employer": "Coinbase",
+      "ats": "greenhouse",
+      "search": "",
+      "ok": true,
+      "count": 214,
+      "error": "",
+      "requests": 2,
+      "seconds": 0.2
+    },
+    {
+      "name": "robinhood",
+      "employer": "Robinhood",
+      "ats": "greenhouse",
+      "search": "",
+      "ok": true,
+      "count": 217,
+      "error": "",
+      "requests": 2,
+      "seconds": 0.2
+    },
+    {
+      "name": "point72",
+      "employer": "Point72",
+      "ats": "greenhouse",
+      "search": "",
+      "ok": true,
+      "count": 202,
+      "error": "",
+      "requests": 2,
+      "seconds": 0.2
+    },
+    {
+      "name": "ramp",
+      "employer": "Ramp",
+      "ats": "ashby",
+      "search": "",
+      "ok": true,
+      "count": 178,
+      "error": "",
+      "requests": 1,
+      "seconds": 0.2
+    },
+    {
+      "name": "plaid",
+      "employer": "Plaid",
+      "ats": "ashby",
+      "search": "",
+      "ok": true,
+      "count": 126,
+      "error": "",
+      "requests": 1,
+      "seconds": 0.1
+    },
+    {
+      "name": "palantir",
+      "employer": "Palantir",
+      "ats": "lever",
+      "search": "",
+      "ok": true,
+      "count": 315,
+      "error": "",
+      "requests": 1,
+      "seconds": 0.7
+    },
+    {
+      "name": "experian",
+      "employer": "Experian",
+      "ats": "smartrecruiters",
+      "search": "",
+      "ok": true,
+      "count": 367,
+      "error": "",
+      "requests": 4,
+      "seconds": 1.3
     },
     {
       "name": "citi",
@@ -132,7 +240,8 @@
       "count": 1387,
       "error": "",
       "requests": 70,
-      "seconds": 51.0
+      "seconds": 51.0,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://citi.wd5.myworkdayjobs.com/wday/cxs/citi/2/jobs"
     },
     {
       "name": "texas-capital",
@@ -143,7 +252,7 @@
       "count": 97,
       "error": "",
       "requests": 5,
-      "seconds": 2.6
+      "seconds": 1.8
     },
     {
       "name": "umb",
@@ -154,7 +263,8 @@
       "count": 127,
       "error": "",
       "requests": 7,
-      "seconds": 4.1
+      "seconds": 4.1,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://umb.wd1.myworkdayjobs.com/wday/cxs/umb/UMBExternal/jobs"
     },
     {
       "name": "american-century",
@@ -165,7 +275,8 @@
       "count": 16,
       "error": "",
       "requests": 1,
-      "seconds": 1.3
+      "seconds": 1.3,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://americancentury.wd5.myworkdayjobs.com/wday/cxs/americancentury/AmericanCenturyInvestments/jobs"
     },
     {
       "name": "federal-reserve",
@@ -176,7 +287,7 @@
       "count": 139,
       "error": "",
       "requests": 7,
-      "seconds": 5.1
+      "seconds": 18.6
     },
     {
       "name": "cme-group",
@@ -187,7 +298,8 @@
       "count": 60,
       "error": "",
       "requests": 3,
-      "seconds": 2.6
+      "seconds": 2.6,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://cmegroup.wd1.myworkdayjobs.com/wday/cxs/cmegroup/cme_careers/jobs"
     },
     {
       "name": "morningstar",
@@ -198,7 +310,8 @@
       "count": 139,
       "error": "",
       "requests": 7,
-      "seconds": 5.2
+      "seconds": 5.2,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://morningstar.wd5.myworkdayjobs.com/wday/cxs/morningstar/Morningstar/jobs"
     },
     {
       "name": "tiaa-nuveen",
@@ -209,7 +322,8 @@
       "count": 157,
       "error": "",
       "requests": 8,
-      "seconds": 6.0
+      "seconds": 6.0,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://tiaa.wd1.myworkdayjobs.com/wday/cxs/tiaa/Search/jobs"
     },
     {
       "name": "baird",
@@ -220,7 +334,8 @@
       "count": 121,
       "error": "",
       "requests": 7,
-      "seconds": 4.9
+      "seconds": 4.9,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://baird.wd1.myworkdayjobs.com/wday/cxs/baird/Careers/jobs"
     },
     {
       "name": "houlihan-lokey-campus",
@@ -231,7 +346,8 @@
       "count": 32,
       "error": "",
       "requests": 2,
-      "seconds": 1.6
+      "seconds": 1.6,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://hl.wd1.myworkdayjobs.com/wday/cxs/hl/Campus/jobs"
     },
     {
       "name": "houlihan-lokey-lateral",
@@ -242,7 +358,8 @@
       "count": 83,
       "error": "",
       "requests": 5,
-      "seconds": 3.2
+      "seconds": 3.2,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://hl.wd1.myworkdayjobs.com/wday/cxs/hl/Lateral/jobs"
     },
     {
       "name": "houlihan-lokey-corporate",
@@ -253,7 +370,30 @@
       "count": 19,
       "error": "",
       "requests": 1,
-      "seconds": 1.2
+      "seconds": 1.2,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://hl.wd1.myworkdayjobs.com/wday/cxs/hl/Corporate/jobs"
+    },
+    {
+      "name": "william-blair",
+      "employer": "William Blair",
+      "ats": "greenhouse",
+      "search": "",
+      "ok": true,
+      "count": 54,
+      "error": "",
+      "requests": 2,
+      "seconds": 0.2
+    },
+    {
+      "name": "lincoln-international",
+      "employer": "Lincoln International",
+      "ats": "greenhouse",
+      "search": "",
+      "ok": true,
+      "count": 39,
+      "error": "",
+      "requests": 2,
+      "seconds": 0.2
     },
     {
       "name": "ameriprise",
@@ -264,7 +404,8 @@
       "count": 210,
       "error": "",
       "requests": 11,
-      "seconds": 7.8
+      "seconds": 7.8,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://ameriprise.wd5.myworkdayjobs.com/wday/cxs/ameriprise/Ameriprise/jobs"
     },
     {
       "name": "moelis",
@@ -275,7 +416,8 @@
       "count": 22,
       "error": "",
       "requests": 2,
-      "seconds": 1.6
+      "seconds": 1.6,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://moelis.wd1.myworkdayjobs.com/wday/cxs/moelis/Experienced-Hires/jobs"
     },
     {
       "name": "pjt-partners",
@@ -286,7 +428,8 @@
       "count": 42,
       "error": "",
       "requests": 3,
-      "seconds": 2.0
+      "seconds": 2.0,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://pjtpartners.wd1.myworkdayjobs.com/wday/cxs/pjtpartners/Careers/jobs"
     },
     {
       "name": "guggenheim-investments",
@@ -297,7 +440,8 @@
       "count": 16,
       "error": "",
       "requests": 1,
-      "seconds": 0.8
+      "seconds": 0.8,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://guggenheiminvestment.wd5.myworkdayjobs.com/wday/cxs/guggenheiminvestment/External/jobs"
     },
     {
       "name": "guggenheim-partners",
@@ -308,7 +452,8 @@
       "count": 5,
       "error": "",
       "requests": 1,
-      "seconds": 1.0
+      "seconds": 1.0,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://guggenheim.wd1.myworkdayjobs.com/wday/cxs/guggenheim/Guggenheim_Partners/jobs"
     },
     {
       "name": "stout",
@@ -319,7 +464,8 @@
       "count": 41,
       "error": "",
       "requests": 3,
-      "seconds": 2.0
+      "seconds": 2.0,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://stout.wd5.myworkdayjobs.com/wday/cxs/stout/Stout-Careers/jobs"
     },
     {
       "name": "invesco",
@@ -330,7 +476,8 @@
       "count": 214,
       "error": "",
       "requests": 11,
-      "seconds": 3.7
+      "seconds": 3.7,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://invesco.wd1.myworkdayjobs.com/wday/cxs/invesco/IVZ/jobs"
     },
     {
       "name": "wintrust",
@@ -341,7 +488,8 @@
       "count": 175,
       "error": "",
       "requests": 9,
-      "seconds": 5.2
+      "seconds": 5.2,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://wintrust.wd1.myworkdayjobs.com/wday/cxs/wintrust/Search/jobs"
     },
     {
       "name": "ally",
@@ -352,7 +500,8 @@
       "count": 65,
       "error": "",
       "requests": 4,
-      "seconds": 2.5
+      "seconds": 2.5,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://ally.wd1.myworkdayjobs.com/wday/cxs/ally/Ally/jobs"
     },
     {
       "name": "toyota",
@@ -363,7 +512,7 @@
       "count": 92,
       "error": "",
       "requests": 5,
-      "seconds": 3.7
+      "seconds": 3.3
     },
     {
       "name": "att",
@@ -374,7 +523,8 @@
       "count": 1122,
       "error": "",
       "requests": 57,
-      "seconds": 38.0
+      "seconds": 38.0,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://att.wd1.myworkdayjobs.com/wday/cxs/att/ATTGeneral/jobs"
     },
     {
       "name": "att-college",
@@ -385,7 +535,8 @@
       "count": 6,
       "error": "",
       "requests": 1,
-      "seconds": 0.8
+      "seconds": 0.8,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://att.wd1.myworkdayjobs.com/wday/cxs/att/ATTcollege/jobs"
     },
     {
       "name": "vistra",
@@ -396,7 +547,8 @@
       "count": 169,
       "error": "",
       "requests": 9,
-      "seconds": 3.2
+      "seconds": 3.2,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://vst.wd5.myworkdayjobs.com/wday/cxs/vst/vistra_careers/jobs"
     },
     {
       "name": "occidental",
@@ -407,7 +559,8 @@
       "count": 50,
       "error": "",
       "requests": 3,
-      "seconds": 2.0
+      "seconds": 2.0,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://oxy.wd5.myworkdayjobs.com/wday/cxs/oxy/Corporate/jobs"
     },
     {
       "name": "occidental-university",
@@ -418,7 +571,8 @@
       "count": 10,
       "error": "",
       "requests": 1,
-      "seconds": 1.1
+      "seconds": 1.1,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://oxy.wd5.myworkdayjobs.com/wday/cxs/oxy/UniversityRelations/jobs"
     },
     {
       "name": "conocophillips",
@@ -429,7 +583,8 @@
       "count": 23,
       "error": "",
       "requests": 2,
-      "seconds": 1.9
+      "seconds": 1.9,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://conocophillips.wd1.myworkdayjobs.com/wday/cxs/conocophillips/External/jobs"
     },
     {
       "name": "centene",
@@ -440,7 +595,8 @@
       "count": 353,
       "error": "",
       "requests": 18,
-      "seconds": 14.3
+      "seconds": 14.3,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://centene.wd5.myworkdayjobs.com/wday/cxs/centene/centene_external/jobs"
     },
     {
       "name": "ameren",
@@ -451,7 +607,8 @@
       "count": 92,
       "error": "",
       "requests": 5,
-      "seconds": 2.0
+      "seconds": 2.0,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://ameren.wd1.myworkdayjobs.com/wday/cxs/ameren/External/jobs"
     },
     {
       "name": "allstate",
@@ -462,7 +619,8 @@
       "count": 368,
       "error": "",
       "requests": 19,
-      "seconds": 11.0
+      "seconds": 11.0,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://allstate.wd5.myworkdayjobs.com/wday/cxs/allstate/allstate_careers/jobs"
     },
     {
       "name": "motorola-solutions",
@@ -473,7 +631,8 @@
       "count": 802,
       "error": "",
       "requests": 41,
-      "seconds": 23.5
+      "seconds": 23.5,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://motorolasolutions.wd5.myworkdayjobs.com/wday/cxs/motorolasolutions/Careers/jobs"
     },
     {
       "name": "huron",
@@ -484,7 +643,96 @@
       "count": 237,
       "error": "",
       "requests": 12,
-      "seconds": 7.8
+      "seconds": 7.8,
+      "note": "kept the fetch from 2026-12-26T14:27:33Z; this run failed: HTTPError: 429 Client Error: Too Many Requests for url: https://huron.wd1.myworkdayjobs.com/wday/cxs/huron/huroncareers/jobs"
+    },
+    {
+      "name": "jump-trading",
+      "employer": "Jump Trading",
+      "ats": "greenhouse",
+      "search": "",
+      "ok": true,
+      "count": 57,
+      "error": "",
+      "requests": 2,
+      "seconds": 0.2
+    },
+    {
+      "name": "imc",
+      "employer": "IMC Trading",
+      "ats": "greenhouse",
+      "search": "",
+      "ok": true,
+      "count": 141,
+      "error": "",
+      "requests": 2,
+      "seconds": 0.2
+    },
+    {
+      "name": "optiver",
+      "employer": "Optiver",
+      "ats": "greenhouse",
+      "search": "",
+      "ok": true,
+      "count": 131,
+      "error": "",
+      "requests": 2,
+      "seconds": 0.3
+    },
+    {
+      "name": "enova",
+      "employer": "Enova",
+      "ats": "greenhouse",
+      "search": "",
+      "ok": true,
+      "count": 29,
+      "error": "",
+      "requests": 2,
+      "seconds": 0.2
+    },
+    {
+      "name": "chime",
+      "employer": "Chime",
+      "ats": "greenhouse",
+      "search": "",
+      "ok": true,
+      "count": 75,
+      "error": "",
+      "requests": 2,
+      "seconds": 0.2
+    },
+    {
+      "name": "sofi",
+      "employer": "SoFi",
+      "ats": "greenhouse",
+      "search": "",
+      "ok": true,
+      "count": 70,
+      "error": "",
+      "requests": 2,
+      "seconds": 0.2
+    },
+    {
+      "name": "sprout-social",
+      "employer": "Sprout Social",
+      "ats": "greenhouse",
+      "search": "",
+      "ok": true,
+      "count": 21,
+      "error": "",
+      "requests": 2,
+      "seconds": 0.2
+    },
+    {
+      "name": "match-group",
+      "employer": "Match Group",
+      "ats": "lever",
+      "search": "",
+      "ok": true,
+      "count": 65,
+      "error": "",
+      "requests": 1,
+      "seconds": 0.4
     }
   ]
 }
