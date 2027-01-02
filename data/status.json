@@ -1,8 +1,8 @@
 {
-  "run_time": "2027-01-01T19:47:27Z",
-  "run_date": "2027-01-01",
+  "run_time": "2027-01-02T18:18:30Z",
+  "run_date": "2027-01-02",
   "first_run_date": "2026-11-09",
-  "days_with_success": 54,
+  "days_with_success": 55,
   "run_dates": [
     "2026-11-09",
     "2026-11-10",
@@ -57,13 +57,14 @@
     "2026-12-29",
     "2026-12-30",
     "2026-12-31",
-    "2027-01-01"
+    "2027-01-01",
+    "2027-01-02"
   ],
-  "open": 19789,
-  "new_today": 23,
-  "removed_today": 138,
+  "open": 19713,
+  "new_today": 1,
+  "removed_today": 77,
   "in_role": {
-    "open": 744,
+    "open": 742,
     "new_today": 0,
     "removed_today": 2
   },
@@ -110,7 +111,7 @@
       "employer": "Wells Fargo",
       "ats": "workday",
       "ok": true,
-      "count": 1058,
+      "count": 992,
       "error": ""
     },
     {
@@ -190,7 +191,7 @@
       "employer": "Stripe",
       "ats": "greenhouse",
       "ok": true,
-      "count": 717,
+      "count": 716,
       "error": ""
     },
     {
@@ -198,7 +199,7 @@
       "employer": "Coinbase",
       "ats": "greenhouse",
       "ok": true,
-      "count": 211,
+      "count": 210,
       "error": ""
     },
     {
@@ -325,9 +326,9 @@
       "name": "houlihan-lokey-campus",
       "employer": "Houlihan Lokey",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://hl.wd1.myworkdayjobs.com/wday/cxs/hl/Campus/jobs"
+      "ok": true,
+      "count": 28,
+      "error": ""
     },
     {
       "name": "houlihan-lokey-lateral",
@@ -341,9 +342,9 @@
       "name": "houlihan-lokey-corporate",
       "employer": "Houlihan Lokey",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://hl.wd1.myworkdayjobs.com/wday/cxs/hl/Corporate/jobs"
+      "ok": true,
+      "count": 19,
+      "error": ""
     },
     {
       "name": "william-blair",
@@ -397,9 +398,9 @@
       "name": "guggenheim-partners",
       "employer": "Guggenheim Partners",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://guggenheim.wd1.myworkdayjobs.com/wday/cxs/guggenheim/Guggenheim_Partners/jobs"
+      "ok": true,
+      "count": 5,
+      "error": ""
     },
     {
       "name": "stout",
@@ -501,9 +502,9 @@
       "name": "ameren",
       "employer": "Ameren",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://ameren.wd1.myworkdayjobs.com/wday/cxs/ameren/External/jobs"
+      "ok": true,
+      "count": 76,
+      "error": ""
     },
     {
       "name": "allstate",
